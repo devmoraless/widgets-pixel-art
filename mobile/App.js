@@ -5,6 +5,7 @@ import { WebView } from 'react-native-webview';
 
 import { readDay, saveCorrections } from './day';
 import page from './page.html.js';
+import { savePictures, showDays } from './widget';
 
 // The page draws and decides; this file only connects it with the iPhone.
 export default function App() {
@@ -22,11 +23,22 @@ export default function App() {
   async function answer({ nativeEvent }) {
     const { id, what, payload } = JSON.parse(nativeEvent.data);
     let value = null;
-    if (what === 'day') value = await readDay(payload);
+    try {
+      value = await answerTo(what, payload);
+    } catch {
+      // the page gets null and carries on
+    }
+    web.current?.injectJavaScript(`phone.answer(${Number(id)}, ${JSON.stringify(value)}); true;`);
+  }
+
+  async function answerTo(what, payload) {
+    if (what === 'day') return readDay(payload);
     if (what === 'save') await saveCorrections(payload);
     if (what === 'settings') await Linking.openSettings();
     if (what === 'bar') setBar(payload);
-    web.current?.injectJavaScript(`phone.answer(${Number(id)}, ${JSON.stringify(value)}); true;`);
+    if (what === 'picture') return savePictures(payload);
+    if (what === 'widget') showDays(payload);
+    return true;
   }
 
   // Links open in Safari, not inside the app

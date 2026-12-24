@@ -2,7 +2,7 @@
   "expo": {
     "name": "Pixel Day",
     "slug": "pixel-day",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -26,7 +26,33 @@
         }
       ],
       "expo-status-bar",
-      "expo-updates"
+      "expo-updates",
+      [
+        "expo-widgets",
+        {
+          "bundleIdentifier": "com.devmoraless.pixelday.widget",
+          "groupIdentifier": "group.com.devmoraless.pixelday",
+          "widgets": [
+            {
+              "name": "DayWidget",
+              "displayName": "Your day",
+              "description": "What you're doing now, in pixel art.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium",
+                  "systemLarge",
+                  "accessoryRectangular",
+                  "accessoryInline"
+                ],
+                "contentMarginsDisabled": true,
+                "initialLayout": "./widgets/DayWidget.js"
+              },
+              "android": null
+            }
+          ]
+        }
+      ]
     ],
     "runtimeVersion": {
       "policy": "appVersion"

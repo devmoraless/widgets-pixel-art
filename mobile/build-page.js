@@ -21,6 +21,8 @@ const code = [
   read('page', 'brain.js'),
   read('page', 'phone.js'),
   ...scripts.map((s) => read('..', 'web', s[1])),
+  read('page', 'lock.js'),
+  read('page', 'widget.js'),
 ];
 if (!scripts.length || code.some((c) => c.includes('</script'))) throw new Error('build-page.js: check the scripts');
 

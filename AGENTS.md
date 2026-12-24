@@ -25,6 +25,7 @@ Read `docs/spec.md` before changing anything big.
 
 - `mobile/` shows the same web page inside an app. The scenes live only in `web/`: never copy them.
 - The phone has no server: `mobile/page/brain.js` repeats the Python decisions. If you change one, change the other; `tests/test_mobile.py` compares them.
+- The widget only shows pictures that `mobile/page/widget.js` paints with the scenes in `web/`. New library, permission or widget size: raise `version` in `mobile/app.json`.
 - If you change `titles.csv` or the model, run `python -m classifier.export` too.
 
 ## Drawing

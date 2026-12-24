@@ -65,7 +65,10 @@ async function load(request) {
 
 async function showDay() {
   trying = false;
-  if (await load(() => api(tomorrow ? '/api/tomorrow' : '/api/today'))) renderCalendars();
+  if (await load(() => api(tomorrow ? '/api/tomorrow' : '/api/today'))) {
+    renderCalendars();
+    dispatchEvent(new Event('day')); // the iPhone app draws its widget when it hears this
+  }
 }
 
 function renderCalendars() {

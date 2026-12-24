@@ -69,5 +69,5 @@ const phone = (() => {
     ask('bar', { light: r + g + b < 330, color });
   }, 500);
 
-  return { api, answer };
+  return { api, ask, answer };
 })();

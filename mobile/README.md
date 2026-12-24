@@ -35,17 +35,24 @@ To make it automatic with each push to `main`, connect the repository in the pro
 
 You only need `build` again if something native changes: a new library, a permission, the icon or the widget. In that case raise `version` in `app.json` first, so old apps don't receive an update they can't run.
 
+## The widget
+
+`page/widget.js` paints the rest of today and tomorrow while the app is open: one picture for each new scene, with the same drawings as the page. `widget.js` saves them where iOS can read them and `widgets/DayWidget.js` puts the texts on top. On the lock screen iOS takes the colors away, so `page/lock.js` cuts you out of the scene, in grays, and a line below says the plan and its hour.
+
+iOS doesn't let a widget play an animation or read the calendar whenever it wants. If you add an event, open the app so the widget finds out.
+
 ## How it works
 
 - `App.js` shows the page and connects it with the iPhone.
 - `day.js` reads the calendar (read-only) and the weather.
 - `page/brain.js` picks the scene and writes the notices: the same rules as the server, in JavaScript.
+- `page/widget.js`, `page/lock.js`, `widget.js` and `widgets/DayWidget.js` make the widget.
 - `page/phone.js` answers what the server would answer on the computer.
 - `build-page.js` joins `../web`, `../catalog` and `page/` into `page.html.js`, which is not in the repo. It runs by itself.
 
 ## What leaves the phone
 
-Only the coordinates of the Angel of Independence, to ask for the weather. Your events stay on the phone.
+Only the coordinates of the Angel of Independence, to ask for the weather. Your events stay on the phone, in the app and its widget.
 
 ## The light model
 
