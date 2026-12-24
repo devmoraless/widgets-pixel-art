@@ -1,0 +1,11 @@
+# What "eas build" uploads to compile the app: only what the phone needs.
+# Your calendars (data/) never leave your computer.
+/*
+!/mobile
+!/web
+!/catalog
+node_modules/
+.expo/
+/mobile/ios
+/mobile/android
+/mobile/page.html.js

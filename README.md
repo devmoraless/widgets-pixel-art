@@ -24,6 +24,8 @@ Open http://127.0.0.1:8000. At http://127.0.0.1:8000/docs you can try each serve
 
 With the app running, `widget.bat` (or http://127.0.0.1:8000/?widget) opens it in a small window, with just the drawing and the notice.
 
+To install it on an iPhone, see [mobile/README.md](mobile/README.md).
+
 ## Connect your Google Calendar
 
 1. On your computer, open [Google Calendar settings](https://calendar.google.com/calendar/r/settings).
@@ -60,15 +62,17 @@ To add one, copy a line of `catalog/activities.json` and change its words and pi
 
 ![Twelve catalog activities](docs/catalog.png)
 
+`catalog/subjects.json` holds 285 school subjects ("Hackeo ético", "Cálculo diferencial"), which are drawn as a class. If a title still isn't clear, the calendar's name helps: whatever is in a calendar called "Escuela" is probably a class.
+
 ## The model
 
 Three clues (words, pieces of words and spaCy vectors) go into a logistic regression with 24 scenes. The AI only picks the scene: every drawing is made by hand, in code.
 
 | | Result |
 | --- | --- |
-| 5-fold cross-validation, 665 titles | 74% |
+| 5-fold cross-validation, 705 titles | 75% |
 | Exam, 209 titles it never studied | 89% |
-| Exam titles it was sure enough to answer | 163, with 3 wrong |
+| Exam titles it was sure enough to answer | 161, with 4 wrong |
 
 Most titles were made up, so expect a lower score with real calendars.
 

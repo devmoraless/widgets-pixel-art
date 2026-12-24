@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Pixel Day",
+    "slug": "pixel-day",
+    "version": "1.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#dfe6c8",
+    "platforms": [
+      "ios"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.devmoraless.pixelday",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "plugins": [
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Your events are used to draw your day. They never leave your phone and are never changed.",
+          "remindersPermission": false
+        }
+      ],
+      "expo-status-bar",
+      "expo-updates"
+    ],
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/028a8c46-39bf-46bb-abdd-920005174e55"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "028a8c46-39bf-46bb-abdd-920005174e55"
+      }
+    }
+  }
+}

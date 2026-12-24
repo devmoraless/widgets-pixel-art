@@ -12,7 +12,7 @@ Read `docs/spec.md` before changing anything big.
 ## Decisions that don't change without asking
 
 - The AI never generates drawings. It picks a scene and, at most, writes a catalog recipe with pieces that already exist.
-- The order is: your correction, the catalog, the model, a normal day.
+- The order is: your correction, the catalog (activities, subjects and places), the model, the calendar's name, a normal day.
 - Weather notices are rules in `server/notices.py`, without AI. The web page doesn't repeat those rules.
 - A notice always gives the probability and only shows up if the person can do something about it.
 - If the model is in doubt, show "Normal day". Never an error or an empty screen.
@@ -20,6 +20,12 @@ Read `docs/spec.md` before changing anything big.
 - Don't open or copy `data/calendars.txt`: it holds the secret calendar links. Don't write them in errors either.
 - Calendars are read-only.
 - "Test" rows in `titles.csv` never move to "Train" and are never used for tuning.
+
+## The iPhone app
+
+- `mobile/` shows the same web page inside an app. The scenes live only in `web/`: never copy them.
+- The phone has no server: `mobile/page/brain.js` repeats the Python decisions. If you change one, change the other; `tests/test_mobile.py` compares them.
+- If you change `titles.csv` or the model, run `python -m classifier.export` too.
 
 ## Drawing
 

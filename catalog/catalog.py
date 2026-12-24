@@ -87,3 +87,54 @@ def destination(title):
 def is_just_a_place(title):
     name = destination(title)
     return name is not None and name == " ".join(clean(title)) and name not in NOT_ALONE
+
+
+# What people write around the name of a class: "Clase de Cálculo II", "Álgebra lineal 5NM52 salón 204".
+BEFORE_A_CLASS = {"clase", "clases", "materia", "de"}
+AFTER_A_CLASS = {"clase", "online", "linea", "en", "virtual", "zoom", "meet", "teams", "salon", "aula", "grupo", "i", "ii", "iii", "iv", "v", "vi"}
+# "junta de base de datos" is work, not school.
+NOT_A_CLASS = ANOTHER_THING | {"junta", "reunion", "cliente", "clientes", "call", "cita", "entrevista", "trabajo", "oficina"}
+
+
+@lru_cache
+def subjects():
+    """School subjects, and how many others start: "ingeniería de...", "introducción a..."."""
+    data = json.loads((FOLDER / "subjects.json").read_text("utf-8"))
+    return set(data["names"]), data["starts"]
+
+
+def is_a_subject(title):
+    """The whole title is a subject: "Hackeo ético", "Clase de Cálculo II"."""
+    words = [w for w in clean(title) if not any(c.isdigit() for c in w)]
+    while words and words[0] in BEFORE_A_CLASS:
+        words.pop(0)
+    while words and words[-1] in AFTER_A_CLASS:
+        words.pop()
+    return " ".join(words) in subjects()[0]
+
+
+def mentions_a_subject(title):
+    """Has a subject inside: "Bases de datos prof. Luna". One word alone isn't enough: "historia" can be anything."""
+    words = clean(title)
+    if set(words) & NOT_A_CLASS:
+        return False
+    text = " ".join(words)
+    names, starts = subjects()
+    if any(text.startswith(s + " ") for s in starts):
+        return True
+    return any(" ".join(words[i:j]) in names for i in range(len(words)) for j in range(i + 2, len(words) + 1))
+
+
+# When nothing else is sure, the calendar's name helps: whatever is in "Escuela" is probably a class.
+CALENDAR_HINTS = {
+    "School": {
+        "escuela", "clases", "clase", "universidad", "uni", "facultad", "prepa", "colegio", "materias", "semestre", "horario",
+        "school", "ipn", "upiicsa", "unam", "uam", "tec",
+    },
+    "Work": {"trabajo", "oficina", "chamba", "work", "job"},
+}
+
+
+def scene_of_calendar(name):
+    words = set(clean(name or ""))
+    return next((scene for scene, hints in CALENDAR_HINTS.items() if words & hints), None)

@@ -30,6 +30,7 @@ function realHour() {
 
 /* ---------- server ---------- */
 async function api(path, payload, method = payload ? 'POST' : 'GET') {
+  if (typeof phone !== 'undefined') return phone.api(path, payload); // the iPhone app has no server: mobile/page/phone.js
   let r;
   try {
     r = await fetch(path, {
@@ -70,6 +71,7 @@ async function showDay() {
 function renderCalendars() {
   const any = data.calendars.length > 0;
   $('connect').hidden = any;
+  if (!any) $('more').open = true; // nothing to show until you connect one
   $('connected').hidden = !any;
   $('calendars').replaceChildren(
     ...data.calendars.map((c, i) => {
@@ -155,7 +157,8 @@ function render() {
     const why = {
       model: `The model is ${s}% sure.`,
       correction: "That's how you taught me.",
-      catalog: `From the catalog: ${selected.recipe?.name ?? 'a place'}.`,
+      catalog: `From the catalog: ${selected.recipe?.name ?? (selected.scene === 'School' ? 'a school subject' : 'a place')}.`,
+      calendar: "Because of the calendar it's in.",
       doubt: `Not sure: it sounded like ${selected.guess}, but only ${s}%.`,
     }[selected.source];
     const missing =

@@ -1,0 +1,20 @@
+# Every push to main that touches the app sends the changes to the phones that already have it installed.
+# Only drawings, texts and decisions travel this way. Native changes need a new version in app.json and a new build.
+name: Update the app
+
+on:
+  push:
+    branches: ['main']
+    paths:
+      - mobile/**
+      - web/**
+      - catalog/**
+
+jobs:
+  update:
+    name: Send to the phones
+    type: update
+    environment: preview
+    params:
+      channel: preview
+      platform: ios

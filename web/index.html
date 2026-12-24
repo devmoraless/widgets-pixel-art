@@ -52,70 +52,73 @@
           <button id="back" class="hollow" hidden>Back to my day</button>
         </section>
 
-        <div id="connected" class="small" hidden>
-          <p>Connected calendars</p>
-          <ul id="calendars"></ul>
-          <button id="another" class="textlink">Connect another</button>
-        </div>
-        <form id="connect" hidden>
-          <label for="link">Connect a Google calendar</label>
-          <div class="inline">
-            <input id="link" type="password" autocomplete="off" placeholder="Paste the secret address here" />
-            <button>Connect</button>
+        <details id="more">
+          <summary>Settings</summary>
+          <div id="connected" class="small" hidden>
+            <p>Connected calendars</p>
+            <ul id="calendars"></ul>
+            <button id="another" class="textlink">Connect another</button>
           </div>
-          <p id="linkStatus" class="small" role="status"></p>
-          <details class="small">
-            <summary>Where do I get that address?</summary>
-            <ol>
-              <li>
-                Open <a href="https://calendar.google.com/calendar/r/settings">Google Calendar settings</a> on your computer.
-              </li>
-              <li>
-                On the left, under “Settings for my calendars”, pick one. If you have several (School, Work…), each one has its
-                own address: connect them one by one.
-              </li>
-              <li>Scroll down to “Integrate calendar” and copy the “Secret address in iCal format”.</li>
-            </ol>
-            <p>
-              It works like a key: whoever has it can see your calendar. Here it is stored only on your computer and only used to
-              read.
-            </p>
-          </details>
-        </form>
-        <details id="try">
-          <summary>Try another plan and other weather</summary>
-          <form id="form" class="inline">
-            <input
-              id="title"
-              type="text"
-              maxlength="120"
-              autocomplete="off"
-              value="fut con los cuates 6pm"
-              aria-label="Trial plan, in Spanish"
-            />
-            <button>Show</button>
+          <form id="connect" hidden>
+            <label for="link">Connect a Google calendar</label>
+            <div class="inline">
+              <input id="link" type="password" autocomplete="off" placeholder="Paste the secret address here" />
+              <button>Connect</button>
+            </div>
+            <p id="linkStatus" class="small" role="status"></p>
+            <details class="small">
+              <summary>Where do I get that address?</summary>
+              <ol>
+                <li>
+                  Open <a href="https://calendar.google.com/calendar/r/settings">Google Calendar settings</a> on your computer.
+                </li>
+                <li>
+                  On the left, under “Settings for my calendars”, pick one. If you have several (School, Work…), each one has its
+                  own address: connect them one by one.
+                </li>
+                <li>Scroll down to “Integrate calendar” and copy the “Secret address in iCal format”.</li>
+              </ol>
+              <p>
+                It works like a key: whoever has it can see your calendar. Here it is stored only on your computer and only used
+                to read.
+              </p>
+            </details>
           </form>
-          <p class="small">The model reads titles written in Spanish.</p>
-          <div id="examples">
-            <button type="button" lang="es">fut con los cuates 6pm</button>
-            <button type="button" lang="es">lavar ropa</button>
-            <button type="button" lang="es">cita con fer 💕</button>
-            <button type="button" lang="es">pasear al perro</button>
-            <button type="button" lang="es">posada con los primos</button>
-          </div>
-          <div class="row">
-            <label for="rain">Rain</label>
-            <input id="rain" type="range" min="0" max="100" step="5" value="70" />
-            <output id="rainN" for="rain">70%</output>
-          </div>
-          <div class="row">
-            <label for="degrees">Temperature</label>
-            <input id="degrees" type="range" min="0" max="35" value="18" />
-            <output id="degreesN" for="degrees">18°</output>
-          </div>
-        </details>
+          <details id="try">
+            <summary>Try another plan and other weather</summary>
+            <form id="form" class="inline">
+              <input
+                id="title"
+                type="text"
+                maxlength="120"
+                autocomplete="off"
+                value="fut con los cuates 6pm"
+                aria-label="Trial plan, in Spanish"
+              />
+              <button>Show</button>
+            </form>
+            <p class="small">The model reads titles written in Spanish.</p>
+            <div id="examples">
+              <button type="button" lang="es">fut con los cuates 6pm</button>
+              <button type="button" lang="es">lavar ropa</button>
+              <button type="button" lang="es">cita con fer 💕</button>
+              <button type="button" lang="es">pasear al perro</button>
+              <button type="button" lang="es">posada con los primos</button>
+            </div>
+            <div class="row">
+              <label for="rain">Rain</label>
+              <input id="rain" type="range" min="0" max="100" step="5" value="70" />
+              <output id="rainN" for="rain">70%</output>
+            </div>
+            <div class="row">
+              <label for="degrees">Temperature</label>
+              <input id="degrees" type="range" min="0" max="35" value="18" />
+              <output id="degreesN" for="degrees">18°</output>
+            </div>
+          </details>
 
-        <p class="small">Mexico City weather: <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+          <p class="small">Mexico City weather: <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+        </details>
       </div>
     </main>
     <!-- Order matters: each file uses what the previous one defined -->

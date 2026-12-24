@@ -70,26 +70,33 @@ class Link(BaseModel):
     link: str = Field(min_length=1, max_length=2000)
 
 
-def pick_scene(title):
-    """1) your correction, 2) the catalog, 3) the model if it's sure, 4) if in doubt, a normal day (an LLM could go here)."""
+def pick_scene(title, calendar=None):
+    """1) your correction, 2) the catalog, 3) the model if it's sure, 4) the calendar's name, 5) a normal day (an LLM could go here)."""
     saved = memory.recall(title)
     if saved:
         return {"scene": saved, "confidence": 1.0, "source": "correction"}
+    if catalog.is_a_subject(title):
+        return {"scene": "School", "confidence": 1.0, "source": "catalog"}
     activity = catalog.find(title)
     if activity:
         return {"scene": activity["scene"], "confidence": 1.0, "source": "catalog", "activity": activity}
+    if catalog.mentions_a_subject(title):
+        return {"scene": "School", "confidence": 1.0, "source": "catalog"}
     if catalog.is_just_a_place(title):  # "Oaxaca", nothing else
         return {"scene": "Trip", "confidence": 1.0, "source": "catalog"}
     scenes, confidences = model().classify([title])
     scene, confidence = str(scenes[0]), float(confidences[0])
     if confidence >= model().min_confidence:
         return {"scene": scene, "confidence": confidence, "source": "model"}
+    hint = catalog.scene_of_calendar(calendar)
+    if hint:  # "Taller 3" in the calendar "Escuela"
+        return {"scene": hint, "confidence": confidence, "source": "calendar"}
     return {"scene": IN_DOUBT, "confidence": confidence, "source": "doubt", "guess": scene}
 
 
-def prepare(title, hours, hour=None, end=None, all_day=False, start=8, busy=()):
+def prepare(title, hours, hour=None, end=None, all_day=False, start=8, busy=(), calendar=None):
     """Gives an event its scene, its drawing and its notice."""
-    r = pick_scene(remove_hour(title))
+    r = pick_scene(remove_hour(title), calendar)
     found = r.pop("activity", None)
     if hour is None:
         hour = event_hour(title, r["scene"], found["hour"] if found else None)

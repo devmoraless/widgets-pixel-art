@@ -1,0 +1,61 @@
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useRef, useState } from 'react';
+import { AppState, Linking, StyleSheet, View } from 'react-native';
+import { WebView } from 'react-native-webview';
+
+import { readDay, saveCorrections } from './day';
+import page from './page.html.js';
+
+// The page draws and decides; this file only connects it with the iPhone.
+export default function App() {
+  const web = useRef(null);
+  const [bar, setBar] = useState({ light: false, color: '#dfe6c8' });
+
+  // When you come back to the app, read the calendar and the weather again
+  useEffect(() => {
+    const listener = AppState.addEventListener('change', (state) => {
+      if (state === 'active') web.current?.injectJavaScript('typeof showDay === "function" && !trying && showDay(); true;');
+    });
+    return () => listener.remove();
+  }, []);
+
+  async function answer({ nativeEvent }) {
+    const { id, what, payload } = JSON.parse(nativeEvent.data);
+    let value = null;
+    if (what === 'day') value = await readDay(payload);
+    if (what === 'save') await saveCorrections(payload);
+    if (what === 'settings') await Linking.openSettings();
+    if (what === 'bar') setBar(payload);
+    web.current?.injectJavaScript(`phone.answer(${Number(id)}, ${JSON.stringify(value)}); true;`);
+  }
+
+  // Links open in Safari, not inside the app
+  function onlyThePage({ url }) {
+    if (!/^https?:/.test(url)) return true;
+    Linking.openURL(url);
+    return false;
+  }
+
+  return (
+    <View style={[styles.screen, { backgroundColor: bar.color }]}>
+      <WebView
+        ref={web}
+        source={{ html: page }}
+        originWhitelist={['*']}
+        onMessage={answer}
+        onShouldStartLoadWithRequest={onlyThePage}
+        onContentProcessDidTerminate={() => web.current?.reload()}
+        contentInsetAdjustmentBehavior="never"
+        automaticallyAdjustContentInsets={false}
+        showsVerticalScrollIndicator={false}
+        style={styles.page}
+      />
+      <StatusBar style={bar.light ? 'light' : 'dark'} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  page: { flex: 1, backgroundColor: 'transparent' },
+});

@@ -74,7 +74,7 @@ def download(link):
 def read_all(day):
     """Merges all your calendars. If one fails, the others still show up.
 
-    Returns the events and, for each calendar, {"name", "count", "problem"}. Never the link.
+    Returns the events, with their calendar's name, and, for each calendar, {"name", "count", "problem"}. Never the link.
     """
     events, calendars = [], []
     for n, link in enumerate(links(), 1):
@@ -83,7 +83,8 @@ def read_all(day):
             content = download(link)
             its_events = read_events(content, day)
             one |= {"name": name_of(content) or one["name"], "count": len(its_events)}
-            events += [e for e in its_events if e not in events]  # the same event can be in two calendars
+            seen = [{k: v for k, v in e.items() if k != "calendar"} for e in events]
+            events += [e | {"calendar": one["name"]} for e in its_events if e not in seen]  # it can be in two calendars
         except CalendarError as e:
             one["problem"] = str(e)
         calendars.append(one)
