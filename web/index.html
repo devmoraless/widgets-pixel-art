@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Your day in pixel art</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <div id="side">
+        <div id="card">
+          <canvas id="c" width="240" height="240" role="img" aria-label="Your day drawn in pixel art"></canvas>
+          <div id="txt">
+            <h1 id="name"></h1>
+            <p id="sub"></p>
+          </div>
+          <p id="weather">
+            <span id="temperature"></span>
+            <span id="drop" hidden
+              ><svg viewBox="0 0 10 13" aria-label="Rain">
+                <path d="M4 0h2v2h1v2h1v2h1v2h1v3H9v1H8v1H2v-1H1v-1H0V8h1V6h1V4h1V2h1z" /></svg
+              ><span id="chance"></span
+            ></span>
+          </p>
+          <div id="axis"></div>
+          <input id="h" type="range" min="6" max="23.95" step="0.05" value="18.4" aria-label="Time of day" />
+        </div>
+        <div class="buttons">
+          <button id="play">Play the whole day</button>
+          <button id="now" class="hollow" hidden>Back to now</button>
+        </div>
+      </div>
+
+      <div id="panel">
+        <div id="days">
+          <button id="today" aria-pressed="true">Today</button>
+          <button id="tomorrow" aria-pressed="false">Tomorrow</button>
+        </div>
+        <p id="notice" role="status">One second…</p>
+
+        <section id="day" hidden>
+          <h2 id="when">Your plans</h2>
+          <ul id="list"></ul>
+          <div id="correction" hidden>
+            <label for="scene">Scene. If it's wrong, change it and I'll remember</label>
+            <select id="scene"></select>
+            <p id="why" class="small"></p>
+          </div>
+          <button id="back" class="hollow" hidden>Back to my day</button>
+        </section>
+
+        <div id="connected" class="small" hidden>
+          <p>Connected calendars</p>
+          <ul id="calendars"></ul>
+          <button id="another" class="textlink">Connect another</button>
+        </div>
+        <form id="connect" hidden>
+          <label for="link">Connect a Google calendar</label>
+          <div class="inline">
+            <input id="link" type="password" autocomplete="off" placeholder="Paste the secret address here" />
+            <button>Connect</button>
+          </div>
+          <p id="linkStatus" class="small" role="status"></p>
+          <details class="small">
+            <summary>Where do I get that address?</summary>
+            <ol>
+              <li>
+                Open <a href="https://calendar.google.com/calendar/r/settings">Google Calendar settings</a> on your computer.
+              </li>
+              <li>
+                On the left, under “Settings for my calendars”, pick one. If you have several (School, Work…), each one has its
+                own address: connect them one by one.
+              </li>
+              <li>Scroll down to “Integrate calendar” and copy the “Secret address in iCal format”.</li>
+            </ol>
+            <p>
+              It works like a key: whoever has it can see your calendar. Here it is stored only on your computer and only used to
+              read.
+            </p>
+          </details>
+        </form>
+        <details id="try">
+          <summary>Try another plan and other weather</summary>
+          <form id="form" class="inline">
+            <input
+              id="title"
+              type="text"
+              maxlength="120"
+              autocomplete="off"
+              value="fut con los cuates 6pm"
+              aria-label="Trial plan, in Spanish"
+            />
+            <button>Show</button>
+          </form>
+          <p class="small">The model reads titles written in Spanish.</p>
+          <div id="examples">
+            <button type="button" lang="es">fut con los cuates 6pm</button>
+            <button type="button" lang="es">lavar ropa</button>
+            <button type="button" lang="es">cita con fer 💕</button>
+            <button type="button" lang="es">pasear al perro</button>
+            <button type="button" lang="es">posada con los primos</button>
+          </div>
+          <div class="row">
+            <label for="rain">Rain</label>
+            <input id="rain" type="range" min="0" max="100" step="5" value="70" />
+            <output id="rainN" for="rain">70%</output>
+          </div>
+          <div class="row">
+            <label for="degrees">Temperature</label>
+            <input id="degrees" type="range" min="0" max="35" value="18" />
+            <output id="degreesN" for="degrees">18°</output>
+          </div>
+        </details>
+
+        <p class="small">Mexico City weather: <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+      </div>
+    </main>
+    <!-- Order matters: each file uses what the previous one defined -->
+    <script src="engine.js"></script>
+    <script src="palettes.js"></script>
+    <script src="city.js"></script>
+    <script src="characters.js"></script>
+    <script src="scenes.js"></script>
+    <script src="more-scenes.js"></script>
+    <script src="day.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

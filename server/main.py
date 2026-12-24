@@ -1,0 +1,175 @@
+"""The server: puts together your calendars, the classifier and the weather, and answers what to draw.
+
+    python -m uvicorn server.main:app --reload
+    http://127.0.0.1:8000        the app
+    http://127.0.0.1:8000/docs   to try each route by hand
+"""
+import logging
+from contextlib import asynccontextmanager
+from datetime import datetime, timedelta
+from functools import lru_cache
+from math import ceil
+from pathlib import Path
+
+import httpx
+import joblib
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from classifier.train import MODEL_FILE
+from server import calendars, memory, weather
+from server.hours import event_hour, remove_hour
+from server.notices import activity, make_notice
+
+logging.getLogger("httpx").setLevel(logging.WARNING)  # otherwise it would log the calendar's secret link
+
+
+@asynccontextmanager
+async def on_start(_):
+    if MODEL_FILE.exists():
+        model().classify(["hola"])  # loads everything up front so the first title isn't slow
+    yield
+
+
+app = FastAPI(title="Your day in pixel art", lifespan=on_start)
+
+IN_DOUBT = "Normal day"
+# Which drawing from web/day.js goes with each scene.
+DRAWINGS = {
+    "Doctor": "doctor", "Soccer": "soccer", "Laundry": "laundry", "Romantic date": "date",
+    "Party": "party", "Birthday": "birthday", "Posada": "posada", "School": "school",
+    "Homework": "homework", "Work": "work", "Friends": "friends", "Family": "family",
+    "Exercise": "exercise", "Trip": "trip", "Concert": "concert", "Movies": "movies", "Pet": "pet",
+    "Grooming": "grooming", "Bills": "bills", "Home": "cleaning", "Car": "car",
+    "Paperwork": "paperwork", "Ceremony": "ceremony", "Mass": "mass", "Wedding": "wedding",
+    "Shopping": "shopping", "Rest": "rest", "Normal day": "normal",
+}
+
+
+@lru_cache
+def model():
+    if not MODEL_FILE.exists():
+        raise HTTPException(503, "The model isn't trained yet: python -m classifier.train")
+    return joblib.load(MODEL_FILE)
+
+
+class Trial(BaseModel):
+    title: str = Field(min_length=1, max_length=120)
+    rain: int = Field(0, ge=0, le=100)
+    temperature: int = Field(20, ge=-10, le=45)
+
+
+class Correction(BaseModel):
+    title: str = Field(min_length=1, max_length=120)
+    scene: str
+
+
+class Link(BaseModel):
+    link: str = Field(min_length=1, max_length=2000)
+
+
+def pick_scene(title):
+    """1) your correction, 2) the model if it's sure, 3) if in doubt, a normal day (an LLM could go here)."""
+    saved = memory.recall(title)
+    if saved:
+        return {"scene": saved, "confidence": 1.0, "source": "correction"}
+    scenes, confidences = model().classify([title])
+    scene, confidence = str(scenes[0]), float(confidences[0])
+    if confidence >= model().min_confidence:
+        return {"scene": scene, "confidence": confidence, "source": "model"}
+    return {"scene": IN_DOUBT, "confidence": confidence, "source": "doubt", "guess": scene}
+
+
+def prepare(title, hours, hour=None, end=None, all_day=False, start=8, busy=()):
+    """Gives an event its scene, its drawing and its notice."""
+    r = pick_scene(remove_hour(title))
+    if hour is None:
+        hour = event_hour(title, r["scene"])
+    return r | {
+        "title": title,
+        "hour": hour,
+        "end": end,
+        "all_day": all_day,
+        "drawing": DRAWINGS[activity(r["scene"], title)],
+        "notice": make_notice(r["scene"], title, hour, hours, end, start, busy),
+    }
+
+
+@app.get("/api/today")
+def today():
+    now = datetime.now(calendars.ZONE)
+    return build_day(now.date(), "today", start=now.hour + 1)  # doesn't suggest hours that are gone
+
+
+@app.get("/api/tomorrow")
+def tomorrow():
+    """The same for tomorrow: a notice is more useful the night before."""
+    return build_day(calendars.today() + timedelta(days=1), "tomorrow") | {"now": None}
+
+
+def build_day(date, which, start=8):
+    """Your real day. If the weather or a calendar fails, the rest still works and it says what was missing."""
+    problems, forecast = [], {"now": None, "today": [], "tomorrow": []}
+    try:
+        forecast = weather.real()
+    except (httpx.HTTPError, KeyError, ValueError):
+        problems.append("I couldn't get the weather. I'll try again in a few minutes.")
+    found, connected = calendars.read_all(date)
+    problems += [f"{c['name']}: {c['problem']}" for c in connected if c["problem"]]
+    return {
+        "calendars": connected,
+        "events": [prepare(hours=forecast[which], start=start, busy=busy_hours(found, skip=e), **e) for e in found],
+        "weather": forecast[which],
+        "now": forecast["now"],
+        "problems": problems,
+    }
+
+
+def busy_hours(events, skip):
+    """The hours when you already have another plan, so they aren't suggested."""
+    return {
+        h for e in events if e is not skip and not e["all_day"]
+        for h in range(int(e["hour"]), max(int(e["hour"]) + 1, ceil(e["end"])))
+    }
+
+
+# POST instead of GET so the title, which may be private, isn't written in the address.
+@app.post("/api/try")
+def try_plan(p: Trial):
+    """A made-up event with made-up weather, to play with the combinations."""
+    # the scene doesn't depend on the weather, so first get the hour and then simulate the rain there
+    hour = prepare(p.title, [])["hour"]
+    hours = weather.simulate(int(hour), p.rain, p.temperature)
+    return {"events": [prepare(p.title, hours)], "weather": hours, "now": None, "problems": []}
+
+
+@app.post("/api/calendars")
+def connect_calendar(data: Link):
+    try:
+        calendars.connect(data.link)
+    except calendars.CalendarError as e:
+        raise HTTPException(400, str(e))
+    return {"ok": True}
+
+
+@app.delete("/api/calendars/{number}")
+def disconnect_calendar(number: int):
+    calendars.disconnect(number)
+    return {"ok": True}
+
+
+@app.get("/api/scenes")
+def scenes():
+    return sorted(model().regression.classes_.tolist())
+
+
+@app.post("/api/correct")
+def correct(c: Correction):
+    if c.scene not in scenes():
+        raise HTTPException(422, "That scene doesn't exist")
+    memory.correct(remove_hour(c.title), c.scene)
+    return {"ok": True}
+
+
+app.mount("/", StaticFiles(directory=Path(__file__).parent.parent / "web", html=True))
