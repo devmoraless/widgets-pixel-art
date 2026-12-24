@@ -40,7 +40,7 @@ echo.
 echo Starting... it opens by itself in a few seconds: http://127.0.0.1:8000  To stop it: Ctrl+C
 rem Waits for the model to load before opening the browser
 start "" /min cmd /c "timeout /t 12 /nobreak >nul & start http://127.0.0.1:8000"
-.venv\Scripts\python -m uvicorn server.main:app --reload --reload-dir server --reload-dir classifier
+.venv\Scripts\python -m uvicorn server.main:app --reload --reload-dir server --reload-dir classifier --reload-dir catalog
 goto :eof
 
 :nopython

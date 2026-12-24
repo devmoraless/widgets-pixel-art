@@ -42,20 +42,33 @@ The app only reads. Any `.ics` link works, not just Google's.
 1. `server/calendars.py` reads today's events.
 2. `server/memory.py` checks if you already corrected that title.
 3. `server/hours.py` gets the hour from the title if your calendar doesn't have it.
-4. `classifier/model.py` picks the scene: Soccer. If in doubt, you get a normal day.
-5. `server/weather.py` gives the current weather and the hourly forecast.
-6. `server/notices.py` combines event and weather: "70% chance of rain during your match".
-7. `web/day.js` builds the day, and `web/scenes.js` and `web/more-scenes.js` draw it.
+4. `catalog/catalog.py` looks for a specific activity, such as swimming or guitar. There isn't one here.
+5. `classifier/model.py` picks the scene: Soccer. If in doubt, you get a normal day.
+6. `server/weather.py` gives the current weather and the hourly forecast.
+7. `server/notices.py` combines event and weather: "70% chance of rain during your match".
+8. `web/day.js` builds the day, and `web/scenes.js` and `web/more-scenes.js` draw it. Catalog activities are put together by `web/pieces.js`.
+
+## The catalog
+
+172 activities ready to use, each one a short recipe made of shared pieces: 23 places, 49 actions and 16 props.
+
+```json
+{"id": "swimming", "words": ["natacion", "nadar", "alberca"], "place": "pool", "do": "swim", "text": "One more lap"}
+```
+
+To add one, copy a line of `catalog/activities.json` and change its words and pieces. `python -m pytest` tells you if a piece doesn't exist.
+
+![Twelve catalog activities](docs/catalog.png)
 
 ## The model
 
-Three clues (words, pieces of words and spaCy vectors) go into a logistic regression with 23 scenes. The AI only picks the scene: every drawing is made by hand, in code.
+Three clues (words, pieces of words and spaCy vectors) go into a logistic regression with 24 scenes. The AI only picks the scene: every drawing is made by hand, in code.
 
 | | Result |
 | --- | --- |
-| 5-fold cross-validation, 633 titles | 74% |
-| Exam, 202 titles it never studied | 90% |
-| Exam titles it was sure enough to answer | 151, with 3 wrong |
+| 5-fold cross-validation, 665 titles | 74% |
+| Exam, 209 titles it never studied | 89% |
+| Exam titles it was sure enough to answer | 163, with 3 wrong |
 
 Most titles were made up, so expect a lower score with real calendars.
 
@@ -73,3 +86,4 @@ To teach it more, add rows to `classifier/titles.csv` and open `start.bat` again
 
 - Some of the training titles: [MASSIVE](https://github.com/alexa/massive), by Amazon, CC BY 4.0. They were relabeled with this app's scenes.
 - Weather: [Open-Meteo](https://open-meteo.com/), free for non-commercial use.
+- Places in `catalog/destinations.json`: [GeoNames](https://www.geonames.org/), CC BY 4.0, and [Unicode CLDR](https://cldr.unicode.org/).

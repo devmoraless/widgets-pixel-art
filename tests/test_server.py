@@ -41,10 +41,48 @@ def try_title(title, **simulated):
     ("posada con los primos", "posada"),
     ("boda de mi prima", "wedding"), ("misa domingo", "mass"),
     ("velorio", "mass"), ("bautizo de mi sobrino", "ceremony"), ("ceremonia de graduacion", "ceremony"),
-    ("gym pierna", "exercise"), ("cine con dani", "movies"), ("TAREAS", "homework"), ("Leer la biblia", "rest"), ("super", "normal"),
+    ("gym pierna", "exercise"), ("cine con dani", "movies"), ("TAREAS", "homework"), ("Leer", "reading"), ("Leer la biblia", "reading"), ("siesta", "rest"), ("taller de lectura escuela", "school"), ("super", "normal"),
 ])
 def test_each_title_gets_its_drawing(title, drawing):
     assert try_title(title)["drawing"] == drawing
+
+
+@pytest.mark.parametrize("title, activity", [
+    ("natación", "swimming"), ("clase de natacion 7am", "swimming"), ("yoga con ana", "yoga"), ("partido de tenis", "tennis"),
+    ("tenis de mesa", "table_tennis"), ("clase de guitarra", "guitar"), ("terapia", "therapy"), ("pintar", "painting"),
+    ("lucha libre arena mexico", "lucha_libre"), ("ver el partido", "watch_game"), ("carne asada con los primos", "bbq"),
+    ("examen de calculo", "exam"), ("videojuegos con dani", "video_games"), ("recoger paquete", "package"),
+    ("tomar pastilla 8pm", "pill"), ("tomar agua", "water"), ("agua", "water"), ("comida", "lunch"), ("comida 2pm", "lunch"),
+    ("desayuno", "breakfast"), ("cena", "dinner"), ("bañarme", "shower"), ("bañar al perro", "dog_bath"), ("sacar la basura", "trash"),
+])
+def test_the_catalog_knows_specific_activities(title, activity):
+    e = try_title(title)
+    assert e["recipe"]["id"] == activity and e["drawing"] == "catalog"
+
+
+@pytest.mark.parametrize("title", [
+    "comprar tenis", "examen de sangre", "cambiar bateria del coche", "servicio de la moto", "cumple de ana en el boliche",
+    "fut con los cuates", "gym pierna", "leer", "limpiar la cocina", "pintar las uñas", "junta de avance",
+    "comida con mi mamá", "cena con fer 💕", "comida de trabajo", "pagar el agua", "comprar medicina", "comida con amigos",
+])
+def test_the_catalog_doesnt_meddle(title):
+    assert try_title(title)["recipe"] is None
+
+
+def test_a_correction_beats_the_catalog():
+    web.post("/api/correct", json={"title": "natacion", "scene": "Rest"})
+    assert try_title("natacion")["drawing"] == "rest"
+
+
+def test_trips_say_where():
+    assert try_title("vuelo a Cancún")["destination"] == "cancun"
+    assert try_title("Oaxaca")["drawing"] == "trip"
+    assert try_title("ver a Sofía")["drawing"] != "trip"
+
+
+def test_outdoor_activities_get_rain_notices():
+    assert "80%" in try_title("ciclismo", rain=80)["notice"]
+    assert try_title("natacion", rain=80)["notice"] is None
 
 
 def test_full_combination():

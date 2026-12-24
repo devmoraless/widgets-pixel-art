@@ -27,6 +27,7 @@ const LIT = new Set([
   church,
   eventHall,
   mall,
+  reading,
 ]);
 const INDOORS = new Set([...LIT, home, waitingRoom, clinic, cinema]);
 
@@ -82,23 +83,35 @@ const DRAWINGS = {
   ceremony: { draw: eventHall, text: 'Everyone together', lasts: 1.5, before: [[-1, 'commute', reforma, () => 'On the way']] },
   wedding: { draw: church, text: 'To the newlyweds!', lasts: 3, before: [[-1, 'commute', reforma, () => 'Off to the wedding']] },
   shopping: { draw: mall, text: 'Out shopping', lasts: 1.5, before: [[-0.5, 'commute', reforma, () => 'Off to the mall']] },
+  reading: { draw: reading, text: 'Lost in a good book', lasts: 1, before: [] },
   rest: { draw: hammock, text: 'Some time for yourself', lasts: 2, before: [] },
   normal: { draw: reforma, text: null, lasts: 1, before: [] },
 };
+
+// How to draw an event: from the catalog, if it has a recipe, or one of the scenes above
+const drawingOf = (e) =>
+  e.recipe
+    ? {
+        draw: compose,
+        text: e.recipe.text,
+        lasts: e.recipe.lasts,
+        before: e.recipe.home ? [] : [[-0.5, 'commute', reforma, () => 'On the way']],
+      }
+    : DRAWINGS[e.drawing];
 
 const clockText = (h) => {
   const m = Math.round(h * 60);
   return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 };
 
-const endOf = (e) => (e.end > e.hour ? e.end : e.hour + DRAWINGS[e.drawing].lasts);
+const endOf = (e) => (e.end > e.hour ? e.end : e.hour + drawingOf(e).lasts);
 
 // Returns the parts of the day in order: [{ from, id, draw, text, event }]
 function buildDay(events) {
   let parts = BASE.map(([from, id, draw, text]) => ({ from, id, draw, text }));
   let busy = 0; // the previous event lasts until here: the commute to the next one doesn't cover it
   for (const e of [...events].sort((a, b) => a.hour - b.hour)) {
-    const d = DRAWINGS[e.drawing];
+    const d = drawingOf(e);
     const end = endOf(e);
     const mine = d.before.map(([x, id, draw, text]) => ({ from: e.hour + x, id, draw, text, event: e }));
     mine.push({

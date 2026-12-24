@@ -520,7 +520,7 @@ ver series,Rest,Train,Made up
 meditar,Rest,Train,Made up
 dia de descanso,Rest,Train,Made up
 relax,Rest,Train,Made up
-leer un libro,Rest,Train,Made up
+leer un libro,Reading,Train,Made up
 netflix,Rest,Train,Made up
 vacaciones en casa,Rest,Train,Made up
 dormir tarde,Rest,Train,Made up
@@ -532,7 +532,7 @@ descanso,Rest,Test,Made up
 dormir,Rest,Test,Made up
 ver netflix,Rest,Test,Made up
 dia off,Rest,Test,Made up
-leer,Rest,Test,Made up
+leer,Reading,Test,Made up
 ver lo de juan,Normal day,Train,Made up
 no olvidar!!,Normal day,Train,Made up
 llega paquete,Normal day,Train,Made up
@@ -830,7 +830,46 @@ tareas,School,Train,Made up
 hacer tarea,School,Train,Made up
 hacer la tarea,School,Train,Made up
 tareas pendientes de la escuela,School,Train,Made up
-leer la biblia,Rest,Train,Made up
-lectura de la biblia,Rest,Train,Made up
-leer mi libro,Rest,Train,Made up
-leer un rato,Rest,Train,Made up
+leer la biblia,Reading,Train,Made up
+lectura de la biblia,Reading,Train,Made up
+leer mi libro,Reading,Train,Made up
+leer un rato,Reading,Train,Made up
+lectura,Reading,Train,Made up
+leer 30 minutos,Reading,Train,Made up
+leer mi novela,Reading,Train,Made up
+leer capítulo 5,Reading,Train,Made up
+leer antes de dormir,Reading,Train,Made up
+terminar el libro,Reading,Train,Made up
+club de lectura,Reading,Train,Made up
+club de lectura con las amigas,Reading,Train,Made up
+hora de lectura,Reading,Train,Made up
+avanzar con el libro,Reading,Train,Made up
+leer manga,Reading,Train,Made up
+leer comics,Reading,Train,Made up
+estudio bíblico,Reading,Train,Made up
+leer la palabra,Reading,Train,Made up
+devocional,Reading,Train,Made up
+lectura diaria,Reading,Train,Made up
+leer harry potter,Reading,Train,Made up
+ir a la biblioteca a leer,Reading,Train,Made up
+leer cuento a mi hijo,Reading,Train,Made up
+leer 20 páginas,Reading,Train,Made up
+empezar libro nuevo,Reading,Train,Made up
+leer el periódico,Reading,Train,Made up
+leer poesía,Reading,Train,Made up
+leer en el parque,Reading,Train,Made up
+leer biblia,Reading,Test,Made up
+leer un capitulo,Reading,Test,Made up
+lectura nocturna,Reading,Test,Made up
+leer 10 paginas,Reading,Test,Made up
+acabar mi libro,Reading,Test,Made up
+rato de lectura,Reading,Test,Made up
+leer cien años de soledad,Reading,Test,Made up
+cena con mi mamá,Family,Train,Made up
+cena con mis papás,Family,Train,Made up
+comida con mi hermana,Family,Train,Made up
+desayuno con mi abuela,Family,Train,Made up
+graduación,Ceremony,Train,Made up
+mi graduación,Ceremony,Train,Made up
+graduación de mi hermano,Ceremony,Train,Made up
+comida china con amigos,Friends,Train,Made up

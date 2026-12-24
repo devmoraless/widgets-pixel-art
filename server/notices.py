@@ -19,6 +19,7 @@ CHURCH = {
 }
 ONLINE = {"zoom", "meet", "teams", "online", "linea", "virtual"}
 OUTDOORS = {"correr", "corrida", "running", "trotar", "bici", "bicicleta", "caminar", "caminata", "parque", "rodada"}
+OPEN_AIR = {"field", "park", "mountain", "beach", "sea", "snow", "garden", "clouds"}  # places from web/pieces.js
 VET = {"vet", "veterinario", "veterinaria", "vacuna", "vacunas", "estetica"}
 
 
@@ -74,15 +75,18 @@ IF_IT_RAINS = {
 }
 
 
-def make_notice(scene, title, hour, weather, end=None, start=8, busy=()):
+def make_notice(scene, title, hour, weather, end=None, start=8, busy=(), place=None):
     """weather: list of {"hour": 18, "rain": 70, "temperature": 16}. Returns a text or None.
 
     It looks at the worst hour of the event; if there's no end time, it assumes 2 hours.
+    "place" comes from the catalog: it tells us for sure if the activity is outdoors.
     """
     words = set(clean(title))
     what = activity(scene, title)
     if words & ONLINE:
         return None
+    if place:
+        what = "Outdoors" if place in OPEN_AIR else "Indoors"
 
     begins = int(hour)
     ends = max(begins + 1, ceil(end)) if end else begins + (3 if what == "Laundry" else 2)
@@ -108,14 +112,14 @@ def make_notice(scene, title, hour, weather, end=None, start=8, busy=()):
         return " ".join(tips) or None
 
     walk = what == "Pet" and not words & VET
-    outside = what == "Exercise" and words & OUTDOORS
+    outside = what == "Outdoors" or (what == "Exercise" and words & OUTDOORS)
     if (walk or outside) and rain >= MIGHT_RAIN:
         length = ends - begins
         other = best_hour(begins, weather, length, start, end=21, busy=busy, free_hours=length)
-        when = "during the walk" if walk else "during your workout"
+        when = "during the walk" if walk else "while you're out there"
         if other is not None:
             return f"{rain}% chance of rain {when}. Better go at {nice_hour(other)}."
-        return f"{rain}% chance of rain {when}. " + ("Keep it short and take an umbrella." if walk else "Better train indoors.")
+        return f"{rain}% chance of rain {when}. " + ("Keep it short and take an umbrella." if walk else "Have a plan B with a roof.")
 
     if what in IF_IT_RAINS and rain >= MIGHT_RAIN:
         when, certain, possible = IF_IT_RAINS[what]
@@ -129,6 +133,6 @@ def make_notice(scene, title, hour, weather, end=None, start=8, busy=()):
             return f"It'll be hot, {highest}°. The pavement burns paws: stick to the shade and take water."
         if outside or what == "Soccer":
             return f"It'll be hot, {highest}°. Take extra water."
-    if lowest <= COLD and what in {"Party", "Posada", "Concert", "Friends"}:
+    if lowest <= COLD and what in {"Party", "Posada", "Concert", "Friends", "Outdoors"}:
         return f"It'll be cold, {lowest}°. Take a jacket."
     return None

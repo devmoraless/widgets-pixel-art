@@ -17,6 +17,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from catalog import catalog
 from classifier.train import MODEL_FILE
 from server import calendars, memory, weather
 from server.hours import event_hour, remove_hour
@@ -43,7 +44,7 @@ DRAWINGS = {
     "Exercise": "exercise", "Trip": "trip", "Concert": "concert", "Movies": "movies", "Pet": "pet",
     "Grooming": "grooming", "Bills": "bills", "Home": "cleaning", "Car": "car",
     "Paperwork": "paperwork", "Ceremony": "ceremony", "Mass": "mass", "Wedding": "wedding",
-    "Shopping": "shopping", "Rest": "rest", "Normal day": "normal",
+    "Shopping": "shopping", "Reading": "reading", "Rest": "rest", "Normal day": "normal",
 }
 
 
@@ -70,10 +71,15 @@ class Link(BaseModel):
 
 
 def pick_scene(title):
-    """1) your correction, 2) the model if it's sure, 3) if in doubt, a normal day (an LLM could go here)."""
+    """1) your correction, 2) the catalog, 3) the model if it's sure, 4) if in doubt, a normal day (an LLM could go here)."""
     saved = memory.recall(title)
     if saved:
         return {"scene": saved, "confidence": 1.0, "source": "correction"}
+    activity = catalog.find(title)
+    if activity:
+        return {"scene": activity["scene"], "confidence": 1.0, "source": "catalog", "activity": activity}
+    if catalog.is_just_a_place(title):  # "Oaxaca", nothing else
+        return {"scene": "Trip", "confidence": 1.0, "source": "catalog"}
     scenes, confidences = model().classify([title])
     scene, confidence = str(scenes[0]), float(confidences[0])
     if confidence >= model().min_confidence:
@@ -84,15 +90,18 @@ def pick_scene(title):
 def prepare(title, hours, hour=None, end=None, all_day=False, start=8, busy=()):
     """Gives an event its scene, its drawing and its notice."""
     r = pick_scene(remove_hour(title))
+    found = r.pop("activity", None)
     if hour is None:
-        hour = event_hour(title, r["scene"])
+        hour = event_hour(title, r["scene"], found["hour"] if found else None)
     return r | {
         "title": title,
         "hour": hour,
         "end": end,
         "all_day": all_day,
-        "drawing": DRAWINGS[activity(r["scene"], title)],
-        "notice": make_notice(r["scene"], title, hour, hours, end, start, busy),
+        "drawing": "catalog" if found else DRAWINGS[activity(r["scene"], title)],
+        "recipe": catalog.recipe(found) if found else None,
+        "destination": catalog.destination(title) if r["scene"] == "Trip" else None,
+        "notice": make_notice(r["scene"], title, hour, hours, end, start, busy, place=found["place"] if found else None),
     }
 
 

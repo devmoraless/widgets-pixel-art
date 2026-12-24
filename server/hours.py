@@ -6,7 +6,7 @@ A_LAS = r"\ba las? (\d{1,2})(?::(\d{2}))?\b"  # "a las 5" = at 5
 USUAL_HOUR = {
     "Doctor": 11, "Soccer": 18, "Romantic date": 20, "Home": 13, "Party": 21, "Birthday": 17,
     "School": 9, "Work": 10, "Friends": 15, "Family": 14, "Exercise": 8, "Trip": 12,
-    "Concert": 20, "Movies": 19, "Pet": 17, "Car": 11, "Paperwork": 10, "Shopping": 16, "Rest": 16,
+    "Concert": 20, "Movies": 19, "Pet": 17, "Car": 11, "Paperwork": 10, "Shopping": 16, "Reading": 20, "Rest": 16,
 }
 
 
@@ -30,6 +30,6 @@ def remove_hour(title):
     return " ".join(without.split()) or title
 
 
-def event_hour(title, scene):
+def event_hour(title, scene, usual=None):
     h = find_hour(title)
-    return h if h is not None else USUAL_HOUR.get(scene, 12)
+    return h if h is not None else usual or USUAL_HOUR.get(scene, 12)

@@ -49,7 +49,7 @@ function patrol(T, a, b, v) {
   return q < span ? { x: Math.round(a + q), d: 1 } : { x: Math.round(b - (q - span)), d: -1 };
 }
 
-/* o: x,y feet · d direction · pose stand|walk|sit · hold cup|lolly|umb|taco|flowers|up · height: how far the arms stretch when raised */
+/* o: x,y feet · d direction · pose stand|walk|sit · hold cup|book|lolly|umb|taco|flowers|up · hands, legs: free positions · gear(x, by, hy): what they carry · height: how far the arms stretch when raised */
 function guy(o) {
   flip = o.d < 0 ? o.x : null;
   const T = o.T,
@@ -78,7 +78,13 @@ function guy(o) {
       }
       px(ux, uy - 2, 1);
     }
-    if (sit) {
+    if (o.legs) {
+      // free legs: where each foot goes, counted from the hip
+      o.legs.forEach(([a, b], i) => {
+        for (let q = 0; q < 2; q++) line(x + (i ? 1 : -4), hip + q, x + a, hip + b + q, leg - (i ? 0 : 0.6), 0, 4);
+        rect(x + a - 1, hip + b, 6, 3, i ? 4.5 : 3.6);
+      });
+    } else if (sit) {
       const sw = o.swing ? Math.sin(T * 3) * 2 : 0;
       rect(x - 4, hip - 4, 12, 5, leg);
       rect(x + 5, hip - 1, 4, 8, leg - 0.4);
@@ -120,7 +126,10 @@ function guy(o) {
         line(x - 1, by + 4, ax, ay + 1, av, ak, 3);
         rect(ax + 1, ay, 3, 3, 2.2, 2);
       };
-      if (o.reach) {
+      if (o.hands) {
+        // free hands: where each one goes, counted from the shoulders
+        for (const [a, b] of o.hands) arm(x + Math.round(a), by + Math.round(b));
+      } else if (o.reach) {
         const w = Math.round(Math.sin(T * 2.2));
         arm(x + 9, by + 4 + w);
       } else if (o.hold == 'cup') {
@@ -128,6 +137,15 @@ function guy(o) {
         rect(x + 7, by + 1, 6, 6, 5);
         px(x + 13, by + 3, 4);
         px(x + 13, by + 4, 4);
+      } else if (o.hold == 'book') {
+        // open book: two pages, and every few seconds one of them turns
+        const turn = (T % 5) / 0.5;
+        arm(x + 5, by + 6);
+        for (let i = 0; i < 9; i++) {
+          rect(x + 8 + i, by + 7 - Math.abs(i - 4) * 0.5, 1, 3, 2, 1);
+          rect(x + 8 + i, by - 1 - Math.abs(i - 4) * 0.5, 1, 8, i == 4 ? 3 : 5);
+        }
+        if (turn < 1) rect(x + 15 - turn * 7, by - 5 + Math.abs(turn - 0.5) * 4, 2, 9, 4);
       } else if (o.hold == 'lolly') {
         const u = Math.sin(T * 1.4) > 0.2 ? -3 : 0;
         arm(x + 5, by + 5 + u);
@@ -169,6 +187,7 @@ function guy(o) {
     },
     o.hold == 'cup' ? 0 : 0.6,
   );
+  if (o.gear) cut(() => o.gear(x, by, hy)); // whatever they carry, drawn on their side
   if (o.hold == 'cup')
     for (let i = 0; i < 5; i++) px(x + 9 + Math.sin(T * 2 + i) * 1.4, by - 2 - i * 2 - ((T * 3) % 2), 4.6 - i * 0.3);
   flip = null;

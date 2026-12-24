@@ -1,5 +1,7 @@
 # Recipe: adding a scene
 
+Try the catalog first: if the pieces in `web/pieces.js` are enough, one line in `catalog/activities.json` does it. This recipe is for scenes that deserve their own drawing.
+
 Example: Beach. First add it as a category, with its titles, in `classifier/titles.csv`.
 
 1. **Draw it** in `web/more-scenes.js` with a function `beach(s, T)`. Copy the structure of `dinner` if it's indoors (it starts with `room`) or `rooftop` if it's outdoors (it starts with `city` and ends with `rain`).

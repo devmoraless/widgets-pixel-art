@@ -155,6 +155,7 @@ function render() {
     const why = {
       model: `The model is ${s}% sure.`,
       correction: "That's how you taught me.",
+      catalog: `From the catalog: ${selected.recipe?.name ?? 'a place'}.`,
       doubt: `Not sure: it sounded like ${selected.guess}, but only ${s}%.`,
     }[selected.source];
     const missing =
@@ -312,9 +313,10 @@ const setText = (id, text) => {
 
 function paint() {
   const s = state();
-  const indoors = INDOORS.has(s.draw);
-  setPal(h, s.flash && !indoors, Math.min(1, s.r * 1.15) * (indoors ? 0.5 : 1), s.n, LIT.has(s.draw));
-  const key = s.id + s.draw.name;
+  const recipe = s.draw === compose;
+  const indoors = recipe ? inside(s.event) : INDOORS.has(s.draw);
+  setPal(h, s.flash && !indoors, Math.min(1, s.r * 1.15) * (indoors ? 0.5 : 1), s.n, recipe ? indoors : LIT.has(s.draw));
+  const key = s.id + s.draw.name + (recipe ? s.event.recipe.id : '');
   if (paintedScene && paintedScene !== key) {
     old.set(out);
     dissolve = calm ? 1 : 0;

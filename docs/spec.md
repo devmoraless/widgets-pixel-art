@@ -13,6 +13,7 @@
 - The weather is visible in the drawing.
 - If the weather affects your plan, a notice suggests what to do.
 - If you correct a scene, it remembers.
+- A catalog of 172 specific activities (swimming, guitar, therapy...) with their own scene, and trips that show the destination.
 
 ## Scenes
 
@@ -44,10 +45,21 @@
 | Mass and funerals | Quiet church | No |
 | Wedding | Church with the newlyweds | Rain: umbrella |
 | Shopping | Mall | No |
+| Reading | Armchair, with what you imagine | No |
 | Rest | Hammock | No |
 | Normal day | The city | No |
 
-The classifier knows 23 categories. Wedding, Mass, Posada, Homework and Laundry are variants found by keywords in the title. If in doubt, you get a normal day.
+The classifier knows 24 categories. Wedding, Mass, Posada, Homework and Laundry are variants found by keywords in the title. If in doubt, you get a normal day.
+
+## The catalog
+
+Who decides, in order: your correction, the catalog, the model, and if nobody is sure, a normal day.
+
+- Each activity in `catalog/activities.json` is a recipe: a place, an action, a few props and a line of text. `web/pieces.js` knows how to draw those pieces.
+- It's free, instant and works offline. No AI runs when you use it.
+- It stays out of the way when you are buying, paying or fixing something: "comprar tenis" is shopping, not tennis.
+- Activities outdoors get weather notices by themselves.
+- Next: for something very rare that isn't in the catalog, an AI writes a recipe with these same pieces. It would only receive the activity, never the whole title, and `tests/test_catalog.py` has the checks its recipes must pass.
 
 ## Notice thresholds
 

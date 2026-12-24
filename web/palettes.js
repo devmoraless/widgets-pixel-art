@@ -12,12 +12,13 @@ for (const p of Object.values(P)) {
   p.m = p.m.map(hex);
   p.bg = hex(p.bg);
 }
-// extra ramps: 1 red, 2 skin, 3 yellow, 4 green
+// extra ramps: 1 red, 2 skin, 3 yellow, 4 green, and 5 water and snow, which has six tones like the palettes
 const EX = [
   ['#5c1626', '#a32838', '#dd4a45', '#f79a7e'],
   ['#6b3a2e', '#b56f4c', '#e3a273', '#f7c79a'],
   ['#7a4a16', '#c98420', '#f4b73a', '#ffe08a'],
   ['#143f2c', '#2f7d46', '#63b557', '#b9dd84'],
+  ['#123a4a', '#17587b', '#2489b4', '#6bbccb', '#b5e2da', '#fbf6e2'],
 ].map((r) => r.map(hex));
 const KEY = [
   [6, 'night'],
@@ -59,7 +60,7 @@ function setPal(h, inv, rain, night, light) {
       r.map((c, j) =>
         m3(
           c.map((z) => z * l),
-          m[[0, 1, 3, 5][j]],
+          m[r.length > 4 ? j : [0, 1, 3, 5][j]],
           tt,
         ),
       ),

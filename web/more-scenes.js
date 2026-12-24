@@ -344,7 +344,10 @@ function airport(s, T) {
   cut(() => rect(0, 150, W, 4, 5 - n));
   // departures board
   cut(() => rect(8, 60, 64, 38, 0.3));
-  ['CUN 11:30', 'OAX 12:10', 'MID 14:00'].forEach((t, i) => tiny(t, 13, 65 + i * 10, i === Math.floor(T / 2) % 3 ? 3 : 2.4, 3));
+  // your destination, if the title says it; otherwise, any three flights
+  const going = s.event.destination?.toUpperCase().slice(0, 14);
+  const rows = going ? [going, clockText(s.event.hour), 'ON TIME'] : ['CUN 11:30', 'OAX 12:10', 'MID 14:00'];
+  rows.forEach((t, i) => tiny(t, 13, 65 + i * 10, (going ? i === 0 : i === Math.floor(T / 2) % 3) ? 3 : 2.4, 3));
   cut(() => {
     for (let i = 0; i < 3; i++) {
       rect(168 + i * 20, 158, 18, 4, 2, 1);
@@ -1130,6 +1133,118 @@ function mall(s, T) {
   guy({ x, y: 183, T, d, pose: 'walk', seed: 0.2, scarf: s.cold });
   bag(x + d * 16, 168, 3);
   bag(x + d * 10, 170, 4);
+  finish();
+}
+
+/* ---------- reading: the armchair, and what you imagine ---------- */
+const STORIES = [
+  // a ship at sea
+  (x, y, T) => {
+    const up = Math.round(Math.sin(T * 2));
+    rect(x - 9, y + 2 + up, 19, 4, 2, 3);
+    rect(x - 7, y + 6 + up, 15, 2, 1.4, 3);
+    rect(x, y - 11 + up, 1, 13, 1, 3);
+    for (let i = 0; i < 9; i++) rect(x + 2, y - 10 + i + up, i, 1, 2, 1);
+    for (let i = -24; i < 25; i++) rect(x + i, y + 7 + Math.sin(i * 0.5 + T * 3) * 1.2, 1, 3, 2.2);
+  },
+  // a castle
+  (x, y, T) => {
+    for (const [a, h] of [
+      [-14, 14],
+      [8, 14],
+      [-6, 9],
+    ]) {
+      rect(x + a, y + 9 - h, a === -6 ? 14 : 7, h, 2.6, 3);
+      for (let i = 0; i < (a === -6 ? 14 : 7); i += 3) rect(x + a + i, y + 7 - h, 2, 2, 2.6, 3);
+    }
+    rect(x - 2, y + 3, 5, 6, 0.8);
+    for (const a of [-11, 11]) {
+      rect(x + a, y - 14, 1, 8, 1);
+      rect(x + a + 1, y - 14 + (Math.sin(T * 5 + a) > 0 ? 1 : 0), 5, 3, 2, 1);
+    }
+  },
+  // a planet with its ring
+  (x, y, T) => {
+    disc(x, y, 9, (a, b) => (a + b < -4 ? 3 : b % 4 === 0 ? 1.6 : 2.2), 1);
+    for (let i = 0; i < 60; i++) {
+      const a = (i / 60) * 6.283;
+      if (Math.sin(a) > -0.2) rect(x + Math.cos(a) * 16, y + Math.sin(a) * 4, 2, 2, 1.7, 3);
+    }
+    for (let i = 0; i < 5; i++)
+      if (Math.sin(T * 3 + i * 2) > -0.3) rect(x + [-21, 20, -17, 15, 23][i], y + [-6, -8, 8, 9, 3][i], 2, 2, 2.4, 3);
+  },
+];
+function reading(s, T) {
+  s.lamp = 1;
+  room(s, T, 1.6, LEFT_WINDOW);
+  // bookshelf
+  cut(() => rect(182, 58, 50, 122, 1.4, 3));
+  for (let f = 0; f < 5; f++) {
+    rect(185, 62 + f * 23, 44, 20, 0.7, 3);
+    for (let i = 0, x = 186; x < 224; i++) {
+      const w = 3 + Math.floor(hash(i, f + 11) * 3);
+      const h = 12 + Math.floor(hash(i, f + 31) * 6);
+      if (hash(i, f + 51) > 0.12) {
+        rect(x, 82 + f * 23 - h, w, h, (a) => (a ? 2 : 2.8), [1, 3, 4, 0][Math.floor(hash(i, f + 71) * 4)]);
+        rect(x, 85 + f * 23 - h, w, 1, 4.6);
+      }
+      x += w + 1;
+    }
+    rect(182, 82 + f * 23, 50, 3, 2.4, 3);
+  }
+  // rug
+  cut(() => disc(118, 179, 56, (a, b) => (Math.hypot(a, b * 7) % 16 < 5 ? 3 : 2), 1, 0.13));
+  // floor lamp
+  cut(() => {
+    rect(82, 114, 2, 64, 1.4);
+    rect(77, 177, 12, 3, 1.4);
+    for (let j = 0; j < 14; j++) rect(77 - j * 0.35, 102 + j, 12 + j * 0.7, 1, 3, 3);
+  });
+  add(83, 122, 70, 0.6 + s.n * 1.1);
+  // armchair and you
+  cut(() => {
+    rect(94, 130, 13, 44, (a) => (a < 3 ? 2.5 : 1.8), 4);
+    rect(96, 160, 46, 14, (a, b) => (b < 3 ? 2.6 : 1.8), 4);
+    rect(97, 174, 4, 5, 1.4, 3);
+    rect(136, 174, 4, 5, 1.4, 3);
+  });
+  guy({ x: 116, y: 161, T, d: 1, pose: 'sit', hold: 'book', seed: 0.2, scarf: s.cold });
+  cut(() => rect(104, 157, 22, 6, (a, b) => (b < 2 ? 2.8 : 2.1), 4)); // armrest
+  // side table with something warm
+  cut(() => {
+    rect(152, 158, 24, 3, 3, 3);
+    rect(155, 161, 3, 19, 2, 3);
+    rect(170, 161, 3, 19, 1.6, 3);
+  });
+  cut(() => {
+    rect(159, 150, 8, 8, 5);
+    rect(167, 152, 2, 4, 4);
+  });
+  steam(163, 147, T, 5);
+  // the thought bubble: a different story every 6 seconds
+  const cx = 132;
+  const cy = 84 + Math.round(Math.sin(T * 1.1) * 1.4);
+  const t = T % 6;
+  const size = Math.min(1, t * 2.5, (6 - t) * 2.5); // opens and closes between stories
+  if (size > 0.15) {
+    cut(() => {
+      for (const [a, b, r] of [
+        [0, 0, 19],
+        [-18, 3, 14],
+        [18, 3, 14],
+        [-9, -8, 13],
+        [10, -8, 13],
+      ])
+        disc(cx + a * size, cy + b * size, r * size, 5);
+    });
+    if (size === 1) STORIES[Math.floor(T / 6) % 3](cx, cy, T);
+  }
+  for (const [x, y, r, when] of [
+    [123, 124, 2, 0.1],
+    [126, 115, 3, 0.25],
+  ])
+    if (size > when) cut(() => disc(x, y, r, 5));
+  cat(60, 176, T);
   finish();
 }
 

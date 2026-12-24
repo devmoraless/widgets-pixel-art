@@ -11,7 +11,8 @@ Read `docs/spec.md` before changing anything big.
 
 ## Decisions that don't change without asking
 
-- The AI picks the scene; it never generates the drawings.
+- The AI never generates drawings. It picks a scene and, at most, writes a catalog recipe with pieces that already exist.
+- The order is: your correction, the catalog, the model, a normal day.
 - Weather notices are rules in `server/notices.py`, without AI. The web page doesn't repeat those rules.
 - A notice always gives the probability and only shows up if the person can do something about it.
 - If the model is in doubt, show "Normal day". Never an error or an empty screen.
