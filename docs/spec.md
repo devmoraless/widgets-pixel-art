@@ -56,10 +56,15 @@ The classifier knows 24 categories. Wedding, Mass, Posada, Homework and Laundry 
 Who decides, in order: your correction, the catalog, the model, and if nobody is sure, a normal day.
 
 - Each activity in `catalog/activities.json` is a recipe: a place, an action, a few props and a line of text. `web/pieces.js` knows how to draw those pieces.
+- `catalog/languages/` says how each activity is written in six languages. All of them are searched at once.
 - It's free, instant and works offline. No AI runs when you use it.
 - It stays out of the way when you are buying, paying or fixing something: "comprar tenis" is shopping, not tennis.
 - Activities outdoors get weather notices by themselves.
 - Next: for something very rare that isn't in the catalog, an AI writes a recipe with these same pieces. It would only receive the activity, never the whole title, and `tests/test_catalog.py` has the checks its recipes must pass.
+
+## Christmas
+
+From December 1 to January 6 there is a tree at home. On the night of the 24th, Santa flies past the window and leaves a gift while you sleep; on the 25th the gifts are under the tree. It's in `web/christmas.js` and goes by the date, so it comes back every year.
 
 ## Notice thresholds
 

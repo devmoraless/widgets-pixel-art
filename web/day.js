@@ -118,7 +118,7 @@ function buildDay(events) {
       from: e.hour,
       id: 'event',
       draw: d.draw,
-      text: () => d.text || `${clockText(e.hour)} to ${clockText(Math.min(end, 23.99))}`,
+      text: () => d.text || t('{from} to {to}', { from: clockText(e.hour), to: clockText(Math.min(end, 23.99)) }),
       event: e,
     });
     let exit = end;

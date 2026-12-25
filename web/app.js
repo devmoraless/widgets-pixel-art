@@ -23,9 +23,13 @@ let dirty = true;
 function baseDay() {
   return buildDay([]);
 }
-function realHour() {
+function clockHour() {
   const d = new Date();
-  return cl(d.getHours() + d.getMinutes() / 60, 6, 23.95);
+  return d.getHours() + d.getMinutes() / 60;
+}
+// The day bar starts at 6: before that, you are asleep
+function realHour() {
+  return cl(clockHour(), 6, 23.95);
 }
 
 /* ---------- server ---------- */
@@ -33,16 +37,16 @@ async function api(path, payload, method = payload ? 'POST' : 'GET') {
   if (typeof phone !== 'undefined') return phone.api(path, payload); // the iPhone app has no server: mobile/page/phone.js
   let r;
   try {
-    r = await fetch(path, {
+    r = await fetch(`${path}?lang=${language}`, {
       method: method,
       headers: { 'Content-Type': 'application/json' },
       body: payload && JSON.stringify(payload),
     });
   } catch {
-    throw new Error("I can't find the server. Run start.bat and reload the page.");
+    throw new Error(t("I can't find the server. Run start.bat and reload the page."));
   }
   const answer = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(typeof answer.detail === 'string' ? answer.detail : "The server didn't understand that");
+  if (!r.ok) throw new Error(t(typeof answer.detail === 'string' ? answer.detail : "The server didn't understand that"));
   return answer;
 }
 
@@ -81,13 +85,15 @@ function renderCalendars() {
       const row = document.createElement('li');
       const remove = document.createElement('button');
       remove.className = 'textlink';
-      remove.textContent = 'Remove';
-      remove.setAttribute('aria-label', `Remove ${c.name}`);
+      remove.textContent = t('Remove');
+      remove.setAttribute('aria-label', t('Remove {name}', { name: c.name }));
       remove.addEventListener('click', async () => {
         await api(`/api/calendars/${i}`, null, 'DELETE');
         showDay();
       });
-      const count = c.problem ? "couldn't be read" : `${c.count} ${c.count === 1 ? 'event' : 'events'} ${dayWord()}`;
+      const count = c.problem
+        ? t("couldn't be read")
+        : t(c.count === 1 ? '1 event {day}' : '{n} events {day}', { n: c.count, day: dayWord() });
       row.append(`${c.name}: ${count}. `, remove);
       return row;
     }),
@@ -103,8 +109,8 @@ async function showTrial(goThere) {
 }
 
 /* ---------- texts ---------- */
-const dayWord = () => (tomorrow ? 'tomorrow' : 'today');
-const DayWord = () => (tomorrow ? 'Tomorrow' : 'Today');
+const dayWord = () => t(tomorrow ? 'tomorrow' : 'today');
+const DayWord = () => t(tomorrow ? 'Tomorrow' : 'Today');
 function say(text, important) {
   $('notice').textContent = text;
   $('notice').className = important ? 'on' : '';
@@ -119,18 +125,18 @@ function render() {
   const withNotice = notices.includes(selected) ? selected : notices[0]; // the one you picked, or the next one
   if (withNotice) say(withNotice.notice, true);
   else if (data.problems?.length) say(data.problems.join(' '));
-  else if (trying) say('Nothing to warn you about for this plan.');
-  else if (!data.calendars?.length) say("Connect your calendar and I'll tell you here if the weather gets in the way.");
+  else if (trying) say(t('Nothing to warn you about for this plan.'));
+  else if (!data.calendars?.length) say(t("Connect your calendar and I'll tell you here if the weather gets in the way."));
   else
     say(
       data.events.length
-        ? `${DayWord()} the weather won't get in the way of your plans.`
-        : `${DayWord()} you have nothing planned.`,
+        ? t("{Day} the weather won't get in the way of your plans.", { Day: DayWord() })
+        : t('{Day} you have nothing planned.', { Day: DayWord() }),
     );
   if (withNotice && data.problems?.length) $('notice').textContent += ' ' + data.problems.join(' ');
 
   $('day').hidden = !data.events.length;
-  $('when').textContent = trying ? 'Trial plan' : 'Your plans';
+  $('when').textContent = t(trying ? 'Trial plan' : 'Your plans');
   $('days').hidden = trying;
   $('today').setAttribute('aria-pressed', !tomorrow);
   $('tomorrow').setAttribute('aria-pressed', tomorrow);
@@ -140,11 +146,11 @@ function render() {
       const li = document.createElement('li');
       const b = document.createElement('button');
       const hour = document.createElement('span');
-      hour.textContent = e.all_day ? 'All day' : clockText(e.hour);
+      hour.textContent = e.all_day ? t('All day') : clockText(e.hour);
       b.append(hour, document.createTextNode(e.title));
       if (notices.includes(e) && notices.length > 1) {
         const badge = document.createElement('small');
-        badge.textContent = 'See notice';
+        badge.textContent = t('See notice');
         b.append(badge);
       }
       b.setAttribute('aria-pressed', e === selected);
@@ -158,16 +164,19 @@ function render() {
     const s = Math.round(selected.confidence * 100);
     $('scene').value = selected.scene;
     const why = {
-      model: `The model is ${s}% sure.`,
-      correction: "That's how you taught me.",
-      catalog: `From the catalog: ${selected.recipe?.name ?? (selected.scene === 'School' ? 'a school subject' : 'a place')}.`,
-      calendar: "Because of the calendar it's in.",
-      doubt: `Not sure: it sounded like ${selected.guess}, but only ${s}%.`,
+      model: t('The model is {s}% sure.', { s }),
+      correction: t("That's how you taught me."),
+      catalog: t('From the catalog: {name}.', {
+        name: t(selected.recipe?.name ?? (selected.scene === 'School' ? 'a school subject' : 'a place')),
+      }),
+      calendar: t("Because of the calendar it's in."),
+      doubt: t('Not sure: it sounded like {scene}, but only {s}%.', { scene: t(selected.guess || ''), s }),
     }[selected.source];
     const missing =
-      selected.drawing === 'normal' && selected.scene !== 'Normal day' ? " This scene doesn't have a drawing yet." : '';
+      selected.drawing === 'normal' && selected.scene !== 'Normal day' ? ' ' + t("This scene doesn't have a drawing yet.") : '';
     $('why').textContent = why + missing;
   }
+  dispatchEvent(new Event('plans')); // the iPhone app adds its little drawings to the list
   dirty = true;
 }
 
@@ -293,13 +302,19 @@ function paintBar(s) {
 }
 
 /* ---------- painting ---------- */
+let ahead = 0; // days from today of what's being drawn: the widget also paints tomorrow
 function state() {
+  const date = new Date();
+  date.setDate(date.getDate() + (tomorrow ? 1 : ahead));
+  const christmas = christmasAt(date, h);
   const c = weatherAt(h);
   const p = partAt(parts, h);
   const upcoming = p.event || nextEvent(h);
+  const quiet = christmas.santa && p.id === 'sleep' ? t('Shhh, Santa is on his way') : null;
   return {
     ...p,
     h,
+    christmas,
     n: h < 12 ? 1 - ss(6.3, 7.3, h) : ss(18.1, 19.1, h), // how dark it is outside
     r: c.rain,
     wet: c.rain > 0.25,
@@ -308,8 +323,11 @@ function state() {
     fs: Math.floor(T / 7),
     degrees: c.degrees,
     chance: Math.round(c.chance),
-    name: upcoming ? upcoming.title : data.events.length ? `Nothing left ${dayWord()}` : 'Day off',
-    sub: p.event || !upcoming ? p.text(p.event, h) : `${DayWord()} at ${clockText(upcoming.hour)}`,
+    name: upcoming ? upcoming.title : data.events.length ? t('Nothing left {day}', { day: dayWord() }) : t('Day off'),
+    sub:
+      p.event || !upcoming
+        ? quiet || t(p.text(p.event, h))
+        : t('{Day} at {hour}', { Day: DayWord(), hour: clockText(upcoming.hour) }),
   };
 }
 
@@ -332,7 +350,7 @@ function paint() {
   s.draw(s, T);
   clip = [0, 0, W, H];
   paintBar(s);
-  paintTime(clockText(h).padStart(5, '0'), 145, 14);
+  paintTime(clockText(live ? clockHour() : h).padStart(5, '0'), 145, 14);
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
@@ -352,7 +370,7 @@ function paint() {
   setText('temperature', s.degrees === null ? '' : `${Math.round(s.degrees)}°`);
   $('drop').hidden = s.degrees === null || s.chance < 10; // the drop only shows up when there is something to say
   setText('chance', `${s.chance}%`);
-  $('h').setAttribute('aria-valuetext', `${clockText(h)}, ${s.name}, ${s.sub}`);
+  $('h').setAttribute('aria-valuetext', `${clockText(live ? clockHour() : h)}, ${s.name}, ${s.sub}`);
 }
 
 function loop(t) {
@@ -384,13 +402,13 @@ function moveTo(q) {
 }
 function stop() {
   playing = false;
-  $('play').textContent = 'Play the whole day';
+  $('play').textContent = t('Play the whole day');
 }
 $('play').addEventListener('click', () => {
   if (playing) return stop();
   moveTo(6);
   playing = true;
-  $('play').textContent = 'Pause';
+  $('play').textContent = t('Pause');
 });
 $('now').addEventListener('click', () => {
   const changed = trying || tomorrow;
@@ -459,7 +477,7 @@ $('scene').addEventListener('change', async () => {
 /* ---------- calendars ---------- */
 $('connect').addEventListener('submit', async (e) => {
   e.preventDefault();
-  $('linkStatus').textContent = 'Reading your calendar…';
+  $('linkStatus').textContent = t('Reading your calendar…');
   try {
     await api('/api/calendars', { link: $('link').value });
     $('link').value = '';
@@ -496,8 +514,10 @@ $('axis').innerHTML = [
 ]
   .map(([q, l]) => `<span style="left:${xOfHour(q) / 2.4}%">${l}</span>`)
   .join('');
-api('/api/scenes')
-  .then((list) => $('scene').replaceChildren(...list.map((x) => new Option(x))))
+textsReady
+  .then(() => api('/api/scenes'))
+  .then((list) => list.map((x) => new Option(t(x), x)).sort((a, b) => a.text.localeCompare(b.text)))
+  .then((options) => $('scene').replaceChildren(...options))
   .catch(() => {})
   .then(showDay);
 setInterval(() => trying || showDay(), REFRESH_MS);

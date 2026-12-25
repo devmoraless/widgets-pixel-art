@@ -47,7 +47,9 @@ iOS doesn't let a widget play an animation or read the calendar whenever it want
 - `day.js` reads the calendar (read-only) and the weather.
 - `page/brain.js` picks the scene and writes the notices: the same rules as the server, in JavaScript.
 - `page/widget.js`, `page/lock.js`, `widget.js` and `widgets/DayWidget.js` make the widget.
+- `page/look.js` and `page/phone.css` give the page its look on the phone: the drawing from edge to edge and you in each plan of the list.
 - `page/phone.js` answers what the server would answer on the computer.
+- `App.js` also tells the page the language of the iPhone: Spanish or, for any other, English.
 - `build-page.js` joins `../web`, `../catalog` and `page/` into `page.html.js`, which is not in the repo. It runs by itself.
 
 ## What leaves the phone
@@ -56,10 +58,10 @@ Only the coordinates of the Angel of Independence, to ask for the weather. Your 
 
 ## The light model
 
-It is the same model without the spaCy vectors, which weigh 500 MB. It is less accurate, so it answers less often and shows "Normal day" more. The catalog works the same.
+It is the same model without the spaCy vectors, which weigh 500 MB. It is a bit less accurate, so it shows "Normal day" a little more. The catalog works the same.
 
 | | Computer | Phone |
 | --- | --- | --- |
-| 5-fold cross-validation | 75% | 59% |
-| Exam, 209 titles it never studied | 89% | 85% |
-| Exam titles it dares to answer | 161, 4 wrong | 105, 2 wrong |
+| 5-fold cross-validation | 77% | 73% |
+| Exam, 445 titles it never studied | 93% | 93% |
+| Exam titles it dares to answer | 354, 7 wrong | 339, 5 wrong |

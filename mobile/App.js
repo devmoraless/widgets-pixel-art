@@ -1,11 +1,14 @@
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
-import { AppState, Linking, StyleSheet, View } from 'react-native';
+import { AppState, Linking, Settings, StyleSheet, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
 import { readDay, saveCorrections } from './day';
 import page from './page.html.js';
 import { savePictures, showDays } from './widget';
+
+// The first language on the iPhone's list: "es-MX"
+const LANGUAGE = String(Settings.get('AppleLanguages')?.[0] || 'en');
 
 // The page draws and decides; this file only connects it with the iPhone.
 export default function App() {
@@ -53,6 +56,7 @@ export default function App() {
       <WebView
         ref={web}
         source={{ html: page }}
+        injectedJavaScriptBeforeContentLoaded={`window.LANGUAGE = ${JSON.stringify(LANGUAGE)}; true;`}
         originWhitelist={['*']}
         onMessage={answer}
         onShouldStartLoadWithRequest={onlyThePage}

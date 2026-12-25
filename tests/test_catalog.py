@@ -36,12 +36,14 @@ def test_every_activity_is_complete():
 
 
 def test_no_phrase_belongs_to_two_activities():
-    assert max(Counter(p for p, _ in phrases()).values()) == 1
+    owners = {}
+    for phrase, a in phrases():  # the same activity can be written the same in several languages: "yoga"
+        assert owners.setdefault(phrase, a["id"]) == a["id"], phrase
 
 
 def test_every_phrase_leads_to_its_activity():
     for a in activities():
-        for w in a["words"]:
+        for w in catalog.of_activity("activities", a["id"]):
             assert find(w)["id"] == a["id"], w
 
 

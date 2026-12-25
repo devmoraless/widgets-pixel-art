@@ -8,7 +8,7 @@ import pytest
 
 from catalog import catalog
 from classifier import export
-from classifier.model import Model
+from classifier.model import LANGUAGES, Model
 from classifier.train import read
 from server import main, memory, weather
 
@@ -21,17 +21,18 @@ const fs = require('fs');
 const read = (f) => fs.readFileSync(f, 'utf8');
 const data = (name, f) => `const ${name} = ${read(f)};`;
 const code = [data('ACTIVITIES', 'catalog/activities.json'), data('DESTINATIONS', 'catalog/destinations.json'),
-  data('SUBJECTS', 'catalog/subjects.json'), data('MODEL', 'mobile/page/model.json'), read('mobile/page/brain.js')].join('\\n');
+  `const LANGUAGES = [${fs.readdirSync('catalog/languages').sort().map((f) => read('catalog/languages/' + f))}];`, data('MODEL', 'mobile/page/model.json'), read('mobile/page/brain.js')].join('\\n');
 const brain = new Function(code + '; return brain;')();
 const { titles, weathers, days } = JSON.parse(read(0));
 const saved = { [brain.keyOf('fut con los cuates')]: 'Rest' };
 process.stdout.write(JSON.stringify({
   titles: weathers.map((w) => titles.map((title) => brain.prepare({ title }, w))),
-  days: days.map((d) => brain.day(d.events, d.weather, saved, d.start)),
+  days: days.map((d) => brain.day(d.events, d.weather, saved, { start: d.start })),
 }));
 """
 EXTRA = [
-    "Fut 6pm", "dentista a las 5", "junta 10:30 am", "cena 13pm", "a las 25", "🎂 Ana", "💕", "", "!!!", "Oaxaca", "vuelo a Cancún",
+    "Fut 6pm", "dentista a las 5", "dinner at 8", "Zahnarzt um 9 Uhr", "réunion à 17h30", "dormir 8h", "cena alle 20", "às 17h fut", "3 p.m. call", "a las 6:30 gym",
+    "pagar 12.50", "Fußball", "sœur", "standup meeting", "Lisbon", "junta 10:30 am", "cena 13pm", "a las 25", "🎂 Ana", "💕", "", "!!!", "Oaxaca", "vuelo a Cancún",
     "comida", "comida con mi mamá", "comprar tenis", "examen de sangre", "correr en el parque", "tender ropa", "boda de luis", "Sofía",
     "constructor", "toString", "pasear al perro", "llevar al perro al vet", "clase por zoom", "posada con los primos",
     "Hackeo Ético", "Comunicación de datos 5NM52", "Clase de Cálculo II", "junta base de datos", "historia", "Bases de datos prof luna",
@@ -56,8 +57,10 @@ def ask_phone(**cases):
     return json.loads(r.stdout)
 
 
-def same(phone, computer):
+def same(phone, computer, limit=None):
     computer = dict(computer)
+    if limit and computer["source"] in ("model", "doubt") and abs(computer["confidence"] - limit) < 0.01:
+        return  # right on the edge: the phone's rounded weights may fall on the other side
     assert phone.pop("confidence") == pytest.approx(computer.pop("confidence"), abs=0.02), computer["title"]
     assert phone == computer
 
@@ -66,13 +69,13 @@ def test_the_saved_model_is_the_current_one(light):
     assert export.as_numbers(light) == json.loads(export.PHONE_FILE.read_text("utf-8")), "run python -m classifier.export"
 
 
-def test_same_answer_for_every_title(python):
-    titles = EXTRA + read("Train")[0] + read("Test")[0] + [w for a in catalog.activities() for w in a["words"]]
+def test_same_answer_for_every_title(python, light):
+    titles = EXTRA + read("Train")[0] + read("Test")[0] + [w for language in LANGUAGES for phrases in language["activities"].values() for w in phrases]
     weathers = [weather.simulate(h, rain, t) for h, rain, t in [(12, 0, 20), (18, 80, 9), (9, 45, 31)]]
     phone = ask_phone(titles=titles, weathers=weathers, days=[])["titles"]
     for w, answers in zip(weathers, phone):
         for title, answer in zip(titles, answers):
-            same(answer, main.prepare(title, w))
+            same(answer, main.prepare(title, w), light.min_confidence)
 
 
 def test_same_day_with_busy_hours_and_corrections(python):

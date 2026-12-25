@@ -5,8 +5,159 @@ html {
 .phone {
   -webkit-tap-highlight-color: transparent;
 }
+/* The drawing goes from edge to edge and the app takes the dark tone of its day bar, so they look like one thing */
+.phone {
+  --soft: color-mix(in srgb, var(--paper) 13%, transparent);
+}
 .phone main {
-  padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 24px);
+  display: block;
+  padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 28px);
+}
+.phone #side {
+  position: relative;
+}
+.phone #card {
+  width: 100% !important;
+  border-radius: 0;
+  box-shadow: none;
+}
+.phone #card:focus-within {
+  outline: 0;
+}
+/* the wall or the sky of the scene goes on behind the clock and the battery */
+#above {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  height: auto;
+}
+.phone #card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 62%;
+  background: linear-gradient(var(--shade), transparent);
+  pointer-events: none;
+}
+.phone {
+  --shade: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.phone #txt {
+  left: 20px;
+  top: 14px;
+}
+.phone #name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.phone #sub {
+  font-size: 15px;
+}
+.phone :is(#name, #sub, #weather) {
+  text-shadow:
+    0 0 2px var(--ink),
+    0 1px 6px var(--ink);
+}
+.phone #weather {
+  font-weight: 600;
+}
+/* when you scroll, the list doesn't get mixed up with the clock */
+#cover {
+  position: fixed;
+  inset: 0 0 auto;
+  height: calc(env(safe-area-inset-top) + 6px);
+  background: linear-gradient(var(--ink) 75%, transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  z-index: 2;
+}
+.scrolled #cover {
+  opacity: 1;
+}
+.phone #panel {
+  padding: 18px 20px 0;
+  gap: 18px;
+}
+.phone button,
+.phone .hollow {
+  background: var(--soft);
+  color: var(--paper);
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.phone .buttons {
+  padding: 4px 20px 0;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+.phone .buttons button {
+  flex: 1;
+  padding: 0 10px;
+}
+.phone #days {
+  gap: 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--soft);
+}
+.phone #days[hidden] {
+  display: none;
+}
+.phone #days button {
+  flex: 1;
+  min-height: 40px;
+  background: transparent;
+}
+.phone #days button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.phone #notice {
+  opacity: 0.85;
+}
+.phone #notice.on {
+  opacity: 1;
+  font-size: 21px;
+}
+.phone h2 {
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+.phone #list button {
+  grid-template-columns: 58px 1fr auto;
+  align-items: center;
+  gap: 0 12px;
+  min-height: 62px;
+  padding: 6px 14px 6px 8px;
+  margin: 0;
+  border-radius: 18px;
+  background: transparent;
+  font-size: 17px;
+}
+.phone #list button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--paper);
+}
+#list img {
+  width: 58px;
+  height: 46px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.phone #list span {
+  order: 1;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.phone #list small {
+  order: 2;
+  grid-column: 2 / 4;
+}
+.phone #list .past {
+  opacity: 0.5;
 }
 /* below 16 px iOS zooms in when you type */
 .phone :is(input, select) {

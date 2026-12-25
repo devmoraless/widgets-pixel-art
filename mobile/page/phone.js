@@ -24,10 +24,10 @@ const phone = (() => {
     const start = which === 'today' ? new Date().getHours() + 1 : 8; // doesn't suggest hours that are gone
     return {
       calendars: d.calendars,
-      events: brain.day(d.events, d.weather, corrections, start),
+      events: brain.day(d.events, d.weather, corrections, { start, say: t }),
       weather: d.weather,
       now: which === 'today' ? d.now : null,
-      problems: d.problems,
+      problems: d.problems.map((p) => t(p)),
     };
   }
 
@@ -39,20 +39,25 @@ const phone = (() => {
     if (path === '/api/try') {
       const hour = Math.floor(brain.prepare({ title: payload.title }, [], corrections).hour);
       const weather = brain.simulate(hour, payload.rain, payload.temperature);
-      return { events: [brain.prepare({ title: payload.title }, weather, corrections)], weather, now: null, problems: [] };
+      return {
+        events: [brain.prepare({ title: payload.title }, weather, corrections, { say: t })],
+        weather,
+        now: null,
+        problems: [],
+      };
     }
     if (path === '/api/correct') {
       corrections = { ...corrections, [brain.keyOf(payload.title)]: payload.scene };
       await ask('save', corrections);
       return { ok: true };
     }
-    throw new Error("The phone can't do that yet");
+    throw new Error(t("The phone can't do that yet"));
   }
 
   document.body.classList.add('phone');
   const settings = document.createElement('button');
   settings.id = 'settings';
-  settings.textContent = 'Allow calendar access';
+  settings.textContent = 'Allow calendar access'; // texts.js translates it with the rest of the page
   settings.addEventListener('click', () => ask('settings'));
   document.getElementById('notice').after(settings);
 

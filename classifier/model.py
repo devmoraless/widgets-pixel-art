@@ -1,10 +1,12 @@
 """The model that reads a title ("fut con los cuates") and picks a scene ("Soccer").
 
-It reads titles written in Spanish: the training examples and the spaCy vectors are Spanish.
+It studies titles in English, Spanish, Portuguese, French, German and Italian. The spaCy vectors only help with Spanish.
 """
+import json
 import re
 import unicodedata
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 from scipy.sparse import csr_matrix, hstack
@@ -12,7 +14,15 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
 EMOJIS = {"💕": " amor ", "❤": " amor ", "🎂": " pastel ", "✈": " avión ", "⚽": " fútbol ", "🐶": " perro "}
-STOP_WORDS = set("de la el los las con en a mi mis al del por para y lo un una pa x que se".split())
+LANGUAGES = [json.loads(f.read_text("utf-8")) for f in sorted((Path(__file__).parent.parent / "catalog" / "languages").glob("*.json"))]
+
+
+def group(name):
+    """Words that play the same part in every language: group("homework") has "tarea", "homework", "devoirs"..."""
+    return {w for language in LANGUAGES for w in language["groups"].get(name, ())}
+
+
+STOP_WORDS = group("stop_words")
 
 
 @lru_cache
@@ -35,9 +45,16 @@ def replace_emojis(title):
     return title.lower()
 
 
+# Letters that don't lose their accent like the others: "Fußball" -> "fussball", "sœur" -> "soeur"
+TWO_LETTERS = {"ß": "ss", "œ": "oe", "æ": "ae", "ø": "o"}
+
+
 def clean(title):
     """'Análisis de SANGRE!!' -> ['analisis', 'de', 'sangre']"""
-    letters = unicodedata.normalize("NFD", replace_emojis(title))
+    letters = replace_emojis(title)
+    for letter, two in TWO_LETTERS.items():
+        letters = letters.replace(letter, two)
+    letters = unicodedata.normalize("NFD", letters)
     no_accents = "".join(c for c in letters if unicodedata.category(c) != "Mn")
     return re.findall(r"[a-z0-9]+", no_accents)
 
@@ -70,7 +87,7 @@ class Model:
 
     def fit(self, titles, scenes):
         cleaned = [" ".join(clean(t)) for t in titles]
-        self.words = TfidfVectorizer(token_pattern=r"\w+", stop_words=list(STOP_WORDS)).fit(cleaned)
+        self.words = TfidfVectorizer(token_pattern=r"\w+", stop_words=sorted(STOP_WORDS)).fit(cleaned)
         self.pieces = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True).fit(cleaned)
         self.regression = LogisticRegression(C=20, max_iter=3000).fit(self._clues(titles), scenes)
         return self

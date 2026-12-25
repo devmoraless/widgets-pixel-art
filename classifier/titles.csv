@@ -1,915 +1,2912 @@
-Title,Scene,Split,Source
-cita con el doctor,Doctor,Train,Made up
-dentista mama,Doctor,Train,Made up
-limpieza dental 5pm,Doctor,Train,Made up
-analisis de sangre en ayunas,Doctor,Train,Made up
-consulta imss,Doctor,Train,Made up
-oculista lentes nuevos,Doctor,Train,Made up
-dermatologa,Doctor,Train,Made up
-vacuna influenza,Doctor,Train,Made up
-recoger resultados del laboratorio,Doctor,Train,Made up
-muela del juicio 😭,Doctor,Train,Made up
-cita psicologo 6pm,Doctor,Train,Made up
-ortodoncista apretar brackets,Doctor,Train,Made up
-rayos x rodilla,Doctor,Train,Made up
-examen de la vista,Doctor,Train,Made up
-examen medico,Doctor,Train,Made up
-terapia 5pm,Doctor,Train,Made up
-cita nutriologa,Doctor,Train,Made up
-ultrasonido,Doctor,Train,Made up
-pediatra del niño,Doctor,Train,Made up
-ginecologa,Doctor,Train,Made up
-cardiologo papa,Doctor,Train,Made up
-estudios de laboratorio en ayunas,Doctor,Train,Made up
-fisioterapia rodilla,Doctor,Train,Made up
-recoger medicinas farmacia,Doctor,Train,Made up
-checkup anual,Doctor,Train,Made up
-cita issste,Doctor,Train,Made up
-electrocardiograma mi papa,Doctor,Test,Made up
-quitar puntos hospital,Doctor,Test,Made up
-consulta con la doctora,Doctor,Test,Made up
-examen de sangre,Doctor,Test,Made up
-cita brackets,Doctor,Test,Made up
-cumple ana,Birthday,Train,Made up
-bday pao 🎂,Birthday,Train,Made up
-cumpleaños de mi mamá,Birthday,Train,Made up
-xv de fer,Birthday,Train,Made up
-cena cumple suegra,Birthday,Train,Made up
-cumple ana en el gym,Birthday,Train,Made up
-cumpl d sofi,Birthday,Train,Made up
-cumpleaños abuelo comida 3pm,Birthday,Train,Made up
-cumple de mi jefe,Birthday,Train,Made up
-pastel para luis,Birthday,Train,Made up
-partir pastel oficina,Birthday,Train,Made up
-cumple 21 dani,Birthday,Train,Made up
-hbd karla,Birthday,Train,Made up
-fiesta de cumple beto,Birthday,Train,Made up
-mi cumple 🎂,Birthday,Train,Made up
-cumpleanos sobrino piñata,Birthday,Train,Made up
-xv años prima,Birthday,Train,Made up
-mañanitas a mi mama,Birthday,Train,Made up
-comprar pastel cumple,Birthday,Train,Made up
-b-day rodri,Birthday,Train,Made up
-cumple del bebe,Birthday,Test,Made up
-bday mama cena,Birthday,Test,Made up
-cumpleaños de mi novia,Birthday,Test,Made up
-xv de la vecina,Birthday,Test,Made up
-cumple marco en el antro,Birthday,Test,Made up
-examen de redes,School,Train,Made up
-entrega final web,School,Train,Made up
-exposicion de economia,School,Train,Made up
-clase de ingles 7pm,School,Train,Made up
-tarea mate,School,Train,Made up
-inscripciones semestre,School,Train,Made up
-extra de calculo,School,Train,Made up
-laboratorio de quimica,School,Train,Made up
-junta de equipo proyecto final,School,Train,Made up
-"cita con el dr perez, tesis",School,Train,Made up
-parcial de estadistica,School,Train,Made up
-entregar practica 4,School,Train,Made up
-examen final de quimica,School,Train,Made up
-reunion con mi asesor de tesis,School,Train,Made up
-examen de laboratorio biologia,School,Train,Made up
-clase de fisica,School,Train,Made up
-estudiar para el parcial,School,Train,Made up
-departamental calculo,School,Train,Made up
-entrega de ensayo,School,Train,Made up
-proyecto de programacion,School,Train,Made up
-servicio social,School,Train,Made up
-reinscripcion,School,Train,Made up
-curso de python,School,Train,Made up
-conferencia en la uni,School,Train,Made up
-exponer historia,School,Train,Made up
-taller de lectura escuela,School,Train,Made up
-titulacion,School,Train,Made up
-examen de historia,School,Test,Made up
-entregar tarea fisica,School,Test,Made up
-clase de algebra,School,Test,Made up
-segundo parcial redes,School,Test,Made up
-practica laboratorio electronica,School,Test,Made up
-junta con el equipo,Work,Train,Made up
-turno de la tarde,Work,Train,Made up
-entrevista de trabajo,Work,Train,Made up
-call con cliente,Work,Train,Made up
-home office,Work,Train,Made up
-turno doble sabado,Work,Train,Made up
-capacitacion en la oficina,Work,Train,Made up
-entregar reporte a mi jefe,Work,Train,Made up
-grabar video para la marca,Work,Train,Made up
-junta en el hospital con proveedores,Work,Train,Made up
-junta zoom 10am,Work,Train,Made up
-entregar proyecto al cliente,Work,Train,Made up
-cubrir turno de marco,Work,Train,Made up
-entrevista en bimbo,Work,Train,Made up
-reunion con ventas,Work,Train,Made up
-presentacion a direccion,Work,Train,Made up
-daily standup,Work,Train,Made up
-inventario de la tienda,Work,Train,Made up
-llamada con rh,Work,Train,Made up
-firma de contrato,Work,Train,Made up
-corte de caja,Work,Train,Made up
-sesion de fotos campaña,Work,Train,Made up
-turno noche,Work,Train,Made up
-meeting marketing,Work,Train,Made up
-comida con cliente,Work,Train,Made up
-cierre de mes,Work,Train,Made up
-junta de ventas,Work,Test,Made up
-entrevista rh santander,Work,Test,Made up
-turno de la mañana,Work,Test,Made up
-enviar reporte mensual,Work,Test,Made up
-call con el jefe,Work,Test,Made up
-cita con fer 💕,Romantic date,Train,Made up
-cena de aniversario,Romantic date,Train,Made up
-date con ale,Romantic date,Train,Made up
-aniversario novia,Romantic date,Train,Made up
-cena romantica,Romantic date,Train,Made up
-san valentin,Romantic date,Train,Made up
-14 de febrero cena,Romantic date,Train,Made up
-cita con mi novio,Romantic date,Train,Made up
-cena con mi novia,Romantic date,Train,Made up
-mesiversario,Romantic date,Train,Made up
-ver a mi amor ❤️,Romantic date,Train,Made up
-date night,Romantic date,Train,Made up
-primera cita con sam,Romantic date,Train,Made up
-comprar flores a mi novia,Romantic date,Train,Made up
-picnic con mi novio,Romantic date,Train,Made up
-cumplimos un año ❤️,Romantic date,Train,Made up
-noche con mi esposa,Romantic date,Train,Made up
-pedirle que sea mi novia,Romantic date,Train,Made up
-aniversario con mi esposo,Romantic date,Test,Made up
-date con luis 💕,Romantic date,Test,Made up
-salir con mi novia,Romantic date,Test,Made up
-cena 14 febrero,Romantic date,Test,Made up
-cita ❤️,Romantic date,Test,Made up
-comida con amigos,Friends,Train,Made up
-cafe con dani,Friends,Train,Made up
-chelas con los cuates,Friends,Train,Made up
-ver a fer,Friends,Train,Made up
-desayuno con las amigas,Friends,Train,Made up
-noche de juegos,Friends,Train,Made up
-reta de fifa,Friends,Train,Made up
-cafe con pao,Friends,Train,Made up
-salir con la banda,Friends,Train,Made up
-tacos con los compas,Friends,Train,Made up
-cenar con mis amigas,Friends,Train,Made up
-visita de rodri,Friends,Train,Made up
-brunch con las niñas,Friends,Train,Made up
-karaoke con amigos,Friends,Train,Made up
-juntada en casa de luis,Friends,Train,Made up
-chisme con sofi,Friends,Train,Made up
-boliche con los de la prepa,Friends,Train,Made up
-cita con fer,Friends,Train,Made up
-cafe con mis amigas,Friends,Test,Made up
-chelas viernes,Friends,Test,Made up
-desayuno con dani,Friends,Test,Made up
-tacos con rodri,Friends,Test,Made up
-juegos de mesa con los compas,Friends,Test,Made up
-partido america vs chivas,Soccer,Train,Made up
-fut con los cuates,Soccer,Train,Made up
-final liga mx,Soccer,Train,Made up
-partido pumas,Soccer,Train,Made up
-fut 7 jueves,Soccer,Train,Made up
-cascarita,Soccer,Train,Made up
-ver el clasico,Soccer,Train,Made up
-mundial mexico,Soccer,Train,Made up
-partido de mi equipo,Soccer,Train,Made up
-entrenamiento fut,Soccer,Train,Made up
-estadio azteca,Soccer,Train,Made up
-semifinal champions,Soccer,Train,Made up
-reta de fut,Soccer,Train,Made up
-cruz azul vs tigres,Soccer,Train,Made up
-jugar futbol,Soccer,Train,Made up
-torneo de futbol,Soccer,Train,Made up
-partido seleccion,Soccer,Train,Made up
-cancha 8pm ⚽,Soccer,Train,Made up
-partido chivas vs pumas,Soccer,Test,Made up
-fut con los del trabajo,Soccer,Test,Made up
-final champions,Soccer,Test,Made up
-futbol rapido 9pm,Soccer,Test,Made up
-ver al america,Soccer,Test,Made up
-gym pierna,Exercise,Train,Made up
-correr 5k,Exercise,Train,Made up
-yoga,Exercise,Train,Made up
-gym,Exercise,Train,Made up
-crossfit 6am,Exercise,Train,Made up
-natacion,Exercise,Train,Made up
-clase de spinning,Exercise,Train,Made up
-pesas,Exercise,Train,Made up
-caminata en el bosque,Exercise,Train,Made up
-rutina brazo,Exercise,Train,Made up
-pilates,Exercise,Train,Made up
-medio maraton,Exercise,Train,Made up
-entrenar,Exercise,Train,Made up
-clase de box,Exercise,Train,Made up
-bici reforma,Exercise,Train,Made up
-cardio,Exercise,Train,Made up
-gimnasio espalda,Exercise,Train,Made up
-senderismo ajusco,Exercise,Train,Made up
-gym 7am,Exercise,Test,Made up
-correr chapultepec,Exercise,Test,Made up
-clase de yoga,Exercise,Test,Made up
-dia de pierna,Exercise,Test,Made up
-nadar,Exercise,Test,Made up
-vuelo a cancun,Trip,Train,Made up
-puebla finde,Trip,Train,Made up
-checar hotel,Trip,Train,Made up
-viaje a oaxaca,Trip,Train,Made up
-aeropuerto 6am,Trip,Train,Made up
-hacer maleta,Trip,Train,Made up
-vacaciones acapulco,Trip,Train,Made up
-camion a queretaro,Trip,Train,Made up
-airbnb check in,Trip,Train,Made up
-regreso de guadalajara,Trip,Train,Made up
-vuelo ✈️,Trip,Train,Made up
-carretera a cuernavaca,Trip,Train,Made up
-escapada a valle de bravo,Trip,Train,Made up
-playa con la familia,Trip,Train,Made up
-viaje de trabajo monterrey,Trip,Train,Made up
-tour xochimilco,Trip,Train,Made up
-excursion teotihuacan,Trip,Train,Made up
-reservar hotel,Trip,Train,Made up
-vuelo a merida,Trip,Test,Made up
-viaje a guanajuato,Trip,Test,Made up
-maleta,Trip,Test,Made up
-hotel puerto vallarta,Trip,Test,Made up
-autobus a puebla,Trip,Test,Made up
-concierto bad bunny,Concert,Train,Made up
-festival,Concert,Train,Made up
-teatro,Concert,Train,Made up
-corona capital,Concert,Train,Made up
-boletos concierto,Concert,Train,Made up
-vive latino,Concert,Train,Made up
-obra de teatro,Concert,Train,Made up
-foro sol 8pm,Concert,Train,Made up
-auditorio nacional,Concert,Train,Made up
-stand up comedy,Concert,Train,Made up
-musical,Concert,Train,Made up
-concierto rock,Concert,Train,Made up
-tocada de la banda,Concert,Train,Made up
-opera bellas artes,Concert,Train,Made up
-concierto con ale,Concert,Train,Made up
-show de comedia,Concert,Train,Made up
-edc,Concert,Train,Made up
-palacio de los deportes,Concert,Train,Made up
-concierto coldplay,Concert,Test,Made up
-festival de musica,Concert,Test,Made up
-obra en el teatro,Concert,Test,Made up
-tocada sabado,Concert,Test,Made up
-show stand up,Concert,Test,Made up
-cine con dani,Movies,Train,Made up
-estreno spiderman,Movies,Train,Made up
-cine,Movies,Train,Made up
-pelicula 8pm,Movies,Train,Made up
-cinepolis,Movies,Train,Made up
-cinemex,Movies,Train,Made up
-ver peli,Movies,Train,Made up
-maraton de peliculas,Movies,Train,Made up
-premier avengers,Movies,Train,Made up
-cine con mi novia,Movies,Train,Made up
-boletos cine,Movies,Train,Made up
-funcion 9pm,Movies,Train,Made up
-cineteca,Movies,Train,Made up
-noche de pelis,Movies,Train,Made up
-estreno batman,Movies,Train,Made up
-palomitas y peli,Movies,Train,Made up
-cine imax,Movies,Train,Made up
-preestreno,Movies,Train,Made up
-cine viernes,Movies,Test,Made up
-ver pelicula con ana,Movies,Test,Made up
-estreno avatar,Movies,Test,Made up
-cineteca nacional,Movies,Test,Made up
-peli en casa,Movies,Test,Made up
-comida con la familia,Family,Train,Made up
-visitar a mi abuela,Family,Train,Made up
-comida en casa de mis papas,Family,Train,Made up
-ver a mis tios,Family,Train,Made up
-domingo familiar,Family,Train,Made up
-cena navidad,Family,Train,Made up
-reunion familiar,Family,Train,Made up
-llamar a mi mama,Family,Train,Made up
-recoger a los niños,Family,Train,Made up
-llevar a mi hermana,Family,Train,Made up
-comida con mis suegros,Family,Train,Made up
-año nuevo con la familia,Family,Train,Made up
-dia de las madres,Family,Train,Made up
-ir con mi abuelita,Family,Train,Made up
-desayuno con papa,Family,Train,Made up
-festival de mi hijo,Family,Train,Made up
-junta de padres de familia,Family,Train,Made up
-cuidar a mis sobrinos,Family,Train,Made up
-visitar a mis abuelos,Family,Test,Made up
-cena con mis papas,Family,Test,Made up
-recoger a mi hijo,Family,Test,Made up
-comida suegros,Family,Test,Made up
-dia del padre,Family,Test,Made up
-fiesta de luis,Party,Train,Made up
-pachanga en casa de beto,Party,Train,Made up
-posada con los primos,Party,Train,Made up
-festejo fin de semestre,Party,Train,Made up
-baby shower karla,Party,Train,Made up
-fiesta sorpresa pa mi jefe,Party,Train,Made up
-antro sabado,Party,Train,Made up
-peda con los de la uni,Party,Train,Made up
-halloween,Party,Train,Made up
-fiesta de disfraces,Party,Train,Made up
-reventon,Party,Train,Made up
-after,Party,Train,Made up
-posada oficina,Party,Train,Made up
-precopa,Party,Train,Made up
-graduacion fiesta,Party,Train,Made up
-despedida de soltera,Party,Train,Made up
-carne asada,Party,Train,Made up
-fiesta en la alberca,Party,Train,Made up
-noche mexicana,Party,Train,Made up
-rave,Party,Train,Made up
-fiesta en casa de ana,Party,Test,Made up
-antro con las amigas,Party,Test,Made up
-posada escuela,Party,Test,Made up
-peda viernes,Party,Test,Made up
-despedida de soltero,Party,Test,Made up
-toby al veterinario,Pet,Train,Made up
-bañar al perro,Pet,Train,Made up
-vacuna del gato,Pet,Train,Made up
-pasear a luna,Pet,Train,Made up
-veterinario,Pet,Train,Made up
-estetica canina,Pet,Train,Made up
-comprar croquetas,Pet,Train,Made up
-desparasitar perro,Pet,Train,Made up
-cita vet michi,Pet,Train,Made up
-esterilizar gata,Pet,Train,Made up
-parque con el perro 🐶,Pet,Train,Made up
-corte de uñas perro,Pet,Train,Made up
-cuidar al perro de ana,Pet,Train,Made up
-adoptar gatito,Pet,Train,Made up
-pastilla de firulais,Pet,Train,Made up
-arena del gato,Pet,Train,Made up
-guarderia perro,Pet,Train,Made up
-llevar a rocky al vet,Pet,Train,Made up
-vacuna del perro,Pet,Test,Made up
-veterinario gata,Pet,Test,Made up
-croquetas,Pet,Test,Made up
-pasear al perro,Pet,Test,Made up
-baño michi,Pet,Test,Made up
-corte de pelo,Grooming,Train,Made up
-uñas 4pm,Grooming,Train,Made up
-barbero,Grooming,Train,Made up
-cita en el salon,Grooming,Train,Made up
-peinado y maquillaje,Grooming,Train,Made up
-tinte,Grooming,Train,Made up
-barberia,Grooming,Train,Made up
-manicure,Grooming,Train,Made up
-pestañas,Grooming,Train,Made up
-depilacion,Grooming,Train,Made up
-cejas,Grooming,Train,Made up
-facial,Grooming,Train,Made up
-cortarme el cabello,Grooming,Train,Made up
-uñas con pao,Grooming,Train,Made up
-spa,Grooming,Train,Made up
-tatuaje,Grooming,Train,Made up
-alaciado,Grooming,Train,Made up
-gelish,Grooming,Train,Made up
-corte de cabello,Grooming,Test,Made up
-barba y corte,Grooming,Test,Made up
-uñas acrilicas,Grooming,Test,Made up
-maquillaje,Grooming,Test,Made up
-pedicure,Grooming,Test,Made up
-pagar la luz,Bills,Train,Made up
-renta,Bills,Train,Made up
-tarjeta,Bills,Train,Made up
-pagar internet,Bills,Train,Made up
-pago colegiatura,Bills,Train,Made up
-transferir a mama,Bills,Train,Made up
-deposito renta,Bills,Train,Made up
-fecha de corte tarjeta,Bills,Train,Made up
-pagar agua,Bills,Train,Made up
-mensualidad coche,Bills,Train,Made up
-pagar telcel,Bills,Train,Made up
-quincena,Bills,Train,Made up
-cobrar,Bills,Train,Made up
-pagar predial,Bills,Train,Made up
-vence tarjeta,Bills,Train,Made up
-cancelar suscripcion,Bills,Train,Made up
-pago del gym,Bills,Train,Made up
-banco,Bills,Train,Made up
-pagar gas,Bills,Test,Made up
-pago tarjeta banamex,Bills,Test,Made up
-pagar la renta,Bills,Test,Made up
-pagar netflix,Bills,Test,Made up
-depositar,Bills,Test,Made up
-lavar ropa,Home,Train,Made up
-limpiar cuarto,Home,Train,Made up
-plomero,Home,Train,Made up
-llamar al plomero,Home,Train,Made up
-mudanza,Home,Train,Made up
-cambiar garrafon,Home,Train,Made up
-electricista,Home,Train,Made up
-lavanderia,Home,Train,Made up
-sacar la basura,Home,Train,Made up
-pintar la sala,Home,Train,Made up
-gas,Home,Train,Made up
-cocinar para la semana,Home,Train,Made up
-regar plantas,Home,Train,Made up
-arreglar lavadora,Home,Train,Made up
-limpieza de casa,Home,Train,Made up
-instalar internet,Home,Train,Made up
-fumigar,Home,Train,Made up
-ordenar closet,Home,Train,Made up
-lavar trastes,Home,Test,Made up
-limpiar cocina,Home,Test,Made up
-viene el electricista,Home,Test,Made up
-sacar basura,Home,Test,Made up
-arreglar la fuga,Home,Test,Made up
-verificacion,Car,Train,Made up
-llevar coche al taller,Car,Train,Made up
-servicio del coche,Car,Train,Made up
-cambio de aceite,Car,Train,Made up
-lavar el coche,Car,Train,Made up
-mecanico,Car,Train,Made up
-llantas,Car,Train,Made up
-seguro del auto,Car,Train,Made up
-tenencia,Car,Train,Made up
-hojalatero,Car,Train,Made up
-afinacion,Car,Train,Made up
-examen de manejo,Car,Train,Made up
-recoger coche,Car,Train,Made up
-clase de manejo,Car,Train,Made up
-bateria del carro,Car,Train,Made up
-gasolina,Car,Train,Made up
-alineacion y balanceo,Car,Train,Made up
-verificar moto,Car,Train,Made up
-taller mecanico,Car,Test,Made up
-cambio de llantas,Car,Test,Made up
-verificacion auto,Car,Test,Made up
-lavar carro,Car,Test,Made up
-servicio de la moto,Car,Test,Made up
-sacar ine,Paperwork,Train,Made up
-pasaporte,Paperwork,Train,Made up
-sat,Paperwork,Train,Made up
-examen de licencia,Paperwork,Train,Made up
-renovar licencia,Paperwork,Train,Made up
-acta de nacimiento,Paperwork,Train,Made up
-cita sat,Paperwork,Train,Made up
-visa embajada,Paperwork,Train,Made up
-curp,Paperwork,Train,Made up
-notario,Paperwork,Train,Made up
-registro civil,Paperwork,Train,Made up
-cartilla militar,Paperwork,Train,Made up
-cita pasaporte,Paperwork,Train,Made up
-declaracion anual,Paperwork,Train,Made up
-cambio de domicilio ine,Paperwork,Train,Made up
-banco abrir cuenta,Paperwork,Train,Made up
-firma electronica,Paperwork,Train,Made up
-tramite titulo,Paperwork,Train,Made up
-cita ine,Paperwork,Test,Made up
-renovar pasaporte,Paperwork,Test,Made up
-cita visa,Paperwork,Test,Made up
-declaracion sat,Paperwork,Test,Made up
-acta registro civil,Paperwork,Test,Made up
-misa,Ceremony,Train,Made up
-bautizo,Ceremony,Train,Made up
-boda de mi prima,Ceremony,Train,Made up
-boda ana y luis,Ceremony,Train,Made up
-primera comunion,Ceremony,Train,Made up
-funeral,Ceremony,Train,Made up
-graduacion ceremonia,Ceremony,Train,Made up
-misa de mi abuelo,Ceremony,Train,Made up
-boda civil,Ceremony,Train,Made up
-ceremonia de graduacion,Ceremony,Train,Made up
-iglesia domingo,Ceremony,Train,Made up
-confirmacion,Ceremony,Train,Made up
-rosario,Ceremony,Train,Made up
-boda karla,Ceremony,Train,Made up
-padrino bautizo,Ceremony,Train,Made up
-pedida de mano,Ceremony,Train,Made up
-velorio,Ceremony,Train,Made up
-entrega de diplomas,Ceremony,Train,Made up
-boda de mi hermano,Ceremony,Test,Made up
-bautizo de mi sobrino,Ceremony,Test,Made up
-misa domingo,Ceremony,Test,Made up
-comunion de sofia,Ceremony,Test,Made up
-boda por el civil,Ceremony,Test,Made up
-comprar regalos,Shopping,Train,Made up
-plaza con mama,Shopping,Train,Made up
-buen fin,Shopping,Train,Made up
-ir al super,Shopping,Train,Made up
-walmart,Shopping,Train,Made up
-mercado,Shopping,Train,Made up
-costco,Shopping,Train,Made up
-comprar tenis,Shopping,Train,Made up
-regalo de navidad,Shopping,Train,Made up
-tianguis domingo,Shopping,Train,Made up
-comprar traje,Shopping,Train,Made up
-liverpool,Shopping,Train,Made up
-cambiar pantalon,Shopping,Train,Made up
-comprar despensa,Shopping,Train,Made up
-centro comercial,Shopping,Train,Made up
-ikea,Shopping,Train,Made up
-comprar celular,Shopping,Train,Made up
-comprar ropa,Shopping,Test,Made up
-ir al mercado,Shopping,Test,Made up
-plaza satelite,Shopping,Test,Made up
-regalo para ana,Shopping,Test,Made up
-despensa super,Shopping,Test,Made up
-dormir temprano,Rest,Train,Made up
-descansar,Rest,Train,Made up
-dia libre,Rest,Train,Made up
-siesta,Rest,Train,Made up
-no hacer nada,Rest,Train,Made up
-domingo de flojera,Rest,Train,Made up
-ver series,Rest,Train,Made up
-meditar,Rest,Train,Made up
-dia de descanso,Rest,Train,Made up
-relax,Rest,Train,Made up
-leer un libro,Reading,Train,Made up
-netflix,Rest,Train,Made up
-vacaciones en casa,Rest,Train,Made up
-dormir tarde,Rest,Train,Made up
-desconectarme,Rest,Train,Made up
-dia para mi,Rest,Train,Made up
-jugar videojuegos,Rest,Train,Made up
-tarde libre,Rest,Train,Made up
-descanso,Rest,Test,Made up
-dormir,Rest,Test,Made up
-ver netflix,Rest,Test,Made up
-dia off,Rest,Test,Made up
-leer,Reading,Test,Made up
-ver lo de juan,Normal day,Train,Made up
-no olvidar!!,Normal day,Train,Made up
-llega paquete,Normal day,Train,Made up
-comprar boletos,Normal day,Train,Made up
-importante,Normal day,Train,Made up
-recordar,Normal day,Train,Made up
-lo de mañana,Normal day,Train,Made up
-pendiente,Normal day,Train,Made up
-asunto,Normal day,Train,Made up
-llamar,Normal day,Train,Made up
-8pm,Normal day,Train,Made up
-ver eso,Normal day,Train,Made up
-pedir informes,Normal day,Train,Made up
-confirmar,Normal day,Train,Made up
-xx,Normal day,Train,Made up
-preguntar a marco,Normal day,Train,Made up
-super,Normal day,Train,Made up
-mandar mensaje,Normal day,Train,Made up
-lo que dijo ana,Normal day,Train,Made up
-ver lo del viernes,Normal day,Test,Made up
-recordatorio,Normal day,Test,Made up
-no se te olvide,Normal day,Test,Made up
-pendientes,Normal day,Test,Made up
-hablar con pedro,Normal day,Test,Made up
-medicina,Doctor,Test,MASSIVE
-médico,Doctor,Test,MASSIVE
-compromisos médicos,Doctor,Test,MASSIVE
-con el dentista,Doctor,Test,MASSIVE
-citas con el médico,Doctor,Test,MASSIVE
-terapia,Doctor,Test,MASSIVE
-cita con el oculista,Doctor,Test,MASSIVE
-cita con mi médico,Doctor,Train,MASSIVE
-medicamento,Doctor,Train,MASSIVE
-que tome mis vitaminas,Doctor,Train,MASSIVE
-ir al dentista,Doctor,Train,MASSIVE
-tomar mi medicamento,Doctor,Train,MASSIVE
-examen de próstata,Doctor,Train,MASSIVE
-cita con el médico,Doctor,Train,MASSIVE
-oculista,Doctor,Train,MASSIVE
-cita del dentista,Doctor,Train,MASSIVE
-cita en el dentista,Doctor,Train,MASSIVE
-cita médica,Doctor,Train,MASSIVE
-cita con el dentista,Doctor,Train,MASSIVE
-próxima cita con el dentista,Doctor,Train,MASSIVE
-cita en el médico,Doctor,Train,MASSIVE
-examen del oculista,Doctor,Train,MASSIVE
-felicitación de cumpleaños,Birthday,Test,MASSIVE
-cena de cumpleaños,Birthday,Test,MASSIVE
-cumpleaños de mi hermano,Birthday,Test,MASSIVE
-fiesta de cumple,Birthday,Test,MASSIVE
-cita por el cumpleaños de nerea,Birthday,Train,MASSIVE
-fiesta de cumpleaños,Birthday,Train,MASSIVE
-mi cumpleaños,Birthday,Train,MASSIVE
-cumpleaños de mi esposo,Birthday,Train,MASSIVE
-cumpleaños,Birthday,Train,MASSIVE
-cumpleaños de mi madre,Birthday,Train,MASSIVE
-el cumpleaños de miguel,Birthday,Train,MASSIVE
-fiesta de vacaciones,Party,Test,MASSIVE
-fiesta de graduación de daniel,Party,Test,MASSIVE
-fiesta con los vecinos,Party,Test,MASSIVE
-feliz año nuevo,Party,Test,MASSIVE
-víspera de año nuevo,Party,Test,MASSIVE
-cena de gala de etiqueta,Party,Test,MASSIVE
-fiesta,Party,Train,MASSIVE
-fiesta de la oficina,Party,Train,MASSIVE
-evento de año nuevo,Party,Train,MASSIVE
-el dia de san patricio,Party,Train,MASSIVE
-año nuevo,Party,Train,MASSIVE
-nochevieja,Party,Train,MASSIVE
-cena fiesta,Party,Train,MASSIVE
-fiesta de navidad,Party,Train,MASSIVE
-fiesta con verónica,Party,Train,MASSIVE
-cena de jubilación,Party,Train,MASSIVE
-fiesta del té,Party,Train,MASSIVE
-fiesta de ignacio,Party,Train,MASSIVE
-función de la boda,Ceremony,Test,MASSIVE
-boda,Ceremony,Test,MASSIVE
-matrimonio,Ceremony,Test,MASSIVE
-oración,Ceremony,Test,MASSIVE
-la graduación de dan,Ceremony,Train,MASSIVE
-iglesia,Ceremony,Train,MASSIVE
-boda de ricardo,Ceremony,Train,MASSIVE
-rezo,Ceremony,Train,MASSIVE
-fiesta de celebración del matrimonio,Ceremony,Train,MASSIVE
-misas,Ceremony,Train,MASSIVE
-bautizo de la hija,Ceremony,Train,MASSIVE
-ir a la iglesia,Ceremony,Train,MASSIVE
-regalos de aniversario de boda,Romantic date,Test,MASSIVE
-feliz aniversario,Romantic date,Test,MASSIVE
-aniversario de la boda,Romantic date,Test,MASSIVE
-aniversario de boda,Romantic date,Train,MASSIVE
-aniversario,Romantic date,Train,MASSIVE
-de san valentin,Romantic date,Train,MASSIVE
-cita de noche,Romantic date,Train,MASSIVE
-san valentín,Romantic date,Train,MASSIVE
-fecha de inscripción,School,Test,MASSIVE
-examen de química,School,Test,MASSIVE
-reunión de la facultad,School,Test,MASSIVE
-proyecto de matemáticas,School,Train,MASSIVE
-todos los eventos de tutoría,School,Train,MASSIVE
-examen final de inglés,School,Train,MASSIVE
-entregar mi tarea de matemáticas,School,Train,MASSIVE
-inscripción,School,Train,MASSIVE
-rellene el formulario de solicitud de la universidad,School,Train,MASSIVE
-examen de biología,School,Train,MASSIVE
-reuniones con endesa,Work,Test,MASSIVE
-reunión de la sociedad,Work,Test,MASSIVE
-todas las reuniones,Work,Test,MASSIVE
-teleconferencia,Work,Test,MASSIVE
-reunión de la oficina,Work,Test,MASSIVE
-reunión del trabajo,Work,Test,MASSIVE
-reuniones importantes con mi jefe,Work,Test,MASSIVE
-reunión de la cumbre,Work,Test,MASSIVE
-reunión de ventas,Work,Test,MASSIVE
-cita con el cliente,Work,Test,MASSIVE
-entrevista,Work,Test,MASSIVE
-reunión de proyecto,Work,Test,MASSIVE
-reunión de la junta,Work,Test,MASSIVE
-reunión de la tarde,Work,Test,MASSIVE
-reunión con acme,Work,Test,MASSIVE
-reuniones de empresa,Work,Train,MASSIVE
-reunión,Work,Train,MASSIVE
-reunión de profesores,Work,Train,MASSIVE
-reunión del lunes,Work,Train,MASSIVE
-ir a trabajar,Work,Train,MASSIVE
-almorzar con el jefe,Work,Train,MASSIVE
-revisar el presupuesto,Work,Train,MASSIVE
-trabajo,Work,Train,MASSIVE
-reuniones de equipo,Work,Train,MASSIVE
-reunión semanal,Work,Train,MASSIVE
-reunión con el jefe de departamento,Work,Train,MASSIVE
-reuniones,Work,Train,MASSIVE
-reunión con el editor,Work,Train,MASSIVE
-reunión de ventas de las siete de la mañana,Work,Train,MASSIVE
-reuniones con mis colegas,Work,Train,MASSIVE
-comida con el jefe,Work,Train,MASSIVE
-conferencia,Work,Train,MASSIVE
-almuerzo de trabajo,Work,Train,MASSIVE
-tengo que salir hacia la conferencia,Work,Train,MASSIVE
-reunión de presupuesto,Work,Train,MASSIVE
-laboral,Work,Train,MASSIVE
-reunión con sandra,Work,Train,MASSIVE
-reunión del equipo,Work,Train,MASSIVE
-reunión con recursos humanos,Work,Train,MASSIVE
-reunión de finanzas,Work,Train,MASSIVE
-reunión financiera,Work,Train,MASSIVE
-enviar la presentación,Work,Train,MASSIVE
-reunión de negocios,Work,Train,MASSIVE
-reunión con el equipo de la ciudad,Work,Train,MASSIVE
-reunión de almuerzo,Work,Train,MASSIVE
-reunión de trabajo,Work,Train,MASSIVE
-noche de chicas,Friends,Test,MASSIVE
-quedar con rita,Friends,Test,MASSIVE
-brunch,Friends,Test,MASSIVE
-quedar con,Friends,Train,MASSIVE
-la cena de esta noche con laura,Friends,Train,MASSIVE
-cita con carla,Friends,Train,MASSIVE
-cena con maría,Friends,Train,MASSIVE
-picnic,Friends,Train,MASSIVE
-partido,Soccer,Test,MASSIVE
-partido de fútbol,Soccer,Train,MASSIVE
-copa de europa,Soccer,Train,MASSIVE
-de fútbol,Soccer,Train,MASSIVE
-rutina de caminata de la tarde,Exercise,Test,MASSIVE
-correr,Exercise,Test,MASSIVE
-natación,Exercise,Test,MASSIVE
-partido de badminton,Exercise,Test,MASSIVE
-entrenamiento,Exercise,Test,MASSIVE
-gimnasia,Exercise,Test,MASSIVE
-partido de hockey,Exercise,Train,MASSIVE
-clase de baloncesto,Exercise,Train,MASSIVE
-gimnasio,Exercise,Train,MASSIVE
-practicar baseball,Exercise,Train,MASSIVE
-entrenamiento de yoga,Exercise,Train,MASSIVE
-clases de baile,Exercise,Train,MASSIVE
-clase de béisbol,Exercise,Train,MASSIVE
-clase de hockey,Exercise,Train,MASSIVE
-clase de gimnasia,Exercise,Train,MASSIVE
-partido de tenis,Exercise,Train,MASSIVE
-eventos de golf,Exercise,Train,MASSIVE
-las clases semanales de bádminton,Exercise,Train,MASSIVE
-entrenamiento de baloncesto,Exercise,Train,MASSIVE
-vacaciones,Trip,Test,MASSIVE
-mis vacaciones,Trip,Test,MASSIVE
-recoja a juan en el aeropuerto,Trip,Train,MASSIVE
-viajes de negocios,Trip,Train,MASSIVE
-nuestra escapada de fin de semana,Trip,Train,MASSIVE
-viaje,Trip,Train,MASSIVE
-concierto de música,Concert,Test,MASSIVE
-concierto de julio iglesias,Concert,Test,MASSIVE
-madcool,Concert,Test,MASSIVE
-stand-up,Concert,Test,MASSIVE
-toca algún grupo,Concert,Train,MASSIVE
-banda tocando,Concert,Train,MASSIVE
-espectáculos,Concert,Train,MASSIVE
-recital de danza,Concert,Train,MASSIVE
-concierto,Concert,Train,MASSIVE
-la función de la obra carmen,Concert,Train,MASSIVE
-recital,Concert,Train,MASSIVE
-concierto de maná,Concert,Train,MASSIVE
-película comando,Movies,Test,MASSIVE
-cine al aire libre,Movies,Test,MASSIVE
-películas al aire libre,Movies,Train,MASSIVE
-ver la nueva película,Movies,Train,MASSIVE
-hora del cine,Movies,Train,MASSIVE
-actuación del colegio,Family,Test,MASSIVE
-conferencia de padres y profesores,Family,Test,MASSIVE
-llamar a mamá,Family,Test,MASSIVE
-reunión de padres y profesores,Family,Test,MASSIVE
-llamar a mi abuela,Family,Train,MASSIVE
-recoger a mis padres,Family,Train,MASSIVE
-visita de mi hermana,Family,Train,MASSIVE
-día de la madre,Family,Train,MASSIVE
-familia,Family,Train,MASSIVE
-acción de gracias,Family,Train,MASSIVE
-día del padre,Family,Train,MASSIVE
-navidad,Family,Train,MASSIVE
-comprar más comida de perro,Pet,Test,MASSIVE
-cita con el veterinario de toti,Pet,Train,MASSIVE
-mi perro,Pet,Train,MASSIVE
-próximo corte de pelo,Grooming,Test,MASSIVE
-cita en la peluquería,Grooming,Train,MASSIVE
-pedicura,Grooming,Train,MASSIVE
-día de cobro,Bills,Test,MASSIVE
-del pago con tarjeta de crédito,Bills,Test,MASSIVE
-ciclo de facturación,Bills,Test,MASSIVE
-día de paga,Bills,Test,MASSIVE
-pagar mi factura de internet,Bills,Test,MASSIVE
-pagos con tarjeta,Bills,Test,MASSIVE
-llamar al banco,Bills,Test,MASSIVE
-factura,Bills,Train,MASSIVE
-pague las facturas,Bills,Train,MASSIVE
-pagos de facturas pendientes,Bills,Train,MASSIVE
-pago de la factura de la luz,Bills,Train,MASSIVE
-pago del coche,Bills,Train,MASSIVE
-pago de mi coche,Bills,Train,MASSIVE
-pagar el alquiler,Bills,Train,MASSIVE
-pagar por el seguro del coche,Bills,Train,MASSIVE
-pagar mis facturas,Bills,Train,MASSIVE
-días de paga,Bills,Train,MASSIVE
-alquiler,Bills,Train,MASSIVE
-pagar la factura de la luz,Bills,Train,MASSIVE
-renta caduca,Bills,Train,MASSIVE
-riegue mis plantas,Home,Test,MASSIVE
-cambiar la colada,Home,Test,MASSIVE
-mi ropa de la tintorería,Home,Test,MASSIVE
-fregar las ventanas,Home,Test,MASSIVE
-ir a la tintorería,Home,Train,MASSIVE
-hacer una pizza,Home,Train,MASSIVE
-basura,Home,Train,MASSIVE
-recoja la colada,Home,Train,MASSIVE
-recoger mi ropa de la tintorería,Home,Train,MASSIVE
-colada,Home,Train,MASSIVE
-basura fuera,Home,Train,MASSIVE
-contenedores,Home,Train,MASSIVE
-coche,Car,Train,MASSIVE
-visado,Paperwork,Test,MASSIVE
-sacarme una tarjeta de la biblioteca nueva,Paperwork,Train,MASSIVE
-compre alimentos,Shopping,Test,MASSIVE
-a comprar,Shopping,Test,MASSIVE
-salida de compras,Shopping,Test,MASSIVE
-comprar un regalo,Shopping,Train,MASSIVE
-compras,Shopping,Train,MASSIVE
-ir de compras,Shopping,Train,MASSIVE
-de ir de compra al supermercado,Shopping,Train,MASSIVE
-salida para hacer la compra,Shopping,Train,MASSIVE
-tiendas,Shopping,Train,MASSIVE
-viaje de compras,Shopping,Train,MASSIVE
-festivos,Rest,Test,MASSIVE
-festivo,Rest,Test,MASSIVE
-día festivo,Rest,Train,MASSIVE
-vaya a la cama,Rest,Train,MASSIVE
-libre,Rest,Train,MASSIVE
-elecciones,Normal day,Test,MASSIVE
-cita,Normal day,Test,MASSIVE
-almuerzo,Normal day,Test,MASSIVE
-almorzar,Normal day,Test,MASSIVE
-teléfono,Normal day,Train,MASSIVE
-citas,Normal day,Train,MASSIVE
-recoger,Normal day,Train,MASSIVE
-cena,Normal day,Train,MASSIVE
-recoger el paquete,Normal day,Train,MASSIVE
-llamada,Normal day,Train,MASSIVE
-cancelar,Normal day,Train,MASSIVE
-fiesta con amigos,Party,Train,Real
-posada con amigos,Party,Train,Made up
-fiesta con la familia,Party,Train,Made up
-cine con mis amigos,Movies,Train,Made up
-concierto con amigos,Concert,Train,Made up
-viaje con mis amigos,Trip,Train,Made up
-gym con un amigo,Exercise,Train,Made up
-cumple de mi amigo,Birthday,Train,Made up
-estudiar con amigos,School,Train,Made up
-tareas,School,Train,Made up
-hacer tarea,School,Train,Made up
-hacer la tarea,School,Train,Made up
-tareas pendientes de la escuela,School,Train,Made up
-leer la biblia,Reading,Train,Made up
-lectura de la biblia,Reading,Train,Made up
-leer mi libro,Reading,Train,Made up
-leer un rato,Reading,Train,Made up
-lectura,Reading,Train,Made up
-leer 30 minutos,Reading,Train,Made up
-leer mi novela,Reading,Train,Made up
-leer capítulo 5,Reading,Train,Made up
-leer antes de dormir,Reading,Train,Made up
-terminar el libro,Reading,Train,Made up
-club de lectura,Reading,Train,Made up
-club de lectura con las amigas,Reading,Train,Made up
-hora de lectura,Reading,Train,Made up
-avanzar con el libro,Reading,Train,Made up
-leer manga,Reading,Train,Made up
-leer comics,Reading,Train,Made up
-estudio bíblico,Reading,Train,Made up
-leer la palabra,Reading,Train,Made up
-devocional,Reading,Train,Made up
-lectura diaria,Reading,Train,Made up
-leer harry potter,Reading,Train,Made up
-ir a la biblioteca a leer,Reading,Train,Made up
-leer cuento a mi hijo,Reading,Train,Made up
-leer 20 páginas,Reading,Train,Made up
-empezar libro nuevo,Reading,Train,Made up
-leer el periódico,Reading,Train,Made up
-leer poesía,Reading,Train,Made up
-leer en el parque,Reading,Train,Made up
-leer biblia,Reading,Test,Made up
-leer un capitulo,Reading,Test,Made up
-lectura nocturna,Reading,Test,Made up
-leer 10 paginas,Reading,Test,Made up
-acabar mi libro,Reading,Test,Made up
-rato de lectura,Reading,Test,Made up
-leer cien años de soledad,Reading,Test,Made up
-cena con mi mamá,Family,Train,Made up
-cena con mis papás,Family,Train,Made up
-comida con mi hermana,Family,Train,Made up
-desayuno con mi abuela,Family,Train,Made up
-graduación,Ceremony,Train,Made up
-mi graduación,Ceremony,Train,Made up
-graduación de mi hermano,Ceremony,Train,Made up
-comida china con amigos,Friends,Train,Made up
-comunicación de datos,School,Train,Made up
-hackeo ético,School,Train,Made up
-ecuaciones diferenciales,School,Train,Made up
-estructura de datos,School,Train,Made up
-bases de datos,School,Train,Made up
-sistemas operativos,School,Train,Made up
-contabilidad,School,Train,Made up
-derecho penal,School,Train,Made up
-derecho civil,School,Train,Made up
-anatomía,School,Train,Made up
-administración,School,Train,Made up
-historia de méxico,School,Train,Made up
-probabilidad,School,Train,Made up
-redes de computadoras,School,Train,Made up
-mercadotecnia,School,Train,Made up
-microbiología,School,Train,Made up
-circuitos eléctricos,School,Train,Made up
-inteligencia artificial,School,Train,Made up
-arquitectura de computadoras,School,Train,Made up
-investigación de operaciones,School,Train,Made up
-termodinámica,School,Train,Made up
-mecánica de materiales,School,Train,Made up
-control de calidad,School,Train,Made up
-macroeconomía,School,Train,Made up
-literatura universal,School,Train,Made up
-geografía,School,Train,Made up
-ciencias naturales,School,Train,Made up
-español,School,Train,Made up
-biología celular,School,Train,Made up
-clase profe martínez,School,Train,Made up
-clase salón 204,School,Train,Made up
-clase en línea,School,Train,Made up
-seminario de investigación,School,Train,Made up
-taller de proyectos,School,Train,Made up
-exponer equipo 3,School,Train,Made up
-examen extraordinario,School,Train,Made up
-junta base de datos,Work,Train,Made up
-auditoría con el cliente,Work,Train,Made up
-entrega de contabilidad al cliente,Work,Train,Made up
-reunión de mercadotecnia,Work,Train,Made up
+Title,Scene,Split,Source,Language
+cita con el doctor,Doctor,Train,Made up,es
+dentista mama,Doctor,Train,Made up,es
+limpieza dental 5pm,Doctor,Train,Made up,es
+analisis de sangre en ayunas,Doctor,Train,Made up,es
+consulta imss,Doctor,Train,Made up,es
+oculista lentes nuevos,Doctor,Train,Made up,es
+dermatologa,Doctor,Train,Made up,es
+vacuna influenza,Doctor,Train,Made up,es
+recoger resultados del laboratorio,Doctor,Train,Made up,es
+muela del juicio 😭,Doctor,Train,Made up,es
+cita psicologo 6pm,Doctor,Train,Made up,es
+ortodoncista apretar brackets,Doctor,Train,Made up,es
+rayos x rodilla,Doctor,Train,Made up,es
+examen de la vista,Doctor,Train,Made up,es
+examen medico,Doctor,Train,Made up,es
+terapia 5pm,Doctor,Train,Made up,es
+cita nutriologa,Doctor,Train,Made up,es
+ultrasonido,Doctor,Train,Made up,es
+pediatra del niño,Doctor,Train,Made up,es
+ginecologa,Doctor,Train,Made up,es
+cardiologo papa,Doctor,Train,Made up,es
+estudios de laboratorio en ayunas,Doctor,Train,Made up,es
+fisioterapia rodilla,Doctor,Train,Made up,es
+recoger medicinas farmacia,Doctor,Train,Made up,es
+checkup anual,Doctor,Train,Made up,es
+cita issste,Doctor,Train,Made up,es
+electrocardiograma mi papa,Doctor,Test,Made up,es
+quitar puntos hospital,Doctor,Test,Made up,es
+consulta con la doctora,Doctor,Test,Made up,es
+examen de sangre,Doctor,Test,Made up,es
+cita brackets,Doctor,Test,Made up,es
+cumple ana,Birthday,Train,Made up,es
+bday pao 🎂,Birthday,Train,Made up,es
+cumpleaños de mi mamá,Birthday,Train,Made up,es
+xv de fer,Birthday,Train,Made up,es
+cena cumple suegra,Birthday,Train,Made up,es
+cumple ana en el gym,Birthday,Train,Made up,es
+cumpl d sofi,Birthday,Train,Made up,es
+cumpleaños abuelo comida 3pm,Birthday,Train,Made up,es
+cumple de mi jefe,Birthday,Train,Made up,es
+pastel para luis,Birthday,Train,Made up,es
+partir pastel oficina,Birthday,Train,Made up,es
+cumple 21 dani,Birthday,Train,Made up,es
+hbd karla,Birthday,Train,Made up,es
+fiesta de cumple beto,Birthday,Train,Made up,es
+mi cumple 🎂,Birthday,Train,Made up,es
+cumpleanos sobrino piñata,Birthday,Train,Made up,es
+xv años prima,Birthday,Train,Made up,es
+mañanitas a mi mama,Birthday,Train,Made up,es
+comprar pastel cumple,Birthday,Train,Made up,es
+b-day rodri,Birthday,Train,Made up,es
+cumple del bebe,Birthday,Test,Made up,es
+bday mama cena,Birthday,Test,Made up,es
+cumpleaños de mi novia,Birthday,Test,Made up,es
+xv de la vecina,Birthday,Test,Made up,es
+cumple marco en el antro,Birthday,Test,Made up,es
+examen de redes,School,Train,Made up,es
+entrega final web,School,Train,Made up,es
+exposicion de economia,School,Train,Made up,es
+clase de ingles 7pm,School,Train,Made up,es
+tarea mate,School,Train,Made up,es
+inscripciones semestre,School,Train,Made up,es
+extra de calculo,School,Train,Made up,es
+laboratorio de quimica,School,Train,Made up,es
+junta de equipo proyecto final,School,Train,Made up,es
+"cita con el dr perez, tesis",School,Train,Made up,es
+parcial de estadistica,School,Train,Made up,es
+entregar practica 4,School,Train,Made up,es
+examen final de quimica,School,Train,Made up,es
+reunion con mi asesor de tesis,School,Train,Made up,es
+examen de laboratorio biologia,School,Train,Made up,es
+clase de fisica,School,Train,Made up,es
+estudiar para el parcial,School,Train,Made up,es
+departamental calculo,School,Train,Made up,es
+entrega de ensayo,School,Train,Made up,es
+proyecto de programacion,School,Train,Made up,es
+servicio social,School,Train,Made up,es
+reinscripcion,School,Train,Made up,es
+curso de python,School,Train,Made up,es
+conferencia en la uni,School,Train,Made up,es
+exponer historia,School,Train,Made up,es
+taller de lectura escuela,School,Train,Made up,es
+titulacion,School,Train,Made up,es
+examen de historia,School,Test,Made up,es
+entregar tarea fisica,School,Test,Made up,es
+clase de algebra,School,Test,Made up,es
+segundo parcial redes,School,Test,Made up,es
+practica laboratorio electronica,School,Test,Made up,es
+junta con el equipo,Work,Train,Made up,es
+turno de la tarde,Work,Train,Made up,es
+entrevista de trabajo,Work,Train,Made up,es
+call con cliente,Work,Train,Made up,es
+home office,Work,Train,Made up,es
+turno doble sabado,Work,Train,Made up,es
+capacitacion en la oficina,Work,Train,Made up,es
+entregar reporte a mi jefe,Work,Train,Made up,es
+grabar video para la marca,Work,Train,Made up,es
+junta en el hospital con proveedores,Work,Train,Made up,es
+junta zoom 10am,Work,Train,Made up,es
+entregar proyecto al cliente,Work,Train,Made up,es
+cubrir turno de marco,Work,Train,Made up,es
+entrevista en bimbo,Work,Train,Made up,es
+reunion con ventas,Work,Train,Made up,es
+presentacion a direccion,Work,Train,Made up,es
+daily standup,Work,Train,Made up,es
+inventario de la tienda,Work,Train,Made up,es
+llamada con rh,Work,Train,Made up,es
+firma de contrato,Work,Train,Made up,es
+corte de caja,Work,Train,Made up,es
+sesion de fotos campaña,Work,Train,Made up,es
+turno noche,Work,Train,Made up,es
+meeting marketing,Work,Train,Made up,es
+comida con cliente,Work,Train,Made up,es
+cierre de mes,Work,Train,Made up,es
+junta de ventas,Work,Test,Made up,es
+entrevista rh santander,Work,Test,Made up,es
+turno de la mañana,Work,Test,Made up,es
+enviar reporte mensual,Work,Test,Made up,es
+call con el jefe,Work,Test,Made up,es
+cita con fer 💕,Romantic date,Train,Made up,es
+cena de aniversario,Romantic date,Train,Made up,es
+date con ale,Romantic date,Train,Made up,es
+aniversario novia,Romantic date,Train,Made up,es
+cena romantica,Romantic date,Train,Made up,es
+san valentin,Romantic date,Train,Made up,es
+14 de febrero cena,Romantic date,Train,Made up,es
+cita con mi novio,Romantic date,Train,Made up,es
+cena con mi novia,Romantic date,Train,Made up,es
+mesiversario,Romantic date,Train,Made up,es
+ver a mi amor ❤️,Romantic date,Train,Made up,es
+date night,Romantic date,Train,Made up,es
+primera cita con sam,Romantic date,Train,Made up,es
+comprar flores a mi novia,Romantic date,Train,Made up,es
+picnic con mi novio,Romantic date,Train,Made up,es
+cumplimos un año ❤️,Romantic date,Train,Made up,es
+noche con mi esposa,Romantic date,Train,Made up,es
+pedirle que sea mi novia,Romantic date,Train,Made up,es
+aniversario con mi esposo,Romantic date,Test,Made up,es
+date con luis 💕,Romantic date,Test,Made up,es
+salir con mi novia,Romantic date,Test,Made up,es
+cena 14 febrero,Romantic date,Test,Made up,es
+cita ❤️,Romantic date,Test,Made up,es
+comida con amigos,Friends,Train,Made up,es
+cafe con dani,Friends,Train,Made up,es
+chelas con los cuates,Friends,Train,Made up,es
+ver a fer,Friends,Train,Made up,es
+desayuno con las amigas,Friends,Train,Made up,es
+noche de juegos,Friends,Train,Made up,es
+reta de fifa,Friends,Train,Made up,es
+cafe con pao,Friends,Train,Made up,es
+salir con la banda,Friends,Train,Made up,es
+tacos con los compas,Friends,Train,Made up,es
+cenar con mis amigas,Friends,Train,Made up,es
+visita de rodri,Friends,Train,Made up,es
+brunch con las niñas,Friends,Train,Made up,es
+karaoke con amigos,Friends,Train,Made up,es
+juntada en casa de luis,Friends,Train,Made up,es
+chisme con sofi,Friends,Train,Made up,es
+boliche con los de la prepa,Friends,Train,Made up,es
+cita con fer,Friends,Train,Made up,es
+cafe con mis amigas,Friends,Test,Made up,es
+chelas viernes,Friends,Test,Made up,es
+desayuno con dani,Friends,Test,Made up,es
+tacos con rodri,Friends,Test,Made up,es
+juegos de mesa con los compas,Friends,Test,Made up,es
+partido america vs chivas,Soccer,Train,Made up,es
+fut con los cuates,Soccer,Train,Made up,es
+final liga mx,Soccer,Train,Made up,es
+partido pumas,Soccer,Train,Made up,es
+fut 7 jueves,Soccer,Train,Made up,es
+cascarita,Soccer,Train,Made up,es
+ver el clasico,Soccer,Train,Made up,es
+mundial mexico,Soccer,Train,Made up,es
+partido de mi equipo,Soccer,Train,Made up,es
+entrenamiento fut,Soccer,Train,Made up,es
+estadio azteca,Soccer,Train,Made up,es
+semifinal champions,Soccer,Train,Made up,es
+reta de fut,Soccer,Train,Made up,es
+cruz azul vs tigres,Soccer,Train,Made up,es
+jugar futbol,Soccer,Train,Made up,es
+torneo de futbol,Soccer,Train,Made up,es
+partido seleccion,Soccer,Train,Made up,es
+cancha 8pm ⚽,Soccer,Train,Made up,es
+partido chivas vs pumas,Soccer,Test,Made up,es
+fut con los del trabajo,Soccer,Test,Made up,es
+final champions,Soccer,Test,Made up,es
+futbol rapido 9pm,Soccer,Test,Made up,es
+ver al america,Soccer,Test,Made up,es
+gym pierna,Exercise,Train,Made up,es
+correr 5k,Exercise,Train,Made up,es
+yoga,Exercise,Train,Made up,es
+gym,Exercise,Train,Made up,es
+crossfit 6am,Exercise,Train,Made up,es
+natacion,Exercise,Train,Made up,es
+clase de spinning,Exercise,Train,Made up,es
+pesas,Exercise,Train,Made up,es
+caminata en el bosque,Exercise,Train,Made up,es
+rutina brazo,Exercise,Train,Made up,es
+pilates,Exercise,Train,Made up,es
+medio maraton,Exercise,Train,Made up,es
+entrenar,Exercise,Train,Made up,es
+clase de box,Exercise,Train,Made up,es
+bici reforma,Exercise,Train,Made up,es
+cardio,Exercise,Train,Made up,es
+gimnasio espalda,Exercise,Train,Made up,es
+senderismo ajusco,Exercise,Train,Made up,es
+gym 7am,Exercise,Test,Made up,es
+correr chapultepec,Exercise,Test,Made up,es
+clase de yoga,Exercise,Test,Made up,es
+dia de pierna,Exercise,Test,Made up,es
+nadar,Exercise,Test,Made up,es
+vuelo a cancun,Trip,Train,Made up,es
+puebla finde,Trip,Train,Made up,es
+checar hotel,Trip,Train,Made up,es
+viaje a oaxaca,Trip,Train,Made up,es
+aeropuerto 6am,Trip,Train,Made up,es
+hacer maleta,Trip,Train,Made up,es
+vacaciones acapulco,Trip,Train,Made up,es
+camion a queretaro,Trip,Train,Made up,es
+airbnb check in,Trip,Train,Made up,es
+regreso de guadalajara,Trip,Train,Made up,es
+vuelo ✈️,Trip,Train,Made up,es
+carretera a cuernavaca,Trip,Train,Made up,es
+escapada a valle de bravo,Trip,Train,Made up,es
+playa con la familia,Trip,Train,Made up,es
+viaje de trabajo monterrey,Trip,Train,Made up,es
+tour xochimilco,Trip,Train,Made up,es
+excursion teotihuacan,Trip,Train,Made up,es
+reservar hotel,Trip,Train,Made up,es
+vuelo a merida,Trip,Test,Made up,es
+viaje a guanajuato,Trip,Test,Made up,es
+maleta,Trip,Test,Made up,es
+hotel puerto vallarta,Trip,Test,Made up,es
+autobus a puebla,Trip,Test,Made up,es
+concierto bad bunny,Concert,Train,Made up,es
+festival,Concert,Train,Made up,es
+teatro,Concert,Train,Made up,es
+corona capital,Concert,Train,Made up,es
+boletos concierto,Concert,Train,Made up,es
+vive latino,Concert,Train,Made up,es
+obra de teatro,Concert,Train,Made up,es
+foro sol 8pm,Concert,Train,Made up,es
+auditorio nacional,Concert,Train,Made up,es
+stand up comedy,Concert,Train,Made up,es
+musical,Concert,Train,Made up,es
+concierto rock,Concert,Train,Made up,es
+tocada de la banda,Concert,Train,Made up,es
+opera bellas artes,Concert,Train,Made up,es
+concierto con ale,Concert,Train,Made up,es
+show de comedia,Concert,Train,Made up,es
+edc,Concert,Train,Made up,es
+palacio de los deportes,Concert,Train,Made up,es
+concierto coldplay,Concert,Test,Made up,es
+festival de musica,Concert,Test,Made up,es
+obra en el teatro,Concert,Test,Made up,es
+tocada sabado,Concert,Test,Made up,es
+show stand up,Concert,Test,Made up,es
+cine con dani,Movies,Train,Made up,es
+estreno spiderman,Movies,Train,Made up,es
+cine,Movies,Train,Made up,es
+pelicula 8pm,Movies,Train,Made up,es
+cinepolis,Movies,Train,Made up,es
+cinemex,Movies,Train,Made up,es
+ver peli,Movies,Train,Made up,es
+maraton de peliculas,Movies,Train,Made up,es
+premier avengers,Movies,Train,Made up,es
+cine con mi novia,Movies,Train,Made up,es
+boletos cine,Movies,Train,Made up,es
+funcion 9pm,Movies,Train,Made up,es
+cineteca,Movies,Train,Made up,es
+noche de pelis,Movies,Train,Made up,es
+estreno batman,Movies,Train,Made up,es
+palomitas y peli,Movies,Train,Made up,es
+cine imax,Movies,Train,Made up,es
+preestreno,Movies,Train,Made up,es
+cine viernes,Movies,Test,Made up,es
+ver pelicula con ana,Movies,Test,Made up,es
+estreno avatar,Movies,Test,Made up,es
+cineteca nacional,Movies,Test,Made up,es
+peli en casa,Movies,Test,Made up,es
+comida con la familia,Family,Train,Made up,es
+visitar a mi abuela,Family,Train,Made up,es
+comida en casa de mis papas,Family,Train,Made up,es
+ver a mis tios,Family,Train,Made up,es
+domingo familiar,Family,Train,Made up,es
+cena navidad,Family,Train,Made up,es
+reunion familiar,Family,Train,Made up,es
+llamar a mi mama,Family,Train,Made up,es
+recoger a los niños,Family,Train,Made up,es
+llevar a mi hermana,Family,Train,Made up,es
+comida con mis suegros,Family,Train,Made up,es
+año nuevo con la familia,Family,Train,Made up,es
+dia de las madres,Family,Train,Made up,es
+ir con mi abuelita,Family,Train,Made up,es
+desayuno con papa,Family,Train,Made up,es
+festival de mi hijo,Family,Train,Made up,es
+junta de padres de familia,Family,Train,Made up,es
+cuidar a mis sobrinos,Family,Train,Made up,es
+visitar a mis abuelos,Family,Test,Made up,es
+cena con mis papas,Family,Test,Made up,es
+recoger a mi hijo,Family,Test,Made up,es
+comida suegros,Family,Test,Made up,es
+dia del padre,Family,Test,Made up,es
+fiesta de luis,Party,Train,Made up,es
+pachanga en casa de beto,Party,Train,Made up,es
+posada con los primos,Party,Train,Made up,es
+festejo fin de semestre,Party,Train,Made up,es
+baby shower karla,Party,Train,Made up,es
+fiesta sorpresa pa mi jefe,Party,Train,Made up,es
+antro sabado,Party,Train,Made up,es
+peda con los de la uni,Party,Train,Made up,es
+halloween,Party,Train,Made up,es
+fiesta de disfraces,Party,Train,Made up,es
+reventon,Party,Train,Made up,es
+after,Party,Train,Made up,es
+posada oficina,Party,Train,Made up,es
+precopa,Party,Train,Made up,es
+graduacion fiesta,Party,Train,Made up,es
+despedida de soltera,Party,Train,Made up,es
+carne asada,Party,Train,Made up,es
+fiesta en la alberca,Party,Train,Made up,es
+noche mexicana,Party,Train,Made up,es
+rave,Party,Train,Made up,es
+fiesta en casa de ana,Party,Test,Made up,es
+antro con las amigas,Party,Test,Made up,es
+posada escuela,Party,Test,Made up,es
+peda viernes,Party,Test,Made up,es
+despedida de soltero,Party,Test,Made up,es
+toby al veterinario,Pet,Train,Made up,es
+bañar al perro,Pet,Train,Made up,es
+vacuna del gato,Pet,Train,Made up,es
+pasear a luna,Pet,Train,Made up,es
+veterinario,Pet,Train,Made up,es
+estetica canina,Pet,Train,Made up,es
+comprar croquetas,Pet,Train,Made up,es
+desparasitar perro,Pet,Train,Made up,es
+cita vet michi,Pet,Train,Made up,es
+esterilizar gata,Pet,Train,Made up,es
+parque con el perro 🐶,Pet,Train,Made up,es
+corte de uñas perro,Pet,Train,Made up,es
+cuidar al perro de ana,Pet,Train,Made up,es
+adoptar gatito,Pet,Train,Made up,es
+pastilla de firulais,Pet,Train,Made up,es
+arena del gato,Pet,Train,Made up,es
+guarderia perro,Pet,Train,Made up,es
+llevar a rocky al vet,Pet,Train,Made up,es
+vacuna del perro,Pet,Test,Made up,es
+veterinario gata,Pet,Test,Made up,es
+croquetas,Pet,Test,Made up,es
+pasear al perro,Pet,Test,Made up,es
+baño michi,Pet,Test,Made up,es
+corte de pelo,Grooming,Train,Made up,es
+uñas 4pm,Grooming,Train,Made up,es
+barbero,Grooming,Train,Made up,es
+cita en el salon,Grooming,Train,Made up,es
+peinado y maquillaje,Grooming,Train,Made up,es
+tinte,Grooming,Train,Made up,es
+barberia,Grooming,Train,Made up,es
+manicure,Grooming,Train,Made up,es
+pestañas,Grooming,Train,Made up,es
+depilacion,Grooming,Train,Made up,es
+cejas,Grooming,Train,Made up,es
+facial,Grooming,Train,Made up,es
+cortarme el cabello,Grooming,Train,Made up,es
+uñas con pao,Grooming,Train,Made up,es
+spa,Grooming,Train,Made up,es
+tatuaje,Grooming,Train,Made up,es
+alaciado,Grooming,Train,Made up,es
+gelish,Grooming,Train,Made up,es
+corte de cabello,Grooming,Test,Made up,es
+barba y corte,Grooming,Test,Made up,es
+uñas acrilicas,Grooming,Test,Made up,es
+maquillaje,Grooming,Test,Made up,es
+pedicure,Grooming,Test,Made up,es
+pagar la luz,Bills,Train,Made up,es
+renta,Bills,Train,Made up,es
+tarjeta,Bills,Train,Made up,es
+pagar internet,Bills,Train,Made up,es
+pago colegiatura,Bills,Train,Made up,es
+transferir a mama,Bills,Train,Made up,es
+deposito renta,Bills,Train,Made up,es
+fecha de corte tarjeta,Bills,Train,Made up,es
+pagar agua,Bills,Train,Made up,es
+mensualidad coche,Bills,Train,Made up,es
+pagar telcel,Bills,Train,Made up,es
+quincena,Bills,Train,Made up,es
+cobrar,Bills,Train,Made up,es
+pagar predial,Bills,Train,Made up,es
+vence tarjeta,Bills,Train,Made up,es
+cancelar suscripcion,Bills,Train,Made up,es
+pago del gym,Bills,Train,Made up,es
+banco,Bills,Train,Made up,es
+pagar gas,Bills,Test,Made up,es
+pago tarjeta banamex,Bills,Test,Made up,es
+pagar la renta,Bills,Test,Made up,es
+pagar netflix,Bills,Test,Made up,es
+depositar,Bills,Test,Made up,es
+lavar ropa,Home,Train,Made up,es
+limpiar cuarto,Home,Train,Made up,es
+plomero,Home,Train,Made up,es
+llamar al plomero,Home,Train,Made up,es
+mudanza,Home,Train,Made up,es
+cambiar garrafon,Home,Train,Made up,es
+electricista,Home,Train,Made up,es
+lavanderia,Home,Train,Made up,es
+sacar la basura,Home,Train,Made up,es
+pintar la sala,Home,Train,Made up,es
+gas,Home,Train,Made up,es
+cocinar para la semana,Home,Train,Made up,es
+regar plantas,Home,Train,Made up,es
+arreglar lavadora,Home,Train,Made up,es
+limpieza de casa,Home,Train,Made up,es
+instalar internet,Home,Train,Made up,es
+fumigar,Home,Train,Made up,es
+ordenar closet,Home,Train,Made up,es
+lavar trastes,Home,Test,Made up,es
+limpiar cocina,Home,Test,Made up,es
+viene el electricista,Home,Test,Made up,es
+sacar basura,Home,Test,Made up,es
+arreglar la fuga,Home,Test,Made up,es
+verificacion,Car,Train,Made up,es
+llevar coche al taller,Car,Train,Made up,es
+servicio del coche,Car,Train,Made up,es
+cambio de aceite,Car,Train,Made up,es
+lavar el coche,Car,Train,Made up,es
+mecanico,Car,Train,Made up,es
+llantas,Car,Train,Made up,es
+seguro del auto,Car,Train,Made up,es
+tenencia,Car,Train,Made up,es
+hojalatero,Car,Train,Made up,es
+afinacion,Car,Train,Made up,es
+examen de manejo,Car,Train,Made up,es
+recoger coche,Car,Train,Made up,es
+clase de manejo,Car,Train,Made up,es
+bateria del carro,Car,Train,Made up,es
+gasolina,Car,Train,Made up,es
+alineacion y balanceo,Car,Train,Made up,es
+verificar moto,Car,Train,Made up,es
+taller mecanico,Car,Test,Made up,es
+cambio de llantas,Car,Test,Made up,es
+verificacion auto,Car,Test,Made up,es
+lavar carro,Car,Test,Made up,es
+servicio de la moto,Car,Test,Made up,es
+sacar ine,Paperwork,Train,Made up,es
+pasaporte,Paperwork,Train,Made up,es
+sat,Paperwork,Train,Made up,es
+examen de licencia,Paperwork,Train,Made up,es
+renovar licencia,Paperwork,Train,Made up,es
+acta de nacimiento,Paperwork,Train,Made up,es
+cita sat,Paperwork,Train,Made up,es
+visa embajada,Paperwork,Train,Made up,es
+curp,Paperwork,Train,Made up,es
+notario,Paperwork,Train,Made up,es
+registro civil,Paperwork,Train,Made up,es
+cartilla militar,Paperwork,Train,Made up,es
+cita pasaporte,Paperwork,Train,Made up,es
+declaracion anual,Paperwork,Train,Made up,es
+cambio de domicilio ine,Paperwork,Train,Made up,es
+banco abrir cuenta,Paperwork,Train,Made up,es
+firma electronica,Paperwork,Train,Made up,es
+tramite titulo,Paperwork,Train,Made up,es
+cita ine,Paperwork,Test,Made up,es
+renovar pasaporte,Paperwork,Test,Made up,es
+cita visa,Paperwork,Test,Made up,es
+declaracion sat,Paperwork,Test,Made up,es
+acta registro civil,Paperwork,Test,Made up,es
+misa,Ceremony,Train,Made up,es
+bautizo,Ceremony,Train,Made up,es
+boda de mi prima,Ceremony,Train,Made up,es
+boda ana y luis,Ceremony,Train,Made up,es
+primera comunion,Ceremony,Train,Made up,es
+funeral,Ceremony,Train,Made up,es
+graduacion ceremonia,Ceremony,Train,Made up,es
+misa de mi abuelo,Ceremony,Train,Made up,es
+boda civil,Ceremony,Train,Made up,es
+ceremonia de graduacion,Ceremony,Train,Made up,es
+iglesia domingo,Ceremony,Train,Made up,es
+confirmacion,Ceremony,Train,Made up,es
+rosario,Ceremony,Train,Made up,es
+boda karla,Ceremony,Train,Made up,es
+padrino bautizo,Ceremony,Train,Made up,es
+pedida de mano,Ceremony,Train,Made up,es
+velorio,Ceremony,Train,Made up,es
+entrega de diplomas,Ceremony,Train,Made up,es
+boda de mi hermano,Ceremony,Test,Made up,es
+bautizo de mi sobrino,Ceremony,Test,Made up,es
+misa domingo,Ceremony,Test,Made up,es
+comunion de sofia,Ceremony,Test,Made up,es
+boda por el civil,Ceremony,Test,Made up,es
+comprar regalos,Shopping,Train,Made up,es
+plaza con mama,Shopping,Train,Made up,es
+buen fin,Shopping,Train,Made up,es
+ir al super,Shopping,Train,Made up,es
+walmart,Shopping,Train,Made up,es
+mercado,Shopping,Train,Made up,es
+costco,Shopping,Train,Made up,es
+comprar tenis,Shopping,Train,Made up,es
+regalo de navidad,Shopping,Train,Made up,es
+tianguis domingo,Shopping,Train,Made up,es
+comprar traje,Shopping,Train,Made up,es
+liverpool,Shopping,Train,Made up,es
+cambiar pantalon,Shopping,Train,Made up,es
+comprar despensa,Shopping,Train,Made up,es
+centro comercial,Shopping,Train,Made up,es
+ikea,Shopping,Train,Made up,es
+comprar celular,Shopping,Train,Made up,es
+comprar ropa,Shopping,Test,Made up,es
+ir al mercado,Shopping,Test,Made up,es
+plaza satelite,Shopping,Test,Made up,es
+regalo para ana,Shopping,Test,Made up,es
+despensa super,Shopping,Test,Made up,es
+dormir temprano,Rest,Train,Made up,es
+descansar,Rest,Train,Made up,es
+dia libre,Rest,Train,Made up,es
+siesta,Rest,Train,Made up,es
+no hacer nada,Rest,Train,Made up,es
+domingo de flojera,Rest,Train,Made up,es
+ver series,Rest,Train,Made up,es
+meditar,Rest,Train,Made up,es
+dia de descanso,Rest,Train,Made up,es
+relax,Rest,Train,Made up,es
+leer un libro,Reading,Train,Made up,es
+netflix,Rest,Train,Made up,es
+vacaciones en casa,Rest,Train,Made up,es
+dormir tarde,Rest,Train,Made up,es
+desconectarme,Rest,Train,Made up,es
+dia para mi,Rest,Train,Made up,es
+jugar videojuegos,Rest,Train,Made up,es
+tarde libre,Rest,Train,Made up,es
+descanso,Rest,Test,Made up,es
+dormir,Rest,Test,Made up,es
+ver netflix,Rest,Test,Made up,es
+dia off,Rest,Test,Made up,es
+leer,Reading,Test,Made up,es
+ver lo de juan,Normal day,Train,Made up,es
+no olvidar!!,Normal day,Train,Made up,es
+llega paquete,Normal day,Train,Made up,es
+comprar boletos,Normal day,Train,Made up,es
+importante,Normal day,Train,Made up,es
+recordar,Normal day,Train,Made up,es
+lo de mañana,Normal day,Train,Made up,es
+pendiente,Normal day,Train,Made up,es
+asunto,Normal day,Train,Made up,es
+llamar,Normal day,Train,Made up,es
+8pm,Normal day,Train,Made up,es
+ver eso,Normal day,Train,Made up,es
+pedir informes,Normal day,Train,Made up,es
+confirmar,Normal day,Train,Made up,es
+xx,Normal day,Train,Made up,es
+preguntar a marco,Normal day,Train,Made up,es
+super,Normal day,Train,Made up,es
+mandar mensaje,Normal day,Train,Made up,es
+lo que dijo ana,Normal day,Train,Made up,es
+ver lo del viernes,Normal day,Test,Made up,es
+recordatorio,Normal day,Test,Made up,es
+no se te olvide,Normal day,Test,Made up,es
+pendientes,Normal day,Test,Made up,es
+hablar con pedro,Normal day,Test,Made up,es
+medicina,Doctor,Test,MASSIVE,es
+médico,Doctor,Test,MASSIVE,es
+compromisos médicos,Doctor,Test,MASSIVE,es
+con el dentista,Doctor,Test,MASSIVE,es
+citas con el médico,Doctor,Test,MASSIVE,es
+terapia,Doctor,Test,MASSIVE,es
+cita con el oculista,Doctor,Test,MASSIVE,es
+cita con mi médico,Doctor,Train,MASSIVE,es
+medicamento,Doctor,Train,MASSIVE,es
+que tome mis vitaminas,Doctor,Train,MASSIVE,es
+ir al dentista,Doctor,Train,MASSIVE,es
+tomar mi medicamento,Doctor,Train,MASSIVE,es
+examen de próstata,Doctor,Train,MASSIVE,es
+cita con el médico,Doctor,Train,MASSIVE,es
+oculista,Doctor,Train,MASSIVE,es
+cita del dentista,Doctor,Train,MASSIVE,es
+cita en el dentista,Doctor,Train,MASSIVE,es
+cita médica,Doctor,Train,MASSIVE,es
+cita con el dentista,Doctor,Train,MASSIVE,es
+próxima cita con el dentista,Doctor,Train,MASSIVE,es
+cita en el médico,Doctor,Train,MASSIVE,es
+examen del oculista,Doctor,Train,MASSIVE,es
+felicitación de cumpleaños,Birthday,Test,MASSIVE,es
+cena de cumpleaños,Birthday,Test,MASSIVE,es
+cumpleaños de mi hermano,Birthday,Test,MASSIVE,es
+fiesta de cumple,Birthday,Test,MASSIVE,es
+cita por el cumpleaños de nerea,Birthday,Train,MASSIVE,es
+fiesta de cumpleaños,Birthday,Train,MASSIVE,es
+mi cumpleaños,Birthday,Train,MASSIVE,es
+cumpleaños de mi esposo,Birthday,Train,MASSIVE,es
+cumpleaños,Birthday,Train,MASSIVE,es
+cumpleaños de mi madre,Birthday,Train,MASSIVE,es
+el cumpleaños de miguel,Birthday,Train,MASSIVE,es
+fiesta de vacaciones,Party,Test,MASSIVE,es
+fiesta de graduación de daniel,Party,Test,MASSIVE,es
+fiesta con los vecinos,Party,Test,MASSIVE,es
+feliz año nuevo,Party,Test,MASSIVE,es
+víspera de año nuevo,Party,Test,MASSIVE,es
+cena de gala de etiqueta,Party,Test,MASSIVE,es
+fiesta,Party,Train,MASSIVE,es
+fiesta de la oficina,Party,Train,MASSIVE,es
+evento de año nuevo,Party,Train,MASSIVE,es
+el dia de san patricio,Party,Train,MASSIVE,es
+año nuevo,Party,Train,MASSIVE,es
+nochevieja,Party,Train,MASSIVE,es
+cena fiesta,Party,Train,MASSIVE,es
+fiesta de navidad,Party,Train,MASSIVE,es
+fiesta con verónica,Party,Train,MASSIVE,es
+cena de jubilación,Party,Train,MASSIVE,es
+fiesta del té,Party,Train,MASSIVE,es
+fiesta de ignacio,Party,Train,MASSIVE,es
+función de la boda,Ceremony,Test,MASSIVE,es
+boda,Ceremony,Test,MASSIVE,es
+matrimonio,Ceremony,Test,MASSIVE,es
+oración,Ceremony,Test,MASSIVE,es
+la graduación de dan,Ceremony,Train,MASSIVE,es
+iglesia,Ceremony,Train,MASSIVE,es
+boda de ricardo,Ceremony,Train,MASSIVE,es
+rezo,Ceremony,Train,MASSIVE,es
+fiesta de celebración del matrimonio,Ceremony,Train,MASSIVE,es
+misas,Ceremony,Train,MASSIVE,es
+bautizo de la hija,Ceremony,Train,MASSIVE,es
+ir a la iglesia,Ceremony,Train,MASSIVE,es
+regalos de aniversario de boda,Romantic date,Test,MASSIVE,es
+feliz aniversario,Romantic date,Test,MASSIVE,es
+aniversario de la boda,Romantic date,Test,MASSIVE,es
+aniversario de boda,Romantic date,Train,MASSIVE,es
+aniversario,Romantic date,Train,MASSIVE,es
+de san valentin,Romantic date,Train,MASSIVE,es
+cita de noche,Romantic date,Train,MASSIVE,es
+san valentín,Romantic date,Train,MASSIVE,es
+fecha de inscripción,School,Test,MASSIVE,es
+examen de química,School,Test,MASSIVE,es
+reunión de la facultad,School,Test,MASSIVE,es
+proyecto de matemáticas,School,Train,MASSIVE,es
+todos los eventos de tutoría,School,Train,MASSIVE,es
+examen final de inglés,School,Train,MASSIVE,es
+entregar mi tarea de matemáticas,School,Train,MASSIVE,es
+inscripción,School,Train,MASSIVE,es
+rellene el formulario de solicitud de la universidad,School,Train,MASSIVE,es
+examen de biología,School,Train,MASSIVE,es
+reuniones con endesa,Work,Test,MASSIVE,es
+reunión de la sociedad,Work,Test,MASSIVE,es
+todas las reuniones,Work,Test,MASSIVE,es
+teleconferencia,Work,Test,MASSIVE,es
+reunión de la oficina,Work,Test,MASSIVE,es
+reunión del trabajo,Work,Test,MASSIVE,es
+reuniones importantes con mi jefe,Work,Test,MASSIVE,es
+reunión de la cumbre,Work,Test,MASSIVE,es
+reunión de ventas,Work,Test,MASSIVE,es
+cita con el cliente,Work,Test,MASSIVE,es
+entrevista,Work,Test,MASSIVE,es
+reunión de proyecto,Work,Test,MASSIVE,es
+reunión de la junta,Work,Test,MASSIVE,es
+reunión de la tarde,Work,Test,MASSIVE,es
+reunión con acme,Work,Test,MASSIVE,es
+reuniones de empresa,Work,Train,MASSIVE,es
+reunión,Work,Train,MASSIVE,es
+reunión de profesores,Work,Train,MASSIVE,es
+reunión del lunes,Work,Train,MASSIVE,es
+ir a trabajar,Work,Train,MASSIVE,es
+almorzar con el jefe,Work,Train,MASSIVE,es
+revisar el presupuesto,Work,Train,MASSIVE,es
+trabajo,Work,Train,MASSIVE,es
+reuniones de equipo,Work,Train,MASSIVE,es
+reunión semanal,Work,Train,MASSIVE,es
+reunión con el jefe de departamento,Work,Train,MASSIVE,es
+reuniones,Work,Train,MASSIVE,es
+reunión con el editor,Work,Train,MASSIVE,es
+reunión de ventas de las siete de la mañana,Work,Train,MASSIVE,es
+reuniones con mis colegas,Work,Train,MASSIVE,es
+comida con el jefe,Work,Train,MASSIVE,es
+conferencia,Work,Train,MASSIVE,es
+almuerzo de trabajo,Work,Train,MASSIVE,es
+tengo que salir hacia la conferencia,Work,Train,MASSIVE,es
+reunión de presupuesto,Work,Train,MASSIVE,es
+laboral,Work,Train,MASSIVE,es
+reunión con sandra,Work,Train,MASSIVE,es
+reunión del equipo,Work,Train,MASSIVE,es
+reunión con recursos humanos,Work,Train,MASSIVE,es
+reunión de finanzas,Work,Train,MASSIVE,es
+reunión financiera,Work,Train,MASSIVE,es
+enviar la presentación,Work,Train,MASSIVE,es
+reunión de negocios,Work,Train,MASSIVE,es
+reunión con el equipo de la ciudad,Work,Train,MASSIVE,es
+reunión de almuerzo,Work,Train,MASSIVE,es
+reunión de trabajo,Work,Train,MASSIVE,es
+noche de chicas,Friends,Test,MASSIVE,es
+quedar con rita,Friends,Test,MASSIVE,es
+brunch,Friends,Test,MASSIVE,es
+quedar con,Friends,Train,MASSIVE,es
+la cena de esta noche con laura,Friends,Train,MASSIVE,es
+cita con carla,Friends,Train,MASSIVE,es
+cena con maría,Friends,Train,MASSIVE,es
+picnic,Friends,Train,MASSIVE,es
+partido,Soccer,Test,MASSIVE,es
+partido de fútbol,Soccer,Train,MASSIVE,es
+copa de europa,Soccer,Train,MASSIVE,es
+de fútbol,Soccer,Train,MASSIVE,es
+rutina de caminata de la tarde,Exercise,Test,MASSIVE,es
+correr,Exercise,Test,MASSIVE,es
+natación,Exercise,Test,MASSIVE,es
+partido de badminton,Exercise,Test,MASSIVE,es
+entrenamiento,Exercise,Test,MASSIVE,es
+gimnasia,Exercise,Test,MASSIVE,es
+partido de hockey,Exercise,Train,MASSIVE,es
+clase de baloncesto,Exercise,Train,MASSIVE,es
+gimnasio,Exercise,Train,MASSIVE,es
+practicar baseball,Exercise,Train,MASSIVE,es
+entrenamiento de yoga,Exercise,Train,MASSIVE,es
+clases de baile,Exercise,Train,MASSIVE,es
+clase de béisbol,Exercise,Train,MASSIVE,es
+clase de hockey,Exercise,Train,MASSIVE,es
+clase de gimnasia,Exercise,Train,MASSIVE,es
+partido de tenis,Exercise,Train,MASSIVE,es
+eventos de golf,Exercise,Train,MASSIVE,es
+las clases semanales de bádminton,Exercise,Train,MASSIVE,es
+entrenamiento de baloncesto,Exercise,Train,MASSIVE,es
+vacaciones,Trip,Test,MASSIVE,es
+mis vacaciones,Trip,Test,MASSIVE,es
+recoja a juan en el aeropuerto,Trip,Train,MASSIVE,es
+viajes de negocios,Trip,Train,MASSIVE,es
+nuestra escapada de fin de semana,Trip,Train,MASSIVE,es
+viaje,Trip,Train,MASSIVE,es
+concierto de música,Concert,Test,MASSIVE,es
+concierto de julio iglesias,Concert,Test,MASSIVE,es
+madcool,Concert,Test,MASSIVE,es
+stand-up,Concert,Test,MASSIVE,es
+toca algún grupo,Concert,Train,MASSIVE,es
+banda tocando,Concert,Train,MASSIVE,es
+espectáculos,Concert,Train,MASSIVE,es
+recital de danza,Concert,Train,MASSIVE,es
+concierto,Concert,Train,MASSIVE,es
+la función de la obra carmen,Concert,Train,MASSIVE,es
+recital,Concert,Train,MASSIVE,es
+concierto de maná,Concert,Train,MASSIVE,es
+película comando,Movies,Test,MASSIVE,es
+cine al aire libre,Movies,Test,MASSIVE,es
+películas al aire libre,Movies,Train,MASSIVE,es
+ver la nueva película,Movies,Train,MASSIVE,es
+hora del cine,Movies,Train,MASSIVE,es
+actuación del colegio,Family,Test,MASSIVE,es
+conferencia de padres y profesores,Family,Test,MASSIVE,es
+llamar a mamá,Family,Test,MASSIVE,es
+reunión de padres y profesores,Family,Test,MASSIVE,es
+llamar a mi abuela,Family,Train,MASSIVE,es
+recoger a mis padres,Family,Train,MASSIVE,es
+visita de mi hermana,Family,Train,MASSIVE,es
+día de la madre,Family,Train,MASSIVE,es
+familia,Family,Train,MASSIVE,es
+acción de gracias,Family,Train,MASSIVE,es
+día del padre,Family,Train,MASSIVE,es
+navidad,Family,Train,MASSIVE,es
+comprar más comida de perro,Pet,Test,MASSIVE,es
+cita con el veterinario de toti,Pet,Train,MASSIVE,es
+mi perro,Pet,Train,MASSIVE,es
+próximo corte de pelo,Grooming,Test,MASSIVE,es
+cita en la peluquería,Grooming,Train,MASSIVE,es
+pedicura,Grooming,Train,MASSIVE,es
+día de cobro,Bills,Test,MASSIVE,es
+del pago con tarjeta de crédito,Bills,Test,MASSIVE,es
+ciclo de facturación,Bills,Test,MASSIVE,es
+día de paga,Bills,Test,MASSIVE,es
+pagar mi factura de internet,Bills,Test,MASSIVE,es
+pagos con tarjeta,Bills,Test,MASSIVE,es
+llamar al banco,Bills,Test,MASSIVE,es
+factura,Bills,Train,MASSIVE,es
+pague las facturas,Bills,Train,MASSIVE,es
+pagos de facturas pendientes,Bills,Train,MASSIVE,es
+pago de la factura de la luz,Bills,Train,MASSIVE,es
+pago del coche,Bills,Train,MASSIVE,es
+pago de mi coche,Bills,Train,MASSIVE,es
+pagar el alquiler,Bills,Train,MASSIVE,es
+pagar por el seguro del coche,Bills,Train,MASSIVE,es
+pagar mis facturas,Bills,Train,MASSIVE,es
+días de paga,Bills,Train,MASSIVE,es
+alquiler,Bills,Train,MASSIVE,es
+pagar la factura de la luz,Bills,Train,MASSIVE,es
+renta caduca,Bills,Train,MASSIVE,es
+riegue mis plantas,Home,Test,MASSIVE,es
+cambiar la colada,Home,Test,MASSIVE,es
+mi ropa de la tintorería,Home,Test,MASSIVE,es
+fregar las ventanas,Home,Test,MASSIVE,es
+ir a la tintorería,Home,Train,MASSIVE,es
+hacer una pizza,Home,Train,MASSIVE,es
+basura,Home,Train,MASSIVE,es
+recoja la colada,Home,Train,MASSIVE,es
+recoger mi ropa de la tintorería,Home,Train,MASSIVE,es
+colada,Home,Train,MASSIVE,es
+basura fuera,Home,Train,MASSIVE,es
+contenedores,Home,Train,MASSIVE,es
+coche,Car,Train,MASSIVE,es
+visado,Paperwork,Test,MASSIVE,es
+sacarme una tarjeta de la biblioteca nueva,Paperwork,Train,MASSIVE,es
+compre alimentos,Shopping,Test,MASSIVE,es
+a comprar,Shopping,Test,MASSIVE,es
+salida de compras,Shopping,Test,MASSIVE,es
+comprar un regalo,Shopping,Train,MASSIVE,es
+compras,Shopping,Train,MASSIVE,es
+ir de compras,Shopping,Train,MASSIVE,es
+de ir de compra al supermercado,Shopping,Train,MASSIVE,es
+salida para hacer la compra,Shopping,Train,MASSIVE,es
+tiendas,Shopping,Train,MASSIVE,es
+viaje de compras,Shopping,Train,MASSIVE,es
+festivos,Rest,Test,MASSIVE,es
+festivo,Rest,Test,MASSIVE,es
+día festivo,Rest,Train,MASSIVE,es
+vaya a la cama,Rest,Train,MASSIVE,es
+libre,Rest,Train,MASSIVE,es
+elecciones,Normal day,Test,MASSIVE,es
+cita,Normal day,Test,MASSIVE,es
+almuerzo,Normal day,Test,MASSIVE,es
+almorzar,Normal day,Test,MASSIVE,es
+teléfono,Normal day,Train,MASSIVE,es
+citas,Normal day,Train,MASSIVE,es
+recoger,Normal day,Train,MASSIVE,es
+cena,Normal day,Train,MASSIVE,es
+recoger el paquete,Normal day,Train,MASSIVE,es
+llamada,Normal day,Train,MASSIVE,es
+cancelar,Normal day,Train,MASSIVE,es
+fiesta con amigos,Party,Train,Real,es
+posada con amigos,Party,Train,Made up,es
+fiesta con la familia,Party,Train,Made up,es
+cine con mis amigos,Movies,Train,Made up,es
+concierto con amigos,Concert,Train,Made up,es
+viaje con mis amigos,Trip,Train,Made up,es
+gym con un amigo,Exercise,Train,Made up,es
+cumple de mi amigo,Birthday,Train,Made up,es
+estudiar con amigos,School,Train,Made up,es
+tareas,School,Train,Made up,es
+hacer tarea,School,Train,Made up,es
+hacer la tarea,School,Train,Made up,es
+tareas pendientes de la escuela,School,Train,Made up,es
+leer la biblia,Reading,Train,Made up,es
+lectura de la biblia,Reading,Train,Made up,es
+leer mi libro,Reading,Train,Made up,es
+leer un rato,Reading,Train,Made up,es
+lectura,Reading,Train,Made up,es
+leer 30 minutos,Reading,Train,Made up,es
+leer mi novela,Reading,Train,Made up,es
+leer capítulo 5,Reading,Train,Made up,es
+leer antes de dormir,Reading,Train,Made up,es
+terminar el libro,Reading,Train,Made up,es
+club de lectura,Reading,Train,Made up,es
+club de lectura con las amigas,Reading,Train,Made up,es
+hora de lectura,Reading,Train,Made up,es
+avanzar con el libro,Reading,Train,Made up,es
+leer manga,Reading,Train,Made up,es
+leer comics,Reading,Train,Made up,es
+estudio bíblico,Reading,Train,Made up,es
+leer la palabra,Reading,Train,Made up,es
+devocional,Reading,Train,Made up,es
+lectura diaria,Reading,Train,Made up,es
+leer harry potter,Reading,Train,Made up,es
+ir a la biblioteca a leer,Reading,Train,Made up,es
+leer cuento a mi hijo,Reading,Train,Made up,es
+leer 20 páginas,Reading,Train,Made up,es
+empezar libro nuevo,Reading,Train,Made up,es
+leer el periódico,Reading,Train,Made up,es
+leer poesía,Reading,Train,Made up,es
+leer en el parque,Reading,Train,Made up,es
+leer biblia,Reading,Test,Made up,es
+leer un capitulo,Reading,Test,Made up,es
+lectura nocturna,Reading,Test,Made up,es
+leer 10 paginas,Reading,Test,Made up,es
+acabar mi libro,Reading,Test,Made up,es
+rato de lectura,Reading,Test,Made up,es
+leer cien años de soledad,Reading,Test,Made up,es
+cena con mi mamá,Family,Train,Made up,es
+cena con mis papás,Family,Train,Made up,es
+comida con mi hermana,Family,Train,Made up,es
+desayuno con mi abuela,Family,Train,Made up,es
+graduación,Ceremony,Train,Made up,es
+mi graduación,Ceremony,Train,Made up,es
+graduación de mi hermano,Ceremony,Train,Made up,es
+comida china con amigos,Friends,Train,Made up,es
+comunicación de datos,School,Train,Made up,es
+hackeo ético,School,Train,Made up,es
+ecuaciones diferenciales,School,Train,Made up,es
+estructura de datos,School,Train,Made up,es
+bases de datos,School,Train,Made up,es
+sistemas operativos,School,Train,Made up,es
+contabilidad,School,Train,Made up,es
+derecho penal,School,Train,Made up,es
+derecho civil,School,Train,Made up,es
+anatomía,School,Train,Made up,es
+administración,School,Train,Made up,es
+historia de méxico,School,Train,Made up,es
+probabilidad,School,Train,Made up,es
+redes de computadoras,School,Train,Made up,es
+mercadotecnia,School,Train,Made up,es
+microbiología,School,Train,Made up,es
+circuitos eléctricos,School,Train,Made up,es
+inteligencia artificial,School,Train,Made up,es
+arquitectura de computadoras,School,Train,Made up,es
+investigación de operaciones,School,Train,Made up,es
+termodinámica,School,Train,Made up,es
+mecánica de materiales,School,Train,Made up,es
+control de calidad,School,Train,Made up,es
+macroeconomía,School,Train,Made up,es
+literatura universal,School,Train,Made up,es
+geografía,School,Train,Made up,es
+ciencias naturales,School,Train,Made up,es
+español,School,Train,Made up,es
+biología celular,School,Train,Made up,es
+clase profe martínez,School,Train,Made up,es
+clase salón 204,School,Train,Made up,es
+clase en línea,School,Train,Made up,es
+seminario de investigación,School,Train,Made up,es
+taller de proyectos,School,Train,Made up,es
+exponer equipo 3,School,Train,Made up,es
+examen extraordinario,School,Train,Made up,es
+junta base de datos,Work,Train,Made up,es
+auditoría con el cliente,Work,Train,Made up,es
+entrega de contabilidad al cliente,Work,Train,Made up,es
+reunión de mercadotecnia,Work,Train,Made up,es
+dentist,Doctor,Test,Made up,en
+annual checkup at the clinic,Doctor,Test,Made up,en
+eye exam,Doctor,Test,Made up,en
+dentista,Doctor,Test,Made up,pt
+consulta com o cardiologista,Doctor,Test,Made up,pt
+exame de sangue,Doctor,Test,Made up,pt
+dentiste,Doctor,Test,Made up,fr
+rdv chez le medecin,Doctor,Test,Made up,fr
+prise de sang,Doctor,Test,Made up,fr
+Zahnarzt,Doctor,Test,Made up,de
+Termin beim Hautarzt,Doctor,Test,Made up,de
+Blutabnahme,Doctor,Test,Made up,de
+dentista,Doctor,Test,Made up,it
+visita dal medico,Doctor,Test,Made up,it
+analisi del sangue,Doctor,Test,Made up,it
+soccer game,Soccer,Test,Made up,en
+football match with the guys,Soccer,Test,Made up,en
+jogo de futebol,Soccer,Test,Made up,pt
+pelada com a galera,Soccer,Test,Made up,pt
+match de foot,Soccer,Test,Made up,fr
+foot avec les potes,Soccer,Test,Made up,fr
+Fußballspiel,Soccer,Test,Made up,de
+Kicken mit den Jungs,Soccer,Test,Made up,de
+partita di calcio,Soccer,Test,Made up,it
+calcetto con gli amici,Soccer,Test,Made up,it
+Ana's birthday,Birthday,Test,Made up,en
+Tom turns 30,Birthday,Test,Made up,en
+aniversário da Ana,Birthday,Test,Made up,pt
+parabéns do vovô,Birthday,Test,Made up,pt
+anniversaire d'Ana,Birthday,Test,Made up,fr
+les 30 ans de Paul,Birthday,Test,Made up,fr
+Geburtstag von Ana,Birthday,Test,Made up,de
+Omas 80. Geburtstag,Birthday,Test,Made up,de
+compleanno di Ana,Birthday,Test,Made up,it
+festa di compleanno di Marco,Birthday,Test,Made up,it
+team meeting,Work,Test,Made up,en
+client call,Work,Test,Made up,en
+quarterly report due,Work,Test,Made up,en
+reunião com a equipe,Work,Test,Made up,pt
+entregar relatório,Work,Test,Made up,pt
+réunion d'équipe,Work,Test,Made up,fr
+point avec le client,Work,Test,Made up,fr
+Teambesprechung,Work,Test,Made up,de
+Telefonat mit Kunden,Work,Test,Made up,de
+riunione di squadra,Work,Test,Made up,it
+consegnare la relazione al capo,Work,Test,Made up,it
+date night,Romantic date,Test,Made up,en
+dinner with my girlfriend,Romantic date,Test,Made up,en
+encontro romântico,Romantic date,Test,Made up,pt
+jantar com a namorada,Romantic date,Test,Made up,pt
+dîner romantique,Romantic date,Test,Made up,fr
+soirée avec mon copain,Romantic date,Test,Made up,fr
+romantisches Abendessen,Romantic date,Test,Made up,de
+Date mit Lena,Romantic date,Test,Made up,de
+cena romantica,Romantic date,Test,Made up,it
+serata con la mia ragazza,Romantic date,Test,Made up,it
+walk the dog,Pet,Test,Made up,en
+take Max to the groomer,Pet,Test,Made up,en
+passear com o cachorro,Pet,Test,Made up,pt
+ração do gato,Pet,Test,Made up,pt
+promener le chien,Pet,Test,Made up,fr
+toiletteur pour Milou,Pet,Test,Made up,fr
+mit dem Hund spazieren,Pet,Test,Made up,de
+Katze füttern,Pet,Test,Made up,de
+portare a spasso il cane,Pet,Test,Made up,it
+crocchette per il gatto,Pet,Test,Made up,it
+gym,Exercise,Test,Made up,en
+leg day,Exercise,Test,Made up,en
+academia,Exercise,Test,Made up,pt
+treino de perna,Exercise,Test,Made up,pt
+salle de sport,Exercise,Test,Made up,fr
+séance jambes,Exercise,Test,Made up,fr
+Fitnessstudio,Exercise,Test,Made up,de
+Krafttraining,Exercise,Test,Made up,de
+palestra,Exercise,Test,Made up,it
+allenamento gambe,Exercise,Test,Made up,it
+flight to Paris,Trip,Test,Made up,en
+road trip to the coast,Trip,Test,Made up,en
+voo para Paris,Trip,Test,Made up,pt
+viagem para a serra,Trip,Test,Made up,pt
+vol pour Paris,Trip,Test,Made up,fr
+départ en vacances,Trip,Test,Made up,fr
+Flug nach Paris,Trip,Test,Made up,de
+Abfahrt in den Urlaub,Trip,Test,Made up,de
+volo per Parigi,Trip,Test,Made up,it
+partenza per le vacanze,Trip,Test,Made up,it
+lunch with mom,Family,Test,Made up,en
+visit grandparents,Family,Test,Made up,en
+almoço com a mãe,Family,Test,Made up,pt
+visitar os avós,Family,Test,Made up,pt
+déjeuner avec maman,Family,Test,Made up,fr
+repas de famille,Family,Test,Made up,fr
+Mittagessen mit Mama,Family,Test,Made up,de
+Besuch bei Oma und Opa,Family,Test,Made up,de
+pranzo con mamma,Family,Test,Made up,it
+andare dai nonni,Family,Test,Made up,it
+concert,Concert,Test,Made up,en
+Coldplay live,Concert,Test,Made up,en
+show do Coldplay,Concert,Test,Made up,pt
+festival de música,Concert,Test,Made up,pt
+concert,Concert,Test,Made up,fr
+festival de musique,Concert,Test,Made up,fr
+Konzert,Concert,Test,Made up,de
+Musikfestival,Concert,Test,Made up,de
+concerto,Concert,Test,Made up,it
+festival di musica,Concert,Test,Made up,it
+go to the movies,Movies,Test,Made up,en
+new Marvel premiere,Movies,Test,Made up,en
+cinema,Movies,Test,Made up,pt
+estreia do filme,Movies,Test,Made up,pt
+cinéma,Movies,Test,Made up,fr
+voir le nouveau film,Movies,Test,Made up,fr
+Kino,Movies,Test,Made up,de
+Kinofilm mit Anna,Movies,Test,Made up,de
+cinema,Movies,Test,Made up,it
+vedere un film,Movies,Test,Made up,it
+grocery shopping,Shopping,Test,Made up,en
+mall with Sarah,Shopping,Test,Made up,en
+supermercado,Shopping,Test,Made up,pt
+ir ao shopping,Shopping,Test,Made up,pt
+faire les courses,Shopping,Test,Made up,fr
+soldes au centre commercial,Shopping,Test,Made up,fr
+Einkaufen,Shopping,Test,Made up,de
+Supermarkt,Shopping,Test,Made up,de
+fare la spesa,Shopping,Test,Made up,it
+centro commerciale,Shopping,Test,Made up,it
+do the laundry,Home,Test,Made up,en
+clean the kitchen,Home,Test,Made up,en
+lavar roupa,Home,Test,Made up,pt
+faxina,Home,Test,Made up,pt
+faire la lessive,Home,Test,Made up,fr
+ménage,Home,Test,Made up,fr
+Wäsche waschen,Home,Test,Made up,de
+Wohnung putzen,Home,Test,Made up,de
+fare il bucato,Home,Test,Made up,it
+pulire casa,Home,Test,Made up,it
+party,Party,Test,Made up,en
+house party at Jake's,Party,Test,Made up,en
+festa,Party,Test,Made up,pt
+festa na casa do Léo,Party,Test,Made up,pt
+fête,Party,Test,Made up,fr
+soirée chez Hugo,Party,Test,Made up,fr
+Party,Party,Test,Made up,de
+Hausparty bei Max,Party,Test,Made up,de
+festa,Party,Test,Made up,it
+serata in discoteca,Party,Test,Made up,it
+take the car to the shop,Car,Test,Made up,en
+oil change,Car,Test,Made up,en
+levar o carro na oficina,Car,Test,Made up,pt
+troca de óleo,Car,Test,Made up,pt
+voiture au garage,Car,Test,Made up,fr
+vidange,Car,Test,Made up,fr
+Auto in die Werkstatt,Car,Test,Made up,de
+Reifenwechsel,Car,Test,Made up,de
+auto dal meccanico,Car,Test,Made up,it
+cambio gomme,Car,Test,Made up,it
+renew passport,Paperwork,Test,Made up,en
+dmv appointment,Paperwork,Test,Made up,en
+renovar passaporte,Paperwork,Test,Made up,pt
+tirar segunda via do RG,Paperwork,Test,Made up,pt
+renouveler passeport,Paperwork,Test,Made up,fr
+rdv préfecture,Paperwork,Test,Made up,fr
+Reisepass verlängern,Paperwork,Test,Made up,de
+Termin beim Bürgeramt,Paperwork,Test,Made up,de
+rinnovare passaporto,Paperwork,Test,Made up,it
+rinnovo carta d'identità,Paperwork,Test,Made up,it
+read a book,Reading,Test,Made up,en
+finish the novel,Reading,Test,Made up,en
+ler um livro,Reading,Test,Made up,pt
+clube do livro,Reading,Test,Made up,pt
+lire un livre,Reading,Test,Made up,fr
+club de lecture,Reading,Test,Made up,fr
+Buch lesen,Reading,Test,Made up,de
+Lesekreis,Reading,Test,Made up,de
+leggere un libro,Reading,Test,Made up,it
+club del libro,Reading,Test,Made up,it
+biology lecture,School,Test,Made up,en
+parent teacher conference,School,Test,Made up,en
+aula de sociologia,School,Test,Made up,pt
+reunião de pais na escola,School,Test,Made up,pt
+cours de droit,School,Test,Made up,fr
+réunion parents profs,School,Test,Made up,fr
+Vorlesung,School,Test,Made up,de
+Elternabend,School,Test,Made up,de
+lezione di storia,School,Test,Made up,it
+colloqui con i professori,School,Test,Made up,it
+hang out with Mike,Friends,Test,Made up,en
+catch up with the girls,Friends,Test,Made up,en
+rolê com os amigos,Friends,Test,Made up,pt
+encontro com as meninas,Friends,Test,Made up,pt
+voir les copains,Friends,Test,Made up,fr
+sortie entre amis,Friends,Test,Made up,fr
+Treffen mit Freunden,Friends,Test,Made up,de
+Mädelsabend,Friends,Test,Made up,de
+uscita con gli amici,Friends,Test,Made up,it
+rimpatriata,Friends,Test,Made up,it
+haircut,Grooming,Test,Made up,en
+nail appointment,Grooming,Test,Made up,en
+corte de cabelo,Grooming,Test,Made up,pt
+fazer as unhas,Grooming,Test,Made up,pt
+coiffeur,Grooming,Test,Made up,fr
+manucure,Grooming,Test,Made up,fr
+Friseur,Grooming,Test,Made up,de
+Maniküre,Grooming,Test,Made up,de
+parrucchiere,Grooming,Test,Made up,it
+unghie,Grooming,Test,Made up,it
+pay rent,Bills,Test,Made up,en
+credit card payment,Bills,Test,Made up,en
+pagar aluguel,Bills,Test,Made up,pt
+vence o cartão,Bills,Test,Made up,pt
+payer le loyer,Bills,Test,Made up,fr
+facture d'électricité,Bills,Test,Made up,fr
+Miete überweisen,Bills,Test,Made up,de
+Stromrechnung bezahlen,Bills,Test,Made up,de
+pagare l'affitto,Bills,Test,Made up,it
+bolletta della luce,Bills,Test,Made up,it
+Emma's wedding,Ceremony,Test,Made up,en
+grandpa's funeral,Ceremony,Test,Made up,en
+casamento da Júlia,Ceremony,Test,Made up,pt
+missa de sétimo dia,Ceremony,Test,Made up,pt
+mariage de Claire,Ceremony,Test,Made up,fr
+enterrement,Ceremony,Test,Made up,fr
+Hochzeit von Eva,Ceremony,Test,Made up,de
+Beerdigung,Ceremony,Test,Made up,de
+matrimonio di Giulia,Ceremony,Test,Made up,it
+funerale,Ceremony,Test,Made up,it
+day off,Rest,Test,Made up,en
+relax at home,Rest,Test,Made up,en
+folga,Rest,Test,Made up,pt
+descansar,Rest,Test,Made up,pt
+jour de repos,Rest,Test,Made up,fr
+se détendre,Rest,Test,Made up,fr
+freier Tag,Rest,Test,Made up,de
+ausruhen,Rest,Test,Made up,de
+giorno libero,Rest,Test,Made up,it
+riposo,Rest,Test,Made up,it
+dentist appointment,Doctor,Train,Made up,en
+doctor appointment,Doctor,Train,Made up,en
+doctor,Doctor,Train,Made up,en
+checkup,Doctor,Train,Made up,en
+medical checkup,Doctor,Train,Made up,en
+blood test,Doctor,Train,Made up,en
+eye doctor,Doctor,Train,Made up,en
+dermatologist,Doctor,Train,Made up,en
+hospital,Doctor,Train,Made up,en
+pediatrician,Doctor,Train,Made up,en
+root canal,Doctor,Train,Made up,en
+x ray,Doctor,Train,Made up,en
+flu shot,Doctor,Train,Made up,en
+vaccine appointment,Doctor,Train,Made up,en
+gynecologist,Doctor,Train,Made up,en
+surgery,Doctor,Train,Made up,en
+orthodontist,Doctor,Train,Made up,en
+médico,Doctor,Train,Made up,pt
+consulta médica,Doctor,Train,Made up,pt
+consulta no dentista,Doctor,Train,Made up,pt
+ir ao médico,Doctor,Train,Made up,pt
+exame médico,Doctor,Train,Made up,pt
+hospital,Doctor,Train,Made up,pt
+pediatra,Doctor,Train,Made up,pt
+dermatologista,Doctor,Train,Made up,pt
+ginecologista,Doctor,Train,Made up,pt
+oftalmologista,Doctor,Train,Made up,pt
+canal no dente,Doctor,Train,Made up,pt
+raio x,Doctor,Train,Made up,pt
+tomar vacina,Doctor,Train,Made up,pt
+cirurgia,Doctor,Train,Made up,pt
+hemograma,Doctor,Train,Made up,pt
+ortodontista,Doctor,Train,Made up,pt
+médecin,Doctor,Train,Made up,fr
+rdv médecin,Doctor,Train,Made up,fr
+rdv dentiste,Doctor,Train,Made up,fr
+rendez-vous médical,Doctor,Train,Made up,fr
+docteur,Doctor,Train,Made up,fr
+hôpital,Doctor,Train,Made up,fr
+pédiatre,Doctor,Train,Made up,fr
+dermatologue,Doctor,Train,Made up,fr
+gynécologue,Doctor,Train,Made up,fr
+ophtalmo,Doctor,Train,Made up,fr
+radio du genou,Doctor,Train,Made up,fr
+vaccin grippe,Doctor,Train,Made up,fr
+analyses de sang,Doctor,Train,Made up,fr
+opération,Doctor,Train,Made up,fr
+orthodontiste,Doctor,Train,Made up,fr
+bilan de santé,Doctor,Train,Made up,fr
+Arzt,Doctor,Train,Made up,de
+Arzttermin,Doctor,Train,Made up,de
+Zahnarzttermin,Doctor,Train,Made up,de
+Hausarzt,Doctor,Train,Made up,de
+Kinderarzt,Doctor,Train,Made up,de
+Augenarzt,Doctor,Train,Made up,de
+Hautarzt,Doctor,Train,Made up,de
+Frauenarzt,Doctor,Train,Made up,de
+Krankenhaus,Doctor,Train,Made up,de
+Röntgen,Doctor,Train,Made up,de
+Impfung,Doctor,Train,Made up,de
+Blut abnehmen,Doctor,Train,Made up,de
+Operation,Doctor,Train,Made up,de
+Kieferorthopäde,Doctor,Train,Made up,de
+Vorsorgeuntersuchung,Doctor,Train,Made up,de
+Orthopäde,Doctor,Train,Made up,de
+medico,Doctor,Train,Made up,it
+visita medica,Doctor,Train,Made up,it
+appuntamento dal dentista,Doctor,Train,Made up,it
+dottore,Doctor,Train,Made up,it
+ospedale,Doctor,Train,Made up,it
+pediatra,Doctor,Train,Made up,it
+dermatologo,Doctor,Train,Made up,it
+ginecologo,Doctor,Train,Made up,it
+oculista,Doctor,Train,Made up,it
+esami del sangue,Doctor,Train,Made up,it
+radiografia,Doctor,Train,Made up,it
+vaccino,Doctor,Train,Made up,it
+operazione,Doctor,Train,Made up,it
+controllo medico,Doctor,Train,Made up,it
+ortodontista,Doctor,Train,Made up,it
+soccer,Soccer,Train,Made up,en
+soccer practice,Soccer,Train,Made up,en
+soccer with friends,Soccer,Train,Made up,en
+football match,Soccer,Train,Made up,en
+football game,Soccer,Train,Made up,en
+5 a side,Soccer,Train,Made up,en
+soccer training,Soccer,Train,Made up,en
+indoor soccer,Soccer,Train,Made up,en
+futebol,Soccer,Train,Made up,pt
+futebol com os amigos,Soccer,Train,Made up,pt
+jogar bola,Soccer,Train,Made up,pt
+pelada,Soccer,Train,Made up,pt
+treino de futebol,Soccer,Train,Made up,pt
+futsal,Soccer,Train,Made up,pt
+society com a turma,Soccer,Train,Made up,pt
+partida de futebol,Soccer,Train,Made up,pt
+foot,Soccer,Train,Made up,fr
+football,Soccer,Train,Made up,fr
+entraînement de foot,Soccer,Train,Made up,fr
+match de football,Soccer,Train,Made up,fr
+foot en salle,Soccer,Train,Made up,fr
+foot à cinq,Soccer,Train,Made up,fr
+jouer au foot,Soccer,Train,Made up,fr
+five,Soccer,Train,Made up,fr
+Fußball,Soccer,Train,Made up,de
+Fußballtraining,Soccer,Train,Made up,de
+Fußball spielen,Soccer,Train,Made up,de
+Kicken,Soccer,Train,Made up,de
+Hallenfußball,Soccer,Train,Made up,de
+Fußball mit Freunden,Soccer,Train,Made up,de
+Bolzen,Soccer,Train,Made up,de
+Fußballturnier,Soccer,Train,Made up,de
+calcio,Soccer,Train,Made up,it
+calcetto,Soccer,Train,Made up,it
+allenamento di calcio,Soccer,Train,Made up,it
+giocare a calcio,Soccer,Train,Made up,it
+partita di calcetto,Soccer,Train,Made up,it
+torneo di calcetto,Soccer,Train,Made up,it
+partita con gli amici,Soccer,Train,Made up,it
+calcio a cinque,Soccer,Train,Made up,it
+birthday,Birthday,Train,Made up,en
+mom's birthday,Birthday,Train,Made up,en
+birthday party,Birthday,Train,Made up,en
+birthday dinner,Birthday,Train,Made up,en
+Lucas birthday,Birthday,Train,Made up,en
+bday,Birthday,Train,Made up,en
+my birthday,Birthday,Train,Made up,en
+surprise birthday party,Birthday,Train,Made up,en
+kid's birthday,Birthday,Train,Made up,en
+aniversário,Birthday,Train,Made up,pt
+aniversário da mãe,Birthday,Train,Made up,pt
+festa de aniversário,Birthday,Train,Made up,pt
+niver da Bia,Birthday,Train,Made up,pt
+niver,Birthday,Train,Made up,pt
+meu aniversário,Birthday,Train,Made up,pt
+aniversário surpresa,Birthday,Train,Made up,pt
+aniversário do Pedro,Birthday,Train,Made up,pt
+anniversaire,Birthday,Train,Made up,fr
+anniversaire de maman,Birthday,Train,Made up,fr
+fête d'anniversaire,Birthday,Train,Made up,fr
+anniv de Léa,Birthday,Train,Made up,fr
+anniv,Birthday,Train,Made up,fr
+mon anniversaire,Birthday,Train,Made up,fr
+anniversaire surprise,Birthday,Train,Made up,fr
+anniversaire de Lucas,Birthday,Train,Made up,fr
+Geburtstag,Birthday,Train,Made up,de
+Geburtstag Mama,Birthday,Train,Made up,de
+Geburtstagsfeier,Birthday,Train,Made up,de
+Geburtstagsparty,Birthday,Train,Made up,de
+Lukas Geburtstag,Birthday,Train,Made up,de
+Kindergeburtstag,Birthday,Train,Made up,de
+mein Geburtstag,Birthday,Train,Made up,de
+Geburtstagsessen,Birthday,Train,Made up,de
+compleanno,Birthday,Train,Made up,it
+compleanno della mamma,Birthday,Train,Made up,it
+festa di compleanno,Birthday,Train,Made up,it
+compleanno di Luca,Birthday,Train,Made up,it
+il mio compleanno,Birthday,Train,Made up,it
+compleanno a sorpresa,Birthday,Train,Made up,it
+compli Sara,Birthday,Train,Made up,it
+cena di compleanno,Birthday,Train,Made up,it
+meeting,Work,Train,Made up,en
+work,Work,Train,Made up,en
+staff meeting,Work,Train,Made up,en
+one on one with boss,Work,Train,Made up,en
+standup meeting,Work,Train,Made up,en
+zoom with client,Work,Train,Made up,en
+project deadline,Work,Train,Made up,en
+send report,Work,Train,Made up,en
+work shift,Work,Train,Made up,en
+sales call,Work,Train,Made up,en
+performance review,Work,Train,Made up,en
+budget meeting,Work,Train,Made up,en
+sprint planning,Work,Train,Made up,en
+office,Work,Train,Made up,en
+reunião,Work,Train,Made up,pt
+trabalho,Work,Train,Made up,pt
+reunião com cliente,Work,Train,Made up,pt
+reunião de projeto,Work,Train,Made up,pt
+prazo do projeto,Work,Train,Made up,pt
+enviar relatório,Work,Train,Made up,pt
+plantão,Work,Train,Made up,pt
+call com o chefe,Work,Train,Made up,pt
+turno,Work,Train,Made up,pt
+alinhamento com o time,Work,Train,Made up,pt
+escritório,Work,Train,Made up,pt
+fechar orçamento,Work,Train,Made up,pt
+réunion,Work,Train,Made up,fr
+travail,Work,Train,Made up,fr
+réunion client,Work,Train,Made up,fr
+réunion de projet,Work,Train,Made up,fr
+date limite projet,Work,Train,Made up,fr
+envoyer le rapport,Work,Train,Made up,fr
+point hebdo,Work,Train,Made up,fr
+appel avec le chef,Work,Train,Made up,fr
+boulot,Work,Train,Made up,fr
+bureau,Work,Train,Made up,fr
+entretien annuel,Work,Train,Made up,fr
+réunion budget,Work,Train,Made up,fr
+Besprechung,Work,Train,Made up,de
+Arbeit,Work,Train,Made up,de
+Meeting,Work,Train,Made up,de
+Kundentermin,Work,Train,Made up,de
+Projektbesprechung,Work,Train,Made up,de
+Abgabe Projekt,Work,Train,Made up,de
+Bericht schicken,Work,Train,Made up,de
+Schicht,Work,Train,Made up,de
+Gespräch mit Chef,Work,Train,Made up,de
+Büro,Work,Train,Made up,de
+Mitarbeitergespräch,Work,Train,Made up,de
+Teammeeting,Work,Train,Made up,de
+Frühschicht,Work,Train,Made up,de
+riunione,Work,Train,Made up,it
+lavoro,Work,Train,Made up,it
+riunione con cliente,Work,Train,Made up,it
+riunione di progetto,Work,Train,Made up,it
+scadenza progetto,Work,Train,Made up,it
+inviare report,Work,Train,Made up,it
+turno,Work,Train,Made up,it
+chiamata con il capo,Work,Train,Made up,it
+ufficio,Work,Train,Made up,it
+call di lavoro,Work,Train,Made up,it
+riunione budget,Work,Train,Made up,it
+date,Romantic date,Train,Made up,en
+romantic dinner,Romantic date,Train,Made up,en
+date with Emma,Romantic date,Train,Made up,en
+anniversary dinner,Romantic date,Train,Made up,en
+valentine's day,Romantic date,Train,Made up,en
+dinner with my boyfriend,Romantic date,Train,Made up,en
+first date,Romantic date,Train,Made up,en
+our anniversary,Romantic date,Train,Made up,en
+dinner with my wife,Romantic date,Train,Made up,en
+date with 💕,Romantic date,Train,Made up,en
+encontro com a Ana,Romantic date,Train,Made up,pt
+jantar romântico,Romantic date,Train,Made up,pt
+jantar com o namorado,Romantic date,Train,Made up,pt
+dia dos namorados,Romantic date,Train,Made up,pt
+aniversário de namoro,Romantic date,Train,Made up,pt
+encontro com meu amor,Romantic date,Train,Made up,pt
+primeiro encontro,Romantic date,Train,Made up,pt
+jantar com minha esposa,Romantic date,Train,Made up,pt
+rendez-vous amoureux,Romantic date,Train,Made up,fr
+dîner en amoureux,Romantic date,Train,Made up,fr
+dîner avec ma copine,Romantic date,Train,Made up,fr
+saint valentin,Romantic date,Train,Made up,fr
+rencard,Romantic date,Train,Made up,fr
+soirée en amoureux,Romantic date,Train,Made up,fr
+premier rendez-vous,Romantic date,Train,Made up,fr
+dîner avec mon mari,Romantic date,Train,Made up,fr
+rdv avec 💕,Romantic date,Train,Made up,fr
+Date,Romantic date,Train,Made up,de
+Date mit Anna,Romantic date,Train,Made up,de
+romantischer Abend,Romantic date,Train,Made up,de
+Abendessen mit Freundin,Romantic date,Train,Made up,de
+Valentinstag,Romantic date,Train,Made up,de
+Jahrestag,Romantic date,Train,Made up,de
+erstes Date,Romantic date,Train,Made up,de
+Essen mit meinem Freund,Romantic date,Train,Made up,de
+Abend zu zweit,Romantic date,Train,Made up,de
+appuntamento romantico,Romantic date,Train,Made up,it
+cena con la fidanzata,Romantic date,Train,Made up,it
+cena con il mio ragazzo,Romantic date,Train,Made up,it
+san valentino,Romantic date,Train,Made up,it
+anniversario,Romantic date,Train,Made up,it
+primo appuntamento,Romantic date,Train,Made up,it
+cena a lume di candela,Romantic date,Train,Made up,it
+appuntamento con 💕,Romantic date,Train,Made up,it
+dog walk,Pet,Train,Made up,en
+walking the dog,Pet,Train,Made up,en
+dog park,Pet,Train,Made up,en
+feed the cat,Pet,Train,Made up,en
+dog groomer,Pet,Train,Made up,en
+puppy training,Pet,Train,Made up,en
+buy dog food,Pet,Train,Made up,en
+dog grooming,Pet,Train,Made up,en
+levar o cachorro no parque,Pet,Train,Made up,pt
+passear o cachorro,Pet,Train,Made up,pt
+dar comida ao gato,Pet,Train,Made up,pt
+banho e tosa,Pet,Train,Made up,pt
+adestramento do cachorro,Pet,Train,Made up,pt
+comprar ração,Pet,Train,Made up,pt
+passeio com o cachorro,Pet,Train,Made up,pt
+sortir le chien,Pet,Train,Made up,fr
+balade avec le chien,Pet,Train,Made up,fr
+nourrir le chat,Pet,Train,Made up,fr
+toilettage du chien,Pet,Train,Made up,fr
+dressage du chien,Pet,Train,Made up,fr
+croquettes pour le chien,Pet,Train,Made up,fr
+promenade du chien,Pet,Train,Made up,fr
+Hund,Pet,Train,Made up,de
+Gassi gehen,Pet,Train,Made up,de
+Hund ausführen,Pet,Train,Made up,de
+Hundeschule,Pet,Train,Made up,de
+Katze,Pet,Train,Made up,de
+Hundefriseur,Pet,Train,Made up,de
+Hundefutter kaufen,Pet,Train,Made up,de
+mit dem Hund raus,Pet,Train,Made up,de
+Hundepark,Pet,Train,Made up,de
+portare fuori il cane,Pet,Train,Made up,it
+passeggiata con il cane,Pet,Train,Made up,it
+dare da mangiare al gatto,Pet,Train,Made up,it
+toelettatura cane,Pet,Train,Made up,it
+addestramento cane,Pet,Train,Made up,it
+cibo per cani,Pet,Train,Made up,it
+parco con il cane,Pet,Train,Made up,it
+workout,Exercise,Train,Made up,en
+gym session,Exercise,Train,Made up,en
+training,Exercise,Train,Made up,en
+crossfit,Exercise,Train,Made up,en
+personal trainer,Exercise,Train,Made up,en
+upper body,Exercise,Train,Made up,en
+lift weights,Exercise,Train,Made up,en
+hit the gym,Exercise,Train,Made up,en
+fitness class,Exercise,Train,Made up,en
+hiit,Exercise,Train,Made up,en
+chest and back,Exercise,Train,Made up,en
+treino,Exercise,Train,Made up,pt
+malhar,Exercise,Train,Made up,pt
+musculação,Exercise,Train,Made up,pt
+ir para a academia,Exercise,Train,Made up,pt
+crossfit,Exercise,Train,Made up,pt
+personal,Exercise,Train,Made up,pt
+treino de costas,Exercise,Train,Made up,pt
+treinar peito,Exercise,Train,Made up,pt
+aula de funcional,Exercise,Train,Made up,pt
+musculation,Exercise,Train,Made up,fr
+sport,Exercise,Train,Made up,fr
+entraînement,Exercise,Train,Made up,fr
+aller à la salle,Exercise,Train,Made up,fr
+séance de sport,Exercise,Train,Made up,fr
+coach sportif,Exercise,Train,Made up,fr
+muscu,Exercise,Train,Made up,fr
+séance dos,Exercise,Train,Made up,fr
+cours de fitness,Exercise,Train,Made up,fr
+faire du sport,Exercise,Train,Made up,fr
+Sport,Exercise,Train,Made up,de
+Training,Exercise,Train,Made up,de
+Gym,Exercise,Train,Made up,de
+ins Fitnessstudio,Exercise,Train,Made up,de
+Workout,Exercise,Train,Made up,de
+Fitness,Exercise,Train,Made up,de
+Beintraining,Exercise,Train,Made up,de
+Rückentraining,Exercise,Train,Made up,de
+Personal Training,Exercise,Train,Made up,de
+Sportkurs,Exercise,Train,Made up,de
+allenamento,Exercise,Train,Made up,it
+andare in palestra,Exercise,Train,Made up,it
+pesi,Exercise,Train,Made up,it
+sala pesi,Exercise,Train,Made up,it
+personal trainer,Exercise,Train,Made up,it
+allenamento petto,Exercise,Train,Made up,it
+corso fitness,Exercise,Train,Made up,it
+fare sport,Exercise,Train,Made up,it
+flight,Trip,Train,Made up,en
+trip to New York,Trip,Train,Made up,en
+vacation,Trip,Train,Made up,en
+travel to London,Trip,Train,Made up,en
+flight home,Trip,Train,Made up,en
+airport,Trip,Train,Made up,en
+train to Boston,Trip,Train,Made up,en
+hotel check in,Trip,Train,Made up,en
+weekend getaway,Trip,Train,Made up,en
+cruise,Trip,Train,Made up,en
+holiday in Spain,Trip,Train,Made up,en
+voo,Trip,Train,Made up,pt
+viagem,Trip,Train,Made up,pt
+viagem para o Rio,Trip,Train,Made up,pt
+férias,Trip,Train,Made up,pt
+aeroporto,Trip,Train,Made up,pt
+viajar para Portugal,Trip,Train,Made up,pt
+ônibus para São Paulo,Trip,Train,Made up,pt
+check in no hotel,Trip,Train,Made up,pt
+feriado na praia,Trip,Train,Made up,pt
+excursão,Trip,Train,Made up,pt
+vol,Trip,Train,Made up,fr
+voyage,Trip,Train,Made up,fr
+voyage à Rome,Trip,Train,Made up,fr
+vacances,Trip,Train,Made up,fr
+aéroport,Trip,Train,Made up,fr
+train pour Lyon,Trip,Train,Made up,fr
+week-end à Londres,Trip,Train,Made up,fr
+partir en vacances,Trip,Train,Made up,fr
+hôtel check in,Trip,Train,Made up,fr
+croisière,Trip,Train,Made up,fr
+Flug,Trip,Train,Made up,de
+Reise,Trip,Train,Made up,de
+Reise nach Rom,Trip,Train,Made up,de
+Urlaub,Trip,Train,Made up,de
+Flughafen,Trip,Train,Made up,de
+Zug nach Berlin,Trip,Train,Made up,de
+Wochenendtrip,Trip,Train,Made up,de
+Kurztrip nach Wien,Trip,Train,Made up,de
+Hotel einchecken,Trip,Train,Made up,de
+Rückflug,Trip,Train,Made up,de
+Kreuzfahrt,Trip,Train,Made up,de
+volo,Trip,Train,Made up,it
+viaggio,Trip,Train,Made up,it
+viaggio a Londra,Trip,Train,Made up,it
+vacanze,Trip,Train,Made up,it
+aeroporto,Trip,Train,Made up,it
+treno per Milano,Trip,Train,Made up,it
+weekend a Roma,Trip,Train,Made up,it
+gita fuori porta,Trip,Train,Made up,it
+check in hotel,Trip,Train,Made up,it
+crociera,Trip,Train,Made up,it
+partenza,Trip,Train,Made up,it
+dinner with parents,Family,Train,Made up,en
+family dinner,Family,Train,Made up,en
+brunch with my sister,Family,Train,Made up,en
+visit grandma,Family,Train,Made up,en
+family reunion,Family,Train,Made up,en
+lunch with dad,Family,Train,Made up,en
+call with family,Family,Train,Made up,en
+dinner at my parents,Family,Train,Made up,en
+cousins visit,Family,Train,Made up,en
+thanksgiving dinner,Family,Train,Made up,en
+jantar com os pais,Family,Train,Made up,pt
+almoço em família,Family,Train,Made up,pt
+visitar a vó,Family,Train,Made up,pt
+almoço com o pai,Family,Train,Made up,pt
+reunião de família,Family,Train,Made up,pt
+casa da sogra,Family,Train,Made up,pt
+churrasco em família,Family,Train,Made up,pt
+jantar com minha irmã,Family,Train,Made up,pt
+almoço de domingo na mãe,Family,Train,Made up,pt
+dîner chez les parents,Family,Train,Made up,fr
+dîner de famille,Family,Train,Made up,fr
+visite chez mamie,Family,Train,Made up,fr
+déjeuner avec papa,Family,Train,Made up,fr
+repas chez les beaux-parents,Family,Train,Made up,fr
+réunion de famille,Family,Train,Made up,fr
+dîner avec ma sœur,Family,Train,Made up,fr
+déjeuner du dimanche en famille,Family,Train,Made up,fr
+Essen mit den Eltern,Family,Train,Made up,de
+Familienessen,Family,Train,Made up,de
+Besuch bei Oma,Family,Train,Made up,de
+Familientreffen,Family,Train,Made up,de
+Eltern besuchen,Family,Train,Made up,de
+Abendessen mit der Familie,Family,Train,Made up,de
+Schwester besuchen,Family,Train,Made up,de
+Kaffee bei Oma,Family,Train,Made up,de
+Schwiegereltern,Family,Train,Made up,de
+cena con i genitori,Family,Train,Made up,it
+pranzo in famiglia,Family,Train,Made up,it
+visita alla nonna,Family,Train,Made up,it
+pranzo con papà,Family,Train,Made up,it
+riunione di famiglia,Family,Train,Made up,it
+cena dai suoceri,Family,Train,Made up,it
+pranzo della domenica dai miei,Family,Train,Made up,it
+cena con mia sorella,Family,Train,Made up,it
+music festival,Concert,Train,Made up,en
+Taylor Swift concert,Concert,Train,Made up,en
+live music,Concert,Train,Made up,en
+rock concert,Concert,Train,Made up,en
+gig,Concert,Train,Made up,en
+band live,Concert,Train,Made up,en
+concert with Anna,Concert,Train,Made up,en
+jazz concert,Concert,Train,Made up,en
+show,Concert,Train,Made up,pt
+show da Anitta,Concert,Train,Made up,pt
+show de rock,Concert,Train,Made up,pt
+festival,Concert,Train,Made up,pt
+ir ao show,Concert,Train,Made up,pt
+concerto ao vivo,Concert,Train,Made up,pt
+show no estádio,Concert,Train,Made up,pt
+música ao vivo,Concert,Train,Made up,pt
+concert de rock,Concert,Train,Made up,fr
+concert de Stromae,Concert,Train,Made up,fr
+festival,Concert,Train,Made up,fr
+musique live,Concert,Train,Made up,fr
+aller au concert,Concert,Train,Made up,fr
+concert avec Léa,Concert,Train,Made up,fr
+concert de jazz,Concert,Train,Made up,fr
+Rockkonzert,Concert,Train,Made up,de
+Konzert von Rammstein,Concert,Train,Made up,de
+Festival,Concert,Train,Made up,de
+Live Musik,Concert,Train,Made up,de
+Konzert mit Lisa,Concert,Train,Made up,de
+Open Air,Concert,Train,Made up,de
+Jazzkonzert,Concert,Train,Made up,de
+zum Konzert,Concert,Train,Made up,de
+concerto rock,Concert,Train,Made up,it
+concerto dei Maneskin,Concert,Train,Made up,it
+festival,Concert,Train,Made up,it
+musica dal vivo,Concert,Train,Made up,it
+andare al concerto,Concert,Train,Made up,it
+concerto con Sara,Concert,Train,Made up,it
+concerto allo stadio,Concert,Train,Made up,it
+movies,Movies,Train,Made up,en
+cinema,Movies,Train,Made up,en
+movie night,Movies,Train,Made up,en
+movie with Jake,Movies,Train,Made up,en
+see Dune,Movies,Train,Made up,en
+watch a movie,Movies,Train,Made up,en
+imax,Movies,Train,Made up,en
+film premiere,Movies,Train,Made up,en
+filme,Movies,Train,Made up,pt
+ir ao cinema,Movies,Train,Made up,pt
+cinema com a Bia,Movies,Train,Made up,pt
+ver filme,Movies,Train,Made up,pt
+sessão de cinema,Movies,Train,Made up,pt
+assistir filme no cinema,Movies,Train,Made up,pt
+pré estreia,Movies,Train,Made up,pt
+film,Movies,Train,Made up,fr
+aller au ciné,Movies,Train,Made up,fr
+ciné,Movies,Train,Made up,fr
+séance de cinéma,Movies,Train,Made up,fr
+ciné avec Paul,Movies,Train,Made up,fr
+voir un film,Movies,Train,Made up,fr
+avant première,Movies,Train,Made up,fr
+Film,Movies,Train,Made up,de
+Kinoabend,Movies,Train,Made up,de
+ins Kino,Movies,Train,Made up,de
+Kino mit Lukas,Movies,Train,Made up,de
+Film schauen,Movies,Train,Made up,de
+Kinopremiere,Movies,Train,Made up,de
+Filmabend,Movies,Train,Made up,de
+film,Movies,Train,Made up,it
+andare al cinema,Movies,Train,Made up,it
+cinema con Luca,Movies,Train,Made up,it
+serata cinema,Movies,Train,Made up,it
+vedere film al cinema,Movies,Train,Made up,it
+anteprima film,Movies,Train,Made up,it
+shopping,Shopping,Train,Made up,en
+groceries,Shopping,Train,Made up,en
+grocery store,Shopping,Train,Made up,en
+mall,Shopping,Train,Made up,en
+buy groceries,Shopping,Train,Made up,en
+buy shoes,Shopping,Train,Made up,en
+christmas shopping,Shopping,Train,Made up,en
+supermarket,Shopping,Train,Made up,en
+buy gift,Shopping,Train,Made up,en
+costco run,Shopping,Train,Made up,en
+buy clothes,Shopping,Train,Made up,en
+compras,Shopping,Train,Made up,pt
+ir ao mercado,Shopping,Train,Made up,pt
+mercado,Shopping,Train,Made up,pt
+shopping,Shopping,Train,Made up,pt
+comprar presente,Shopping,Train,Made up,pt
+feira,Shopping,Train,Made up,pt
+comprar roupa,Shopping,Train,Made up,pt
+comprar sapato,Shopping,Train,Made up,pt
+compras do mês,Shopping,Train,Made up,pt
+compras de natal,Shopping,Train,Made up,pt
+courses,Shopping,Train,Made up,fr
+shopping,Shopping,Train,Made up,fr
+supermarché,Shopping,Train,Made up,fr
+faire du shopping,Shopping,Train,Made up,fr
+acheter un cadeau,Shopping,Train,Made up,fr
+acheter des chaussures,Shopping,Train,Made up,fr
+marché,Shopping,Train,Made up,fr
+achats de noël,Shopping,Train,Made up,fr
+acheter des vêtements,Shopping,Train,Made up,fr
+centre commercial,Shopping,Train,Made up,fr
+Shoppen,Shopping,Train,Made up,de
+Lebensmittel einkaufen,Shopping,Train,Made up,de
+Einkaufszentrum,Shopping,Train,Made up,de
+Geschenk kaufen,Shopping,Train,Made up,de
+Schuhe kaufen,Shopping,Train,Made up,de
+Wochenmarkt,Shopping,Train,Made up,de
+Weihnachtseinkäufe,Shopping,Train,Made up,de
+Kleidung kaufen,Shopping,Train,Made up,de
+Wocheneinkauf,Shopping,Train,Made up,de
+zum Supermarkt,Shopping,Train,Made up,de
+spesa,Shopping,Train,Made up,it
+shopping,Shopping,Train,Made up,it
+supermercato,Shopping,Train,Made up,it
+fare shopping,Shopping,Train,Made up,it
+comprare un regalo,Shopping,Train,Made up,it
+comprare scarpe,Shopping,Train,Made up,it
+mercato,Shopping,Train,Made up,it
+acquisti di natale,Shopping,Train,Made up,it
+comprare vestiti,Shopping,Train,Made up,it
+spesa settimanale,Shopping,Train,Made up,it
+laundry,Home,Train,Made up,en
+clean the house,Home,Train,Made up,en
+cleaning,Home,Train,Made up,en
+wash clothes,Home,Train,Made up,en
+vacuum,Home,Train,Made up,en
+tidy up,Home,Train,Made up,en
+do the dishes,Home,Train,Made up,en
+chores,Home,Train,Made up,en
+housework,Home,Train,Made up,en
+iron clothes,Home,Train,Made up,en
+clean bathroom,Home,Train,Made up,en
+limpar a casa,Home,Train,Made up,pt
+limpeza,Home,Train,Made up,pt
+arrumar a casa,Home,Train,Made up,pt
+lavar louça,Home,Train,Made up,pt
+passar roupa,Home,Train,Made up,pt
+arrumar o quarto,Home,Train,Made up,pt
+aspirar,Home,Train,Made up,pt
+lavar o banheiro,Home,Train,Made up,pt
+tarefas de casa,Home,Train,Made up,pt
+estender roupa,Home,Train,Made up,pt
+lessive,Home,Train,Made up,fr
+nettoyer la maison,Home,Train,Made up,fr
+faire le ménage,Home,Train,Made up,fr
+ranger,Home,Train,Made up,fr
+passer l'aspirateur,Home,Train,Made up,fr
+vaisselle,Home,Train,Made up,fr
+repassage,Home,Train,Made up,fr
+étendre le linge,Home,Train,Made up,fr
+nettoyer la salle de bain,Home,Train,Made up,fr
+Wäsche,Home,Train,Made up,de
+Putzen,Home,Train,Made up,de
+Haushalt,Home,Train,Made up,de
+Hausputz,Home,Train,Made up,de
+Aufräumen,Home,Train,Made up,de
+Staubsaugen,Home,Train,Made up,de
+Bügeln,Home,Train,Made up,de
+Geschirr spülen,Home,Train,Made up,de
+Bad putzen,Home,Train,Made up,de
+Wohnung aufräumen,Home,Train,Made up,de
+Küche putzen,Home,Train,Made up,de
+bucato,Home,Train,Made up,it
+pulizie,Home,Train,Made up,it
+pulire la casa,Home,Train,Made up,it
+lavare i piatti,Home,Train,Made up,it
+stirare,Home,Train,Made up,it
+riordinare,Home,Train,Made up,it
+passare l'aspirapolvere,Home,Train,Made up,it
+faccende di casa,Home,Train,Made up,it
+stendere i panni,Home,Train,Made up,it
+pulire il bagno,Home,Train,Made up,it
+new year's eve party,Party,Train,Made up,en
+halloween party,Party,Train,Made up,en
+party with friends,Party,Train,Made up,en
+pool party,Party,Train,Made up,en
+night out,Party,Train,Made up,en
+clubbing,Party,Train,Made up,en
+graduation party,Party,Train,Made up,en
+christmas party,Party,Train,Made up,en
+party at Sam's,Party,Train,Made up,en
+festa junina,Party,Train,Made up,pt
+festa à fantasia,Party,Train,Made up,pt
+festinha,Party,Train,Made up,pt
+festa com os amigos,Party,Train,Made up,pt
+réveillon,Party,Train,Made up,pt
+festa na piscina,Party,Train,Made up,pt
+festa de formatura,Party,Train,Made up,pt
+noitada,Party,Train,Made up,pt
+carnaval,Party,Train,Made up,pt
+soirée,Party,Train,Made up,fr
+soirée entre potes,Party,Train,Made up,fr
+fête du nouvel an,Party,Train,Made up,fr
+boîte de nuit,Party,Train,Made up,fr
+grosse soirée,Party,Train,Made up,fr
+fête de fin d'année,Party,Train,Made up,fr
+crémaillère,Party,Train,Made up,fr
+soirée halloween,Party,Train,Made up,fr
+réveillon,Party,Train,Made up,fr
+Feier,Party,Train,Made up,de
+Silvesterparty,Party,Train,Made up,de
+Party mit Freunden,Party,Train,Made up,de
+Feiern gehen,Party,Train,Made up,de
+Club,Party,Train,Made up,de
+Weihnachtsfeier,Party,Train,Made up,de
+Einweihungsparty,Party,Train,Made up,de
+Halloweenparty,Party,Train,Made up,de
+Karneval,Party,Train,Made up,de
+festa con gli amici,Party,Train,Made up,it
+festa di capodanno,Party,Train,Made up,it
+discoteca,Party,Train,Made up,it
+festa in piscina,Party,Train,Made up,it
+festa di halloween,Party,Train,Made up,it
+festa di laurea,Party,Train,Made up,it
+serata in disco,Party,Train,Made up,it
+festa in casa,Party,Train,Made up,it
+carnevale,Party,Train,Made up,it
+car wash,Car,Train,Made up,en
+car service,Car,Train,Made up,en
+mechanic,Car,Train,Made up,en
+car inspection,Car,Train,Made up,en
+new tires,Car,Train,Made up,en
+fix the car,Car,Train,Made up,en
+car repair,Car,Train,Made up,en
+test drive,Car,Train,Made up,en
+get gas,Car,Train,Made up,en
+pick up the car,Car,Train,Made up,en
+lavar o carro,Car,Train,Made up,pt
+mecânico,Car,Train,Made up,pt
+oficina,Car,Train,Made up,pt
+revisão do carro,Car,Train,Made up,pt
+trocar pneu,Car,Train,Made up,pt
+abastecer,Car,Train,Made up,pt
+consertar o carro,Car,Train,Made up,pt
+buscar o carro,Car,Train,Made up,pt
+vistoria do carro,Car,Train,Made up,pt
+garage,Car,Train,Made up,fr
+contrôle technique,Car,Train,Made up,fr
+révision voiture,Car,Train,Made up,fr
+laver la voiture,Car,Train,Made up,fr
+réparer la voiture,Car,Train,Made up,fr
+changer les pneus,Car,Train,Made up,fr
+mécanicien,Car,Train,Made up,fr
+faire le plein,Car,Train,Made up,fr
+récupérer la voiture,Car,Train,Made up,fr
+Werkstatt,Car,Train,Made up,de
+TÜV,Car,Train,Made up,de
+Ölwechsel,Car,Train,Made up,de
+Auto waschen,Car,Train,Made up,de
+Autowäsche,Car,Train,Made up,de
+Reifen wechseln,Car,Train,Made up,de
+Auto reparieren,Car,Train,Made up,de
+Inspektion Auto,Car,Train,Made up,de
+tanken,Car,Train,Made up,de
+Auto abholen,Car,Train,Made up,de
+meccanico,Car,Train,Made up,it
+officina,Car,Train,Made up,it
+tagliando auto,Car,Train,Made up,it
+lavare la macchina,Car,Train,Made up,it
+cambio olio,Car,Train,Made up,it
+revisione auto,Car,Train,Made up,it
+riparare la macchina,Car,Train,Made up,it
+fare benzina,Car,Train,Made up,it
+autolavaggio,Car,Train,Made up,it
+ritirare la macchina,Car,Train,Made up,it
+renew driver's license,Paperwork,Train,Made up,en
+visa appointment,Paperwork,Train,Made up,en
+passport appointment,Paperwork,Train,Made up,en
+taxes,Paperwork,Train,Made up,en
+file taxes,Paperwork,Train,Made up,en
+notary,Paperwork,Train,Made up,en
+social security office,Paperwork,Train,Made up,en
+city hall,Paperwork,Train,Made up,en
+bank appointment,Paperwork,Train,Made up,en
+sign documents,Paperwork,Train,Made up,en
+embassy,Paperwork,Train,Made up,en
+passaporte,Paperwork,Train,Made up,pt
+cartório,Paperwork,Train,Made up,pt
+renovar carteira de motorista,Paperwork,Train,Made up,pt
+detran,Paperwork,Train,Made up,pt
+visto americano,Paperwork,Train,Made up,pt
+imposto de renda,Paperwork,Train,Made up,pt
+documentos no banco,Paperwork,Train,Made up,pt
+poupatempo,Paperwork,Train,Made up,pt
+prefeitura,Paperwork,Train,Made up,pt
+consulado,Paperwork,Train,Made up,pt
+passeport,Paperwork,Train,Made up,fr
+préfecture,Paperwork,Train,Made up,fr
+mairie,Paperwork,Train,Made up,fr
+carte d'identité,Paperwork,Train,Made up,fr
+impôts,Paperwork,Train,Made up,fr
+déclaration d'impôts,Paperwork,Train,Made up,fr
+permis de conduire,Paperwork,Train,Made up,fr
+notaire,Paperwork,Train,Made up,fr
+rdv banque,Paperwork,Train,Made up,fr
+consulat,Paperwork,Train,Made up,fr
+renouveler carte d'identité,Paperwork,Train,Made up,fr
+Personalausweis,Paperwork,Train,Made up,de
+Bürgeramt,Paperwork,Train,Made up,de
+Reisepass,Paperwork,Train,Made up,de
+Steuererklärung,Paperwork,Train,Made up,de
+Finanzamt,Paperwork,Train,Made up,de
+Führerschein verlängern,Paperwork,Train,Made up,de
+Notar,Paperwork,Train,Made up,de
+Termin bei der Bank,Paperwork,Train,Made up,de
+Rathaus,Paperwork,Train,Made up,de
+Visum,Paperwork,Train,Made up,de
+Ausländerbehörde,Paperwork,Train,Made up,de
+passaporto,Paperwork,Train,Made up,it
+carta d'identità,Paperwork,Train,Made up,it
+comune,Paperwork,Train,Made up,it
+rinnovo patente,Paperwork,Train,Made up,it
+dichiarazione dei redditi,Paperwork,Train,Made up,it
+notaio,Paperwork,Train,Made up,it
+appuntamento in banca,Paperwork,Train,Made up,it
+questura,Paperwork,Train,Made up,it
+visto,Paperwork,Train,Made up,it
+firmare documenti,Paperwork,Train,Made up,it
+agenzia delle entrate,Paperwork,Train,Made up,it
+reading,Reading,Train,Made up,en
+book club,Reading,Train,Made up,en
+read,Reading,Train,Made up,en
+library,Reading,Train,Made up,en
+read chapter 5,Reading,Train,Made up,en
+finish book,Reading,Train,Made up,en
+bible study,Reading,Train,Made up,en
+reading time,Reading,Train,Made up,en
+ler,Reading,Train,Made up,pt
+leitura,Reading,Train,Made up,pt
+ler a bíblia,Reading,Train,Made up,pt
+terminar o livro,Reading,Train,Made up,pt
+biblioteca,Reading,Train,Made up,pt
+ler capítulo 3,Reading,Train,Made up,pt
+hora da leitura,Reading,Train,Made up,pt
+lire,Reading,Train,Made up,fr
+lecture,Reading,Train,Made up,fr
+bibliothèque,Reading,Train,Made up,fr
+finir le livre,Reading,Train,Made up,fr
+lire la bible,Reading,Train,Made up,fr
+lire chapitre 4,Reading,Train,Made up,fr
+médiathèque,Reading,Train,Made up,fr
+lesen,Reading,Train,Made up,de
+Bibliothek,Reading,Train,Made up,de
+Buch fertig lesen,Reading,Train,Made up,de
+Bibel lesen,Reading,Train,Made up,de
+Buchclub,Reading,Train,Made up,de
+Bücherei,Reading,Train,Made up,de
+Kapitel 3 lesen,Reading,Train,Made up,de
+leggere,Reading,Train,Made up,it
+lettura,Reading,Train,Made up,it
+biblioteca,Reading,Train,Made up,it
+finire il libro,Reading,Train,Made up,it
+leggere la bibbia,Reading,Train,Made up,it
+leggere capitolo 2,Reading,Train,Made up,it
+gruppo di lettura,Reading,Train,Made up,it
+school,School,Train,Made up,en
+class,School,Train,Made up,en
+lecture,School,Train,Made up,en
+homework,School,Train,Made up,en
+study for finals,School,Train,Made up,en
+study group,School,Train,Made up,en
+math class,School,Train,Made up,en
+history class,School,Train,Made up,en
+group project,School,Train,Made up,en
+college,School,Train,Made up,en
+parent teacher meeting,School,Train,Made up,en
+science fair,School,Train,Made up,en
+essay due,School,Train,Made up,en
+assignment due,School,Train,Made up,en
+aula,School,Train,Made up,pt
+escola,School,Train,Made up,pt
+faculdade,School,Train,Made up,pt
+aula de matemática,School,Train,Made up,pt
+aula de história,School,Train,Made up,pt
+estudar,School,Train,Made up,pt
+trabalho em grupo,School,Train,Made up,pt
+lição de casa,School,Train,Made up,pt
+reunião de pais,School,Train,Made up,pt
+entregar trabalho da faculdade,School,Train,Made up,pt
+estudar para a prova,School,Train,Made up,pt
+grupo de estudos,School,Train,Made up,pt
+école,School,Train,Made up,fr
+cours,School,Train,Made up,fr
+cours de maths,School,Train,Made up,fr
+cours d'histoire,School,Train,Made up,fr
+devoirs,School,Train,Made up,fr
+fac,School,Train,Made up,fr
+réviser,School,Train,Made up,fr
+travail de groupe,School,Train,Made up,fr
+rendre le devoir,School,Train,Made up,fr
+réviser le bac,School,Train,Made up,fr
+lycée,School,Train,Made up,fr
+amphi,School,Train,Made up,fr
+Schule,School,Train,Made up,de
+Unterricht,School,Train,Made up,de
+Uni,School,Train,Made up,de
+Matheunterricht,School,Train,Made up,de
+Hausaufgaben,School,Train,Made up,de
+lernen,School,Train,Made up,de
+Lerngruppe,School,Train,Made up,de
+Gruppenarbeit,School,Train,Made up,de
+Seminararbeit abgeben,School,Train,Made up,de
+Geschichtsunterricht,School,Train,Made up,de
+für die Klausur lernen,School,Train,Made up,de
+Tutorium,School,Train,Made up,de
+Schulfest,School,Train,Made up,de
+scuola,School,Train,Made up,it
+lezione,School,Train,Made up,it
+lezione di matematica,School,Train,Made up,it
+università,School,Train,Made up,it
+compiti,School,Train,Made up,it
+studiare,School,Train,Made up,it
+gruppo di studio,School,Train,Made up,it
+progetto di gruppo,School,Train,Made up,it
+consegnare il compito,School,Train,Made up,it
+studiare per l'esame,School,Train,Made up,it
+ricevimento genitori,School,Train,Made up,it
+lezione di chimica,School,Train,Made up,it
+see friends,Friends,Train,Made up,en
+lunch with Sarah,Friends,Train,Made up,en
+dinner with friends,Friends,Train,Made up,en
+meet up with Alex,Friends,Train,Made up,en
+hang out,Friends,Train,Made up,en
+girls night,Friends,Train,Made up,en
+boys night,Friends,Train,Made up,en
+visit Emily,Friends,Train,Made up,en
+catch up with Dan,Friends,Train,Made up,en
+reunion with old friends,Friends,Train,Made up,en
+encontrar os amigos,Friends,Train,Made up,pt
+almoço com a Júlia,Friends,Train,Made up,pt
+jantar com amigos,Friends,Train,Made up,pt
+sair com a galera,Friends,Train,Made up,pt
+resenha,Friends,Train,Made up,pt
+visitar o Lucas,Friends,Train,Made up,pt
+noite das meninas,Friends,Train,Made up,pt
+almoço com os amigos,Friends,Train,Made up,pt
+encontro da turma,Friends,Train,Made up,pt
+voir des amis,Friends,Train,Made up,fr
+déjeuner avec Julie,Friends,Train,Made up,fr
+dîner entre amis,Friends,Train,Made up,fr
+sortir avec les potes,Friends,Train,Made up,fr
+retrouver Thomas,Friends,Train,Made up,fr
+soirée filles,Friends,Train,Made up,fr
+voir Camille,Friends,Train,Made up,fr
+retrouvailles,Friends,Train,Made up,fr
+Freunde treffen,Friends,Train,Made up,de
+Essen mit Freunden,Friends,Train,Made up,de
+Treffen mit Julia,Friends,Train,Made up,de
+Mittagessen mit Tim,Friends,Train,Made up,de
+Männerabend,Friends,Train,Made up,de
+Freundin besuchen,Friends,Train,Made up,de
+Abendessen mit Freunden,Friends,Train,Made up,de
+Klassentreffen,Friends,Train,Made up,de
+vedere gli amici,Friends,Train,Made up,it
+pranzo con Giulia,Friends,Train,Made up,it
+cena con amici,Friends,Train,Made up,it
+uscire con Marco,Friends,Train,Made up,it
+incontro con Francesca,Friends,Train,Made up,it
+serata tra amiche,Friends,Train,Made up,it
+cena con i colleghi,Friends,Train,Made up,it
+ritrovo con gli amici,Friends,Train,Made up,it
+barber,Grooming,Train,Made up,en
+hair appointment,Grooming,Train,Made up,en
+hair salon,Grooming,Train,Made up,en
+manicure,Grooming,Train,Made up,en
+pedicure,Grooming,Train,Made up,en
+waxing,Grooming,Train,Made up,en
+dye hair,Grooming,Train,Made up,en
+nails,Grooming,Train,Made up,en
+beard trim,Grooming,Train,Made up,en
+eyebrows,Grooming,Train,Made up,en
+cabeleireiro,Grooming,Train,Made up,pt
+barbeiro,Grooming,Train,Made up,pt
+manicure,Grooming,Train,Made up,pt
+salão de beleza,Grooming,Train,Made up,pt
+cortar o cabelo,Grooming,Train,Made up,pt
+pintar o cabelo,Grooming,Train,Made up,pt
+depilação,Grooming,Train,Made up,pt
+sobrancelha,Grooming,Train,Made up,pt
+unha,Grooming,Train,Made up,pt
+barbearia,Grooming,Train,Made up,pt
+rdv coiffeur,Grooming,Train,Made up,fr
+coupe de cheveux,Grooming,Train,Made up,fr
+barbier,Grooming,Train,Made up,fr
+épilation,Grooming,Train,Made up,fr
+pédicure,Grooming,Train,Made up,fr
+couleur cheveux,Grooming,Train,Made up,fr
+ongles,Grooming,Train,Made up,fr
+institut de beauté,Grooming,Train,Made up,fr
+esthéticienne,Grooming,Train,Made up,fr
+Friseurtermin,Grooming,Train,Made up,de
+Haare schneiden,Grooming,Train,Made up,de
+Haare färben,Grooming,Train,Made up,de
+Barbier,Grooming,Train,Made up,de
+Nagelstudio,Grooming,Train,Made up,de
+Pediküre,Grooming,Train,Made up,de
+Kosmetikerin,Grooming,Train,Made up,de
+Waxing,Grooming,Train,Made up,de
+Nägel machen,Grooming,Train,Made up,de
+Bart trimmen,Grooming,Train,Made up,de
+tagliare i capelli,Grooming,Train,Made up,it
+barbiere,Grooming,Train,Made up,it
+manicure,Grooming,Train,Made up,it
+estetista,Grooming,Train,Made up,it
+ceretta,Grooming,Train,Made up,it
+taglio capelli,Grooming,Train,Made up,it
+tinta capelli,Grooming,Train,Made up,it
+pedicure,Grooming,Train,Made up,it
+appuntamento parrucchiere,Grooming,Train,Made up,it
+sopracciglia,Grooming,Train,Made up,it
+pay bills,Bills,Train,Made up,en
+rent due,Bills,Train,Made up,en
+electric bill,Bills,Train,Made up,en
+pay credit card,Bills,Train,Made up,en
+internet bill,Bills,Train,Made up,en
+pay insurance,Bills,Train,Made up,en
+phone bill,Bills,Train,Made up,en
+mortgage payment,Bills,Train,Made up,en
+pay water bill,Bills,Train,Made up,en
+cancel subscription,Bills,Train,Made up,en
+tuition payment,Bills,Train,Made up,en
+pagar contas,Bills,Train,Made up,pt
+conta de luz,Bills,Train,Made up,pt
+pagar cartão de crédito,Bills,Train,Made up,pt
+boleto,Bills,Train,Made up,pt
+pagar internet,Bills,Train,Made up,pt
+conta de água,Bills,Train,Made up,pt
+pagar condomínio,Bills,Train,Made up,pt
+aluguel,Bills,Train,Made up,pt
+vencimento da fatura,Bills,Train,Made up,pt
+pagar escola,Bills,Train,Made up,pt
+payer les factures,Bills,Train,Made up,fr
+loyer,Bills,Train,Made up,fr
+facture internet,Bills,Train,Made up,fr
+facture edf,Bills,Train,Made up,fr
+payer assurance,Bills,Train,Made up,fr
+prélèvement,Bills,Train,Made up,fr
+payer la carte de crédit,Bills,Train,Made up,fr
+facture téléphone,Bills,Train,Made up,fr
+payer cantine,Bills,Train,Made up,fr
+Rechnung bezahlen,Bills,Train,Made up,de
+Miete,Bills,Train,Made up,de
+Miete zahlen,Bills,Train,Made up,de
+Stromrechnung,Bills,Train,Made up,de
+Versicherung bezahlen,Bills,Train,Made up,de
+Kreditkarte abbezahlen,Bills,Train,Made up,de
+Internetrechnung,Bills,Train,Made up,de
+Überweisung,Bills,Train,Made up,de
+Handyrechnung,Bills,Train,Made up,de
+Abo kündigen,Bills,Train,Made up,de
+pagare le bollette,Bills,Train,Made up,it
+bolletta,Bills,Train,Made up,it
+affitto,Bills,Train,Made up,it
+pagare carta di credito,Bills,Train,Made up,it
+rata del mutuo,Bills,Train,Made up,it
+bolletta del gas,Bills,Train,Made up,it
+pagare assicurazione,Bills,Train,Made up,it
+scadenza bolletta,Bills,Train,Made up,it
+pagare internet,Bills,Train,Made up,it
+pagare condominio,Bills,Train,Made up,it
+wedding,Ceremony,Train,Made up,en
+wedding ceremony,Ceremony,Train,Made up,en
+church,Ceremony,Train,Made up,en
+funeral,Ceremony,Train,Made up,en
+baptism,Ceremony,Train,Made up,en
+sunday mass,Ceremony,Train,Made up,en
+graduation,Ceremony,Train,Made up,en
+graduation ceremony,Ceremony,Train,Made up,en
+first communion,Ceremony,Train,Made up,en
+bar mitzvah,Ceremony,Train,Made up,en
+memorial service,Ceremony,Train,Made up,en
+engagement party,Ceremony,Train,Made up,en
+casamento,Ceremony,Train,Made up,pt
+missa,Ceremony,Train,Made up,pt
+batizado,Ceremony,Train,Made up,pt
+igreja,Ceremony,Train,Made up,pt
+velório,Ceremony,Train,Made up,pt
+formatura,Ceremony,Train,Made up,pt
+colação de grau,Ceremony,Train,Made up,pt
+primeira comunhão,Ceremony,Train,Made up,pt
+culto,Ceremony,Train,Made up,pt
+enterro,Ceremony,Train,Made up,pt
+missa de domingo,Ceremony,Train,Made up,pt
+noivado,Ceremony,Train,Made up,pt
+mariage,Ceremony,Train,Made up,fr
+messe,Ceremony,Train,Made up,fr
+baptême,Ceremony,Train,Made up,fr
+église,Ceremony,Train,Made up,fr
+obsèques,Ceremony,Train,Made up,fr
+remise de diplôme,Ceremony,Train,Made up,fr
+communion,Ceremony,Train,Made up,fr
+fiançailles,Ceremony,Train,Made up,fr
+messe du dimanche,Ceremony,Train,Made up,fr
+cérémonie,Ceremony,Train,Made up,fr
+Hochzeit,Ceremony,Train,Made up,de
+Taufe,Ceremony,Train,Made up,de
+Kirche,Ceremony,Train,Made up,de
+Trauung,Ceremony,Train,Made up,de
+Gottesdienst,Ceremony,Train,Made up,de
+Trauerfeier,Ceremony,Train,Made up,de
+Abschlussfeier,Ceremony,Train,Made up,de
+Konfirmation,Ceremony,Train,Made up,de
+Kommunion,Ceremony,Train,Made up,de
+Standesamt,Ceremony,Train,Made up,de
+Verlobung,Ceremony,Train,Made up,de
+Polterabend,Ceremony,Train,Made up,de
+matrimonio,Ceremony,Train,Made up,it
+battesimo,Ceremony,Train,Made up,it
+messa,Ceremony,Train,Made up,it
+chiesa,Ceremony,Train,Made up,it
+comunione,Ceremony,Train,Made up,it
+cresima,Ceremony,Train,Made up,it
+laurea,Ceremony,Train,Made up,it
+cerimonia,Ceremony,Train,Made up,it
+messa della domenica,Ceremony,Train,Made up,it
+funerale del nonno,Ceremony,Train,Made up,it
+nozze d'oro,Ceremony,Train,Made up,it
+fidanzamento,Ceremony,Train,Made up,it
+rest,Rest,Train,Made up,en
+rest day,Rest,Train,Made up,en
+relax,Rest,Train,Made up,en
+lazy day,Rest,Train,Made up,en
+sunday chill,Rest,Train,Made up,en
+do nothing,Rest,Train,Made up,en
+me time,Rest,Train,Made up,en
+chill at home,Rest,Train,Made up,en
+pto,Rest,Train,Made up,en
+self care day,Rest,Train,Made up,en
+descanso,Rest,Train,Made up,pt
+dia de folga,Rest,Train,Made up,pt
+relaxar,Rest,Train,Made up,pt
+não fazer nada,Rest,Train,Made up,pt
+domingo de preguiça,Rest,Train,Made up,pt
+tempo para mim,Rest,Train,Made up,pt
+descansar em casa,Rest,Train,Made up,pt
+dia livre,Rest,Train,Made up,pt
+repos,Rest,Train,Made up,fr
+se reposer,Rest,Train,Made up,fr
+journée tranquille,Rest,Train,Made up,fr
+ne rien faire,Rest,Train,Made up,fr
+temps pour moi,Rest,Train,Made up,fr
+rtt,Rest,Train,Made up,fr
+chill à la maison,Rest,Train,Made up,fr
+dimanche tranquille,Rest,Train,Made up,fr
+Ruhetag,Rest,Train,Made up,de
+entspannen,Rest,Train,Made up,de
+Pause,Rest,Train,Made up,de
+nichts tun,Rest,Train,Made up,de
+Zeit für mich,Rest,Train,Made up,de
+frei,Rest,Train,Made up,de
+fauler Sonntag,Rest,Train,Made up,de
+Erholung,Rest,Train,Made up,de
+chillen,Rest,Train,Made up,de
+relax,Rest,Train,Made up,it
+riposare,Rest,Train,Made up,it
+rilassarsi,Rest,Train,Made up,it
+giornata libera,Rest,Train,Made up,it
+non fare niente,Rest,Train,Made up,it
+tempo per me,Rest,Train,Made up,it
+domenica di relax,Rest,Train,Made up,it
+stare a casa tranquillo,Rest,Train,Made up,it
+reminder,Normal day,Train,Made up,en
+call back,Normal day,Train,Made up,en
+note to self,Normal day,Train,Made up,en
+tbd,Normal day,Train,Made up,en
+something,Normal day,Train,Made up,en
+busy,Normal day,Train,Made up,en
+important,Normal day,Train,Made up,en
+check email,Normal day,Train,Made up,en
+block,Normal day,Train,Made up,en
+hold,Normal day,Train,Made up,en
+lembrete,Normal day,Train,Made up,pt
+ocupado,Normal day,Train,Made up,pt
+importante,Normal day,Train,Made up,pt
+ver isso,Normal day,Train,Made up,pt
+pendente,Normal day,Train,Made up,pt
+ligar de volta,Normal day,Train,Made up,pt
+coisa,Normal day,Train,Made up,pt
+bloqueado,Normal day,Train,Made up,pt
+rappel,Normal day,Train,Made up,fr
+occupé,Normal day,Train,Made up,fr
+important,Normal day,Train,Made up,fr
+à voir,Normal day,Train,Made up,fr
+à confirmer,Normal day,Train,Made up,fr
+rappeler,Normal day,Train,Made up,fr
+truc,Normal day,Train,Made up,fr
+bloqué,Normal day,Train,Made up,fr
+Erinnerung,Normal day,Train,Made up,de
+beschäftigt,Normal day,Train,Made up,de
+wichtig,Normal day,Train,Made up,de
+noch offen,Normal day,Train,Made up,de
+zurückrufen,Normal day,Train,Made up,de
+Notiz,Normal day,Train,Made up,de
+Termin,Normal day,Train,Made up,de
+blockiert,Normal day,Train,Made up,de
+promemoria,Normal day,Train,Made up,it
+occupato,Normal day,Train,Made up,it
+importante,Normal day,Train,Made up,it
+da confermare,Normal day,Train,Made up,it
+richiamare,Normal day,Train,Made up,it
+nota,Normal day,Train,Made up,it
+cosa,Normal day,Train,Made up,it
+bloccato,Normal day,Train,Made up,it
+dentist visit,Doctor,Train,Made up,en
+cardiology appointment,Doctor,Train,Made up,en
+MRI scan,Doctor,Train,Made up,en
+physical exam,Doctor,Train,Made up,en
+see the doctor,Doctor,Train,Made up,en
+optometrist,Doctor,Train,Made up,en
+ir na dentista,Doctor,Train,Made up,pt
+retorno com o médico,Doctor,Train,Made up,pt
+ultrassom,Doctor,Train,Made up,pt
+consulta oftalmo,Doctor,Train,Made up,pt
+exame de vista,Doctor,Train,Made up,pt
+limpeza nos dentes,Doctor,Train,Made up,pt
+chez le dentiste,Doctor,Train,Made up,fr
+rendez-vous médecin,Doctor,Train,Made up,fr
+gynéco,Doctor,Train,Made up,fr
+échographie,Doctor,Train,Made up,fr
+irm,Doctor,Train,Made up,fr
+kiné,Doctor,Train,Made up,fr
+Zahnreinigung,Doctor,Train,Made up,de
+ecografia,Doctor,Train,Made up,it
+prelievo del sangue,Doctor,Train,Made up,it
+soccer match,Soccer,Train,Made up,en
+play soccer,Soccer,Train,Made up,en
+soccer tournament,Soccer,Train,Made up,en
+indoor football with the lads,Soccer,Train,Made up,en
+jogar futebol,Soccer,Train,Made up,pt
+fut com os amigos,Soccer,Train,Made up,pt
+racha,Soccer,Train,Made up,pt
+campeonato de futebol,Soccer,Train,Made up,pt
+pelada de quinta,Soccer,Train,Made up,pt
+match foot,Soccer,Train,Made up,fr
+foot entre potes,Soccer,Train,Made up,fr
+tournoi de foot,Soccer,Train,Made up,fr
+entraînement foot,Soccer,Train,Made up,fr
+Fußball gucken mit Jungs,Soccer,Train,Made up,de
+Bolzplatz,Soccer,Train,Made up,de
+Punktspiel Fußball,Soccer,Train,Made up,de
+Fußball Training,Soccer,Train,Made up,de
+partita calcio,Soccer,Train,Made up,it
+allenamento calcio,Soccer,Train,Made up,it
+dad's birthday,Birthday,Train,Made up,en
+Sarah's bday party,Birthday,Train,Made up,en
+birthday lunch,Birthday,Train,Made up,en
+grandma turns 80,Birthday,Train,Made up,en
+aniversário do João,Birthday,Train,Made up,pt
+niver da mãe,Birthday,Train,Made up,pt
+festa de aniversário da Lara,Birthday,Train,Made up,pt
+parabéns pra Júlia,Birthday,Train,Made up,pt
+anniversaire papa,Birthday,Train,Made up,fr
+anniversaire de Chloé,Birthday,Train,Made up,fr
+fêter les 40 ans de Marc,Birthday,Train,Made up,fr
+goûter d'anniversaire,Birthday,Train,Made up,fr
+Geburtstagsfeier Tim,Birthday,Train,Made up,de
+Papas 60. Geburtstag,Birthday,Train,Made up,de
+compleanno mamma,Birthday,Train,Made up,it
+festa per i 18 anni di Sara,Birthday,Train,Made up,it
+festa a sorpresa compleanno,Birthday,Train,Made up,it
+weekly meeting,Work,Train,Made up,en
+all hands,Work,Train,Made up,en
+report deadline,Work,Train,Made up,en
+call with client,Work,Train,Made up,en
+office day,Work,Train,Made up,en
+1:1 with manager,Work,Train,Made up,en
+submit the monthly report,Work,Train,Made up,en
+night shift,Work,Train,Made up,en
+reunião semanal,Work,Train,Made up,pt
+reunião com o chefe,Work,Train,Made up,pt
+relatório mensal,Work,Train,Made up,pt
+ligação com cliente,Work,Train,Made up,pt
+entrega do projeto no trabalho,Work,Train,Made up,pt
+expediente,Work,Train,Made up,pt
+réunion hebdo,Work,Train,Made up,fr
+réunion avec le chef,Work,Train,Made up,fr
+appel client,Work,Train,Made up,fr
+rendre le rapport,Work,Train,Made up,fr
+point équipe,Work,Train,Made up,fr
+deadline projet,Work,Train,Made up,fr
+Besprechung mit dem Chef,Work,Train,Made up,de
+Bericht abgeben,Work,Train,Made up,de
+Telefonkonferenz,Work,Train,Made up,de
+Kundengespräch,Work,Train,Made up,de
+riunione con il capo,Work,Train,Made up,it
+riunione settimanale,Work,Train,Made up,it
+call con cliente,Work,Train,Made up,it
+relazione mensile,Work,Train,Made up,it
+turno di notte,Work,Train,Made up,it
+date with my boyfriend,Romantic date,Train,Made up,en
+romantic evening,Romantic date,Train,Made up,en
+dinner date,Romantic date,Train,Made up,en
+dinner with my husband,Romantic date,Train,Made up,en
+our wedding anniversary,Romantic date,Train,Made up,en
+jantar com minha namorada,Romantic date,Train,Made up,pt
+date com a Bia,Romantic date,Train,Made up,pt
+noite romântica,Romantic date,Train,Made up,pt
+jantar com meu marido,Romantic date,Train,Made up,pt
+bodas,Romantic date,Train,Made up,pt
+soirée romantique,Romantic date,Train,Made up,fr
+dîner avec mon copain,Romantic date,Train,Made up,fr
+resto en amoureux,Romantic date,Train,Made up,fr
+date avec Léa,Romantic date,Train,Made up,fr
+Abendessen mit meiner Freundin,Romantic date,Train,Made up,de
+Essen mit meinem Freund romantisch,Romantic date,Train,Made up,de
+cena con la mia ragazza,Romantic date,Train,Made up,it
+serata romantica,Romantic date,Train,Made up,it
+appuntamento con Laura,Romantic date,Train,Made up,it
+cena con mia moglie,Romantic date,Train,Made up,it
+groomer for the dog,Pet,Train,Made up,en
+cat food,Pet,Train,Made up,en
+dog training class,Pet,Train,Made up,en
+walk Bella the dog,Pet,Train,Made up,en
+take the dog out,Pet,Train,Made up,en
+banho no cachorro,Pet,Train,Made up,pt
+ração do cachorro,Pet,Train,Made up,pt
+levar o cão para passear,Pet,Train,Made up,pt
+tosa do cachorro,Pet,Train,Made up,pt
+limpar a areia do gato,Pet,Train,Made up,pt
+toiletteur chien,Pet,Train,Made up,fr
+litière du chat,Pet,Train,Made up,fr
+acheter des croquettes,Pet,Train,Made up,fr
+emmener le chien au parc,Pet,Train,Made up,fr
+Hund baden,Pet,Train,Made up,de
+Hundetraining,Pet,Train,Made up,de
+Katzenfutter kaufen,Pet,Train,Made up,de
+Katzenklo sauber machen,Pet,Train,Made up,de
+Runde mit dem Hund,Pet,Train,Made up,de
+Hundesalon,Pet,Train,Made up,de
+cibo per il gatto,Pet,Train,Made up,it
+lettiera del gatto,Pet,Train,Made up,it
+crocchette per il cane,Pet,Train,Made up,it
+legs and glutes,Exercise,Train,Made up,en
+cardio,Exercise,Train,Made up,en
+strength training,Exercise,Train,Made up,en
+morning workout,Exercise,Train,Made up,en
+pilates and weights at the gym,Exercise,Train,Made up,en
+push day,Exercise,Train,Made up,en
+treino de pernas,Exercise,Train,Made up,pt
+aula na academia,Exercise,Train,Made up,pt
+cardio na academia,Exercise,Train,Made up,pt
+treino funcional,Exercise,Train,Made up,pt
+musculação de manhã,Exercise,Train,Made up,pt
+séance de muscu,Exercise,Train,Made up,fr
+jambes et fessiers,Exercise,Train,Made up,fr
+cardio,Exercise,Train,Made up,fr
+salle de gym,Exercise,Train,Made up,fr
+séance crossfit,Exercise,Train,Made up,fr
+renforcement musculaire,Exercise,Train,Made up,fr
+Krafttraining Rücken,Exercise,Train,Made up,de
+Gewichte heben,Exercise,Train,Made up,de
+Sport machen,Exercise,Train,Made up,de
+Bauch Beine Po,Exercise,Train,Made up,de
+Muskeltraining,Exercise,Train,Made up,de
+palestra con Marco,Exercise,Train,Made up,it
+pesi in palestra,Exercise,Train,Made up,it
+allenamento schiena,Exercise,Train,Made up,it
+corso di fitness,Exercise,Train,Made up,it
+andare ad allenarsi,Exercise,Train,Made up,it
+road trip,Trip,Train,Made up,en
+drive to the coast,Trip,Train,Made up,en
+fly to Miami,Trip,Train,Made up,en
+beach vacation,Trip,Train,Made up,en
+pack for the trip,Trip,Train,Made up,en
+airport pickup,Trip,Train,Made up,en
+ski trip,Trip,Train,Made up,en
+viagem para a praia,Trip,Train,Made up,pt
+voo para Lisboa,Trip,Train,Made up,pt
+arrumar a mala,Trip,Train,Made up,pt
+viagem com a família de carro,Trip,Train,Made up,pt
+rodoviária,Trip,Train,Made up,pt
+embarque,Trip,Train,Made up,pt
+voyage en Italie,Trip,Train,Made up,fr
+vol pour Madrid,Trip,Train,Made up,fr
+départ vacances,Trip,Train,Made up,fr
+faire la valise,Trip,Train,Made up,fr
+train Paris,Trip,Train,Made up,fr
+road trip,Trip,Train,Made up,fr
+Reise nach Italien,Trip,Train,Made up,de
+Zug nach Hamburg,Trip,Train,Made up,de
+Urlaub in Spanien,Trip,Train,Made up,de
+Koffer packen,Trip,Train,Made up,de
+Abflug,Trip,Train,Made up,de
+Roadtrip,Trip,Train,Made up,de
+volo per Madrid,Trip,Train,Made up,it
+fare la valigia,Trip,Train,Made up,it
+treno per Roma,Trip,Train,Made up,it
+gita al mare,Trip,Train,Made up,it
+lunch with my parents,Family,Train,Made up,en
+dinner with mom and dad,Family,Train,Made up,en
+visit my grandparents,Family,Train,Made up,en
+Sunday with family,Family,Train,Made up,en
+see grandma,Family,Train,Made up,en
+kids' day out,Family,Train,Made up,en
+almoço com a mamãe,Family,Train,Made up,pt
+visita na casa da vovó,Family,Train,Made up,pt
+jantar em família,Family,Train,Made up,pt
+domingo com os pais,Family,Train,Made up,pt
+ver meus avós,Family,Train,Made up,pt
+déjeuner en famille,Family,Train,Made up,fr
+déjeuner chez maman,Family,Train,Made up,fr
+voir mes grands-parents,Family,Train,Made up,fr
+repas chez mamie,Family,Train,Made up,fr
+dimanche en famille,Family,Train,Made up,fr
+Essen mit Mama,Family,Train,Made up,de
+Mittagessen bei Mama und Papa,Family,Train,Made up,de
+Oma und Opa besuchen,Family,Train,Made up,de
+pranzo con i miei,Family,Train,Made up,it
+pranzo dalla mamma,Family,Train,Made up,it
+visita ai nonni,Family,Train,Made up,it
+domenica dai nonni,Family,Train,Made up,it
+Beyoncé concert,Concert,Train,Made up,en
+live show at the arena,Concert,Train,Made up,en
+music fest,Concert,Train,Made up,en
+The Killers live,Concert,Train,Made up,en
+concert with friends,Concert,Train,Made up,en
+show da Ivete,Concert,Train,Made up,pt
+show do Caetano,Concert,Train,Made up,pt
+festival de verão música,Concert,Train,Made up,pt
+show com as amigas,Concert,Train,Made up,pt
+show na arena,Concert,Train,Made up,pt
+concert Angèle,Concert,Train,Made up,fr
+festival rock,Concert,Train,Made up,fr
+concert au stade,Concert,Train,Made up,fr
+aller voir un concert,Concert,Train,Made up,fr
+concert ce soir,Concert,Train,Made up,fr
+Konzert mit Freunden,Concert,Train,Made up,de
+Rock Festival,Concert,Train,Made up,de
+Musikfest,Concert,Train,Made up,de
+Metal Konzert,Concert,Train,Made up,de
+Konzertkarten Abend,Concert,Train,Made up,de
+Live Konzert Arena,Concert,Train,Made up,de
+concerto di Vasco,Concert,Train,Made up,it
+festival musicale,Concert,Train,Made up,it
+andare a un concerto,Concert,Train,Made up,it
+concerto con gli amici,Concert,Train,Made up,it
+movie theater,Movies,Train,Made up,en
+cinema with the kids,Movies,Train,Made up,en
+watch the new movie,Movies,Train,Made up,en
+go see a movie,Movies,Train,Made up,en
+film night,Movies,Train,Made up,en
+opening night new movie,Movies,Train,Made up,en
+ver um filme no cinema,Movies,Train,Made up,pt
+cineminha,Movies,Train,Made up,pt
+cinema com as crianças,Movies,Train,Made up,pt
+estreia no cinema,Movies,Train,Made up,pt
+sessão das 8 no cinema,Movies,Train,Made up,pt
+aller voir un film,Movies,Train,Made up,fr
+cinéma avec les enfants,Movies,Train,Made up,fr
+soirée film,Movies,Train,Made up,fr
+film au cinéma,Movies,Train,Made up,fr
+sortie ciné,Movies,Train,Made up,fr
+Kino mit Freunden,Movies,Train,Made up,de
+Kinobesuch,Movies,Train,Made up,de
+neuen Film sehen,Movies,Train,Made up,de
+Film im Kino,Movies,Train,Made up,de
+Kino Abend,Movies,Train,Made up,de
+Filmpremiere,Movies,Train,Made up,de
+andare a vedere un film,Movies,Train,Made up,it
+film al cinema,Movies,Train,Made up,it
+cinema con le amiche,Movies,Train,Made up,it
+prima del film,Movies,Train,Made up,it
+serata film,Movies,Train,Made up,it
+shopping at the mall,Shopping,Train,Made up,en
+go shopping,Shopping,Train,Made up,en
+buy a gift for mom,Shopping,Train,Made up,en
+weekly groceries,Shopping,Train,Made up,en
+target run,Shopping,Train,Made up,en
+outlet,Shopping,Train,Made up,en
+fazer compras,Shopping,Train,Made up,pt
+compras no shopping,Shopping,Train,Made up,pt
+shopping com a Ana,Shopping,Train,Made up,pt
+ir ao supermercado,Shopping,Train,Made up,pt
+comprar tênis,Shopping,Train,Made up,pt
+sacolão,Shopping,Train,Made up,pt
+courses de la semaine,Shopping,Train,Made up,fr
+aller au supermarché,Shopping,Train,Made up,fr
+faire du shopping avec Emma,Shopping,Train,Made up,fr
+centre commercial avec maman,Shopping,Train,Made up,fr
+soldes,Shopping,Train,Made up,fr
+acheter un cadeau pour papa,Shopping,Train,Made up,fr
+Shopping mit Lisa,Shopping,Train,Made up,de
+einkaufen gehen,Shopping,Train,Made up,de
+Markt,Shopping,Train,Made up,de
+spesa al supermercato,Shopping,Train,Made up,it
+centro commerciale con Anna,Shopping,Train,Made up,it
+comprare le scarpe,Shopping,Train,Made up,it
+saldi,Shopping,Train,Made up,it
+wash the sheets,Home,Train,Made up,en
+mop the floor,Home,Train,Made up,en
+deep clean,Home,Train,Made up,en
+clean the bathroom,Home,Train,Made up,en
+organize closet,Home,Train,Made up,en
+hang the laundry,Home,Train,Made up,en
+faxina na casa,Home,Train,Made up,pt
+limpar o banheiro,Home,Train,Made up,pt
+lavar a louça,Home,Train,Made up,pt
+lavar as roupas,Home,Train,Made up,pt
+varrer a casa,Home,Train,Made up,pt
+organizar o armário,Home,Train,Made up,pt
+ménage de la maison,Home,Train,Made up,fr
+lessive et repassage,Home,Train,Made up,fr
+nettoyer la cuisine,Home,Train,Made up,fr
+ranger la chambre,Home,Train,Made up,fr
+faire la vaisselle,Home,Train,Made up,fr
+grand ménage,Home,Train,Made up,fr
+Wäsche aufhängen,Home,Train,Made up,de
+stendere il bucato,Home,Train,Made up,it
+pulizie di casa,Home,Train,Made up,it
+riordinare la camera,Home,Train,Made up,it
+house party,Party,Train,Made up,en
+party at Mike's place,Party,Train,Made up,en
+costume party,Party,Train,Made up,en
+new year's party,Party,Train,Made up,en
+farewell party,Party,Train,Made up,en
+dance club night,Party,Train,Made up,en
+festa do trabalho,Party,Train,Made up,pt
+festa no apê da Carol,Party,Train,Made up,pt
+festa surpresa,Party,Train,Made up,pt
+churrasco e festa,Party,Train,Made up,pt
+balada com a galera,Party,Train,Made up,pt
+fête chez Paul,Party,Train,Made up,fr
+fête entre amis,Party,Train,Made up,fr
+soirée déguisée,Party,Train,Made up,fr
+sortie en boîte,Party,Train,Made up,fr
+nouvel an,Party,Train,Made up,fr
+grosse fête,Party,Train,Made up,fr
+Hausparty,Party,Train,Made up,de
+Party bei Jonas,Party,Train,Made up,de
+Mottoparty,Party,Train,Made up,de
+festa a casa di Paolo,Party,Train,Made up,it
+festa in maschera,Party,Train,Made up,it
+car oil change,Car,Train,Made up,en
+tire rotation,Car,Train,Made up,en
+drop off the car,Car,Train,Made up,en
+car at the garage,Car,Train,Made up,en
+car insurance renewal check,Car,Train,Made up,en
+brake check,Car,Train,Made up,en
+emissions test,Car,Train,Made up,en
+trocar o óleo do carro,Car,Train,Made up,pt
+alinhamento e balanceamento,Car,Train,Made up,pt
+carro na revisão,Car,Train,Made up,pt
+levar o carro no mecânico,Car,Train,Made up,pt
+lavagem do carro,Car,Train,Made up,pt
+lava jato,Car,Train,Made up,pt
+vidange voiture,Car,Train,Made up,fr
+pneus voiture,Car,Train,Made up,fr
+amener la voiture chez le garagiste,Car,Train,Made up,fr
+lavage auto,Car,Train,Made up,fr
+garagiste,Car,Train,Made up,fr
+changer les plaquettes de frein,Car,Train,Made up,fr
+Winterreifen,Car,Train,Made up,de
+Auto zur Inspektion,Car,Train,Made up,de
+Autowerkstatt,Car,Train,Made up,de
+Öl wechseln,Car,Train,Made up,de
+cambiare le gomme,Car,Train,Made up,it
+gomme invernali,Car,Train,Made up,it
+portare la macchina dal meccanico,Car,Train,Made up,it
+DMV,Paperwork,Train,Made up,en
+renew my license,Paperwork,Train,Made up,en
+passport renewal,Paperwork,Train,Made up,en
+immigration office,Paperwork,Train,Made up,en
+court house documents,Paperwork,Train,Made up,en
+sign the lease,Paperwork,Train,Made up,en
+bring documents to the bank,Paperwork,Train,Made up,en
+renovar o RG,Paperwork,Train,Made up,pt
+fazer identidade,Paperwork,Train,Made up,pt
+ir ao cartório,Paperwork,Train,Made up,pt
+segunda via de documento,Paperwork,Train,Made up,pt
+agendamento detran,Paperwork,Train,Made up,pt
+tirar passaporte,Paperwork,Train,Made up,pt
+assinar contrato no cartório,Paperwork,Train,Made up,pt
+rendez-vous préfecture,Paperwork,Train,Made up,fr
+faire la carte d'identité,Paperwork,Train,Made up,fr
+renouveler le passeport,Paperwork,Train,Made up,fr
+dossier caf,Paperwork,Train,Made up,fr
+signer le bail,Paperwork,Train,Made up,fr
+Personalausweis verlängern,Paperwork,Train,Made up,de
+Führerschein umschreiben,Paperwork,Train,Made up,de
+Anmeldung Bürgerbüro,Paperwork,Train,Made up,de
+Kfz Zulassungsstelle,Paperwork,Train,Made up,de
+passaporto in questura,Paperwork,Train,Made up,it
+ufficio anagrafe,Paperwork,Train,Made up,it
+read my book,Reading,Train,Made up,en
+finish reading the book,Reading,Train,Made up,en
+reading club,Reading,Train,Made up,en
+library with kids,Reading,Train,Made up,en
+read before bed,Reading,Train,Made up,en
+read two chapters,Reading,Train,Made up,en
+ler o livro,Reading,Train,Made up,pt
+terminar de ler,Reading,Train,Made up,pt
+clube de leitura,Reading,Train,Made up,pt
+leitura antes de dormir,Reading,Train,Made up,pt
+ler um capítulo,Reading,Train,Made up,pt
+lire un chapitre,Reading,Train,Made up,fr
+lire mon roman,Reading,Train,Made up,fr
+finir mon roman,Reading,Train,Made up,fr
+club lecture roman,Reading,Train,Made up,fr
+lire avant de dormir,Reading,Train,Made up,fr
+Buch zu Ende lesen,Reading,Train,Made up,de
+Roman lesen,Reading,Train,Made up,de
+ein Kapitel lesen,Reading,Train,Made up,de
+Lesestunde,Reading,Train,Made up,de
+Lesen im Bett,Reading,Train,Made up,de
+Buchclub Treffen,Reading,Train,Made up,de
+leggere un romanzo,Reading,Train,Made up,it
+finire il romanzo,Reading,Train,Made up,it
+leggere un capitolo,Reading,Train,Made up,it
+leggere prima di dormire,Reading,Train,Made up,it
+biblioteca con i bimbi,Reading,Train,Made up,it
+chemistry class,School,Train,Made up,en
+physics lecture,School,Train,Made up,en
+study session,School,Train,Made up,en
+university,School,Train,Made up,en
+parents evening at school,School,Train,Made up,en
+midterm review,School,Train,Made up,en
+school play meeting,School,Train,Made up,en
+english class,School,Train,Made up,en
+aula de biologia,School,Train,Made up,pt
+aula de inglês,School,Train,Made up,pt
+reunião da escola,School,Train,Made up,pt
+palestra na faculdade,School,Train,Made up,pt
+seminário da faculdade,School,Train,Made up,pt
+estudar para o vestibular,School,Train,Made up,pt
+cours de chimie,School,Train,Made up,fr
+cours d'anglais,School,Train,Made up,fr
+réunion parents,School,Train,Made up,fr
+université,School,Train,Made up,fr
+td de maths,School,Train,Made up,fr
+Vorlesung Mathe,School,Train,Made up,de
+Seminar Uni,School,Train,Made up,de
+Lernen für die Klausur,School,Train,Made up,de
+Elternsprechtag,School,Train,Made up,de
+Elternabend Schule,School,Train,Made up,de
+lezione di inglese,School,Train,Made up,it
+colloqui a scuola,School,Train,Made up,it
+drinks and dinner with the girls,Friends,Train,Made up,en
+hangout,Friends,Train,Made up,en
+hang with the guys,Friends,Train,Made up,en
+see Tom and Lucy,Friends,Train,Made up,en
+friends over,Friends,Train,Made up,en
+game night with friends,Friends,Train,Made up,en
+encontro com amigos,Friends,Train,Made up,pt
+rolê com a galera,Friends,Train,Made up,pt
+ver as amigas,Friends,Train,Made up,pt
+sair com os amigos,Friends,Train,Made up,pt
+almoço com a turma,Friends,Train,Made up,pt
+amigos em casa,Friends,Train,Made up,pt
+voir les amis,Friends,Train,Made up,fr
+soirée avec les copains,Friends,Train,Made up,fr
+copains à la maison,Friends,Train,Made up,fr
+déjeuner avec une amie,Friends,Train,Made up,fr
+retrouver les filles,Friends,Train,Made up,fr
+apéro avec les copains,Friends,Train,Made up,fr
+Treffen mit Lisa,Friends,Train,Made up,de
+Mädelsabend mit Anna,Friends,Train,Made up,de
+Abend mit den Mädels,Friends,Train,Made up,de
+Jungs treffen,Friends,Train,Made up,de
+cena con gli amici,Friends,Train,Made up,it
+serata con le amiche,Friends,Train,Made up,it
+uscire con gli amici,Friends,Train,Made up,it
+rimpatriata con i compagni di liceo,Friends,Train,Made up,it
+cut my hair,Grooming,Train,Made up,en
+get my nails done,Grooming,Train,Made up,en
+nail salon,Grooming,Train,Made up,en
+lash appointment,Grooming,Train,Made up,en
+barbershop,Grooming,Train,Made up,en
+spa facial and brows,Grooming,Train,Made up,en
+hairdresser,Grooming,Train,Made up,en
+cortar cabelo,Grooming,Train,Made up,pt
+manicure e pedicure,Grooming,Train,Made up,pt
+fazer a unha,Grooming,Train,Made up,pt
+fazer a sobrancelha,Grooming,Train,Made up,pt
+salão,Grooming,Train,Made up,pt
+fazer a barba,Grooming,Train,Made up,pt
+escova no salão,Grooming,Train,Made up,pt
+coupe cheveux,Grooming,Train,Made up,fr
+manucure pédicure,Grooming,Train,Made up,fr
+faire mes ongles,Grooming,Train,Made up,fr
+coiffeur barbier,Grooming,Train,Made up,fr
+pose de vernis,Grooming,Train,Made up,fr
+sourcils,Grooming,Train,Made up,fr
+rdv manucure,Grooming,Train,Made up,fr
+Friseur Termin,Grooming,Train,Made up,de
+zum Friseur,Grooming,Train,Made up,de
+Haarschnitt,Grooming,Train,Made up,de
+Maniküre und Pediküre,Grooming,Train,Made up,de
+Kosmetik,Grooming,Train,Made up,de
+Augenbrauen zupfen,Grooming,Train,Made up,de
+Bart schneiden,Grooming,Train,Made up,de
+taglio di capelli,Grooming,Train,Made up,it
+fare le unghie,Grooming,Train,Made up,it
+appuntamento parrucchiera,Grooming,Train,Made up,it
+rent,Bills,Train,Made up,en
+pay the electric bill,Bills,Train,Made up,en
+credit card due,Bills,Train,Made up,en
+pay internet,Bills,Train,Made up,en
+gym membership payment,Bills,Train,Made up,en
+car payment due,Bills,Train,Made up,en
+pay phone,Bills,Train,Made up,en
+pagar a luz,Bills,Train,Made up,pt
+pagar o aluguel,Bills,Train,Made up,pt
+fatura do cartão,Bills,Train,Made up,pt
+cartão vence hoje,Bills,Train,Made up,pt
+pagar celular,Bills,Train,Made up,pt
+conta de internet,Bills,Train,Made up,pt
+pagar boleto,Bills,Train,Made up,pt
+payer le loyer du mois,Bills,Train,Made up,fr
+facture d'eau,Bills,Train,Made up,fr
+échéance carte bancaire,Bills,Train,Made up,fr
+payer internet,Bills,Train,Made up,fr
+payer l'électricité,Bills,Train,Made up,fr
+Kreditkarte bezahlen,Bills,Train,Made up,de
+Versicherung zahlen,Bills,Train,Made up,de
+pagare la bolletta,Bills,Train,Made up,it
+pagare la carta di credito,Bills,Train,Made up,it
+Lisa's wedding,Ceremony,Train,Made up,en
+friend's wedding,Ceremony,Train,Made up,en
+uncle's funeral,Ceremony,Train,Made up,en
+baby's christening,Ceremony,Train,Made up,en
+memorial for grandma,Ceremony,Train,Made up,en
+college graduation,Ceremony,Train,Made up,en
+casamento do Pedro,Ceremony,Train,Made up,pt
+casamento da prima,Ceremony,Train,Made up,pt
+enterro da tia,Ceremony,Train,Made up,pt
+batizado do Theo,Ceremony,Train,Made up,pt
+missa de um ano,Ceremony,Train,Made up,pt
+formatura da Ana,Ceremony,Train,Made up,pt
+mariage de Julie,Ceremony,Train,Made up,fr
+mariage cousin,Ceremony,Train,Made up,fr
+funérailles,Ceremony,Train,Made up,fr
+enterrement de papi,Ceremony,Train,Made up,fr
+baptême de Léo,Ceremony,Train,Made up,fr
+cérémonie de mariage,Ceremony,Train,Made up,fr
+pacs,Ceremony,Train,Made up,fr
+Hochzeit von Anna,Ceremony,Train,Made up,de
+Beerdigung von Opa,Ceremony,Train,Made up,de
+Taufe von Emil,Ceremony,Train,Made up,de
+Abschlussfeier Uni,Ceremony,Train,Made up,de
+matrimonio di Sara,Ceremony,Train,Made up,it
+matrimonio cugina,Ceremony,Train,Made up,it
+battesimo di Leo,Ceremony,Train,Made up,it
+laurea di Marco,Ceremony,Train,Made up,it
+day off work,Rest,Train,Made up,en
+take the day off,Rest,Train,Made up,en
+just relax,Rest,Train,Made up,en
+chill day,Rest,Train,Made up,en
+nap and netflix,Rest,Train,Made up,en
+recharge,Rest,Train,Made up,en
+stay home and rest,Rest,Train,Made up,en
+folga do trabalho,Rest,Train,Made up,pt
+dia de descanso,Rest,Train,Made up,pt
+descansar o dia todo,Rest,Train,Made up,pt
+ficar de boa,Rest,Train,Made up,pt
+relaxar em casa,Rest,Train,Made up,pt
+tirar folga,Rest,Train,Made up,pt
+jour off,Rest,Train,Made up,fr
+congé,Rest,Train,Made up,fr
+se relaxer,Rest,Train,Made up,fr
+détente,Rest,Train,Made up,fr
+journée détente,Rest,Train,Made up,fr
+se reposer à la maison,Rest,Train,Made up,fr
+ne rien prévoir,Rest,Train,Made up,fr
+Freier Nachmittag,Rest,Train,Made up,de
+frei haben,Rest,Train,Made up,de
+Ausruhen zu Hause,Rest,Train,Made up,de
+Entspannung,Rest,Train,Made up,de
+Relaxen,Rest,Train,Made up,de
+Tag frei,Rest,Train,Made up,de
+nichts vor,Rest,Train,Made up,de
+Feiertag,Rest,Train,Made up,de
+giorno di riposo,Rest,Train,Made up,it
+riposarsi,Rest,Train,Made up,it
+relax a casa,Rest,Train,Made up,it
+ferie a casa,Rest,Train,Made up,it
+staccare la spina,Rest,Train,Made up,it
+don't forget,Normal day,Train,Made up,en
+check this,Normal day,Train,Made up,en
+follow up,Normal day,Train,Made up,en
+misc,Normal day,Train,Made up,en
+placeholder,Normal day,Train,Made up,en
+test,Normal day,Train,Made up,en
+hold spot,Normal day,Train,Made up,en
+não esquecer,Normal day,Train,Made up,pt
+verificar,Normal day,Train,Made up,pt
+a confirmar,Normal day,Train,Made up,pt
+teste,Normal day,Train,Made up,pt
+resolver isso,Normal day,Train,Made up,pt
+algo,Normal day,Train,Made up,pt
+ne pas oublier,Normal day,Train,Made up,fr
+à faire,Normal day,Train,Made up,fr
+divers,Normal day,Train,Made up,fr
+test,Normal day,Train,Made up,fr
+vérifier,Normal day,Train,Made up,fr
+chose à régler,Normal day,Train,Made up,fr
+nicht vergessen,Normal day,Train,Made up,de
+erledigen,Normal day,Train,Made up,de
+Sonstiges,Normal day,Train,Made up,de
+Test,Normal day,Train,Made up,de
+prüfen,Normal day,Train,Made up,de
+reserviert,Normal day,Train,Made up,de
+To do,Normal day,Train,Made up,de
+non dimenticare,Normal day,Train,Made up,it
+da fare,Normal day,Train,Made up,it
+varie,Normal day,Train,Made up,it
+prova,Normal day,Train,Made up,it
+controllare,Normal day,Train,Made up,it
+da vedere,Normal day,Train,Made up,it

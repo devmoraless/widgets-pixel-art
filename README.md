@@ -4,7 +4,7 @@ It reads your calendar and draws your day: what you're doing, your city and the 
 
 ![Nine scenes of the app: a party, a school class, a soccer match, tacos with friends, a family meal, an event hall, a trip, a hammock and a walk in the park](docs/preview.png)
 
-The scenes are set in Mexico City, and the model reads event titles written in **Spanish** ("fut con los cuates 6pm").
+The scenes are set in Mexico City. It understands event titles in **English, Spanish, Portuguese, French, German and Italian**, even mixed in the same calendar. The app itself is in English and Spanish, and follows the language of your phone or browser.
 
 ## Run it
 
@@ -55,14 +55,14 @@ The app only reads. Any `.ics` link works, not just Google's.
 172 activities ready to use, each one a short recipe made of shared pieces: 23 places, 49 actions and 16 props.
 
 ```json
-{"id": "swimming", "words": ["natacion", "nadar", "alberca"], "place": "pool", "do": "swim", "text": "One more lap"}
+{"id": "swimming", "name": "Swimming", "scene": "Exercise", "place": "pool", "do": "swim", "text": "One more lap"}
 ```
 
-To add one, copy a line of `catalog/activities.json` and change its words and pieces. `python -m pytest` tells you if a piece doesn't exist.
+To add one, copy a line of `catalog/activities.json`, change its pieces and write how people call it in each file of `catalog/languages`. `python -m pytest` tells you if a piece doesn't exist or if two activities share the same words.
 
 ![Twelve catalog activities](docs/catalog.png)
 
-`catalog/subjects.json` holds 285 school subjects ("Hackeo ético", "Cálculo diferencial"), which are drawn as a class. If a title still isn't clear, the calendar's name helps: whatever is in a calendar called "Escuela" is probably a class.
+The language files also hold 548 school subjects ("Hackeo ético", "Linear algebra"), which are drawn as a class. If a title still isn't clear, the calendar's name helps: whatever is in a calendar called "Escuela" is probably a class.
 
 ## The model
 
@@ -70,11 +70,17 @@ Three clues (words, pieces of words and spaCy vectors) go into a logistic regres
 
 | | Result |
 | --- | --- |
-| 5-fold cross-validation, 705 titles | 75% |
-| Exam, 209 titles it never studied | 89% |
-| Exam titles it was sure enough to answer | 161, with 4 wrong |
+| 5-fold cross-validation, 2,466 titles | 77% |
+| Exam, 445 titles it never studied | 93% |
+| Exam titles it was sure enough to answer | 354, with 7 wrong |
 
-Most titles were made up, so expect a lower score with real calendars.
+In Spanish alone the exam is 90%. The other five languages score higher because their exam is easier: about 47 made-up titles each, and more training examples were written after seeing which kinds it missed. Expect lower scores with real calendars, and have a native speaker review a language before trusting it.
+
+## Languages
+
+- Every language is searched at once: many people write "meeting con el equipo".
+- `catalog/languages/*.json` has the words of each language, and `classifier/titles.csv` its training titles. Don't add a word that means something else in another language: "lecture" is a class in English and reading in French.
+- `web/texts/*.json` has the app's texts. To translate the app, copy `es.json` and change the right side. To see it: http://127.0.0.1:8000/?lang=es
 
 ## Commands
 

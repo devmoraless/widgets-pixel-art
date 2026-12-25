@@ -1,8 +1,10 @@
 /* palettes.js sets the colors from the hour and the weather */
 :root {
-  --bg: #dfe6c8;
-  --dark: #123a4a;
-  --btn: #fbf6e2;
+  --ink: #0c3558;
+  --paper: #fffbe6;
+  --bg: var(--ink);
+  --dark: var(--paper);
+  --btn: var(--ink);
 }
 * {
   box-sizing: border-box;

@@ -137,7 +137,7 @@ function reforma(s, T) {
 }
 /* ---------- indoors ---------- */
 const WINDOW = [76, 47, 92, 77];
-function room(s, T, wall, win = WINDOW) {
+function room(s, T, wall, win = WINDOW, outside = null) {
   const n = s.n,
     [wx, wy, ww, wh] = win,
     lit = n * (s.lamp ?? 1);
@@ -153,6 +153,8 @@ function room(s, T, wall, win = WINDOW) {
   rect(0, 152, W, 1, 0.6);
   clip = [wx, wy, wx + ww, wy + wh];
   city(Math.round(wx + ww / 2) - 120, 4, s, T);
+  outside?.(win); // whatever passes by the window
+  clip = [wx, wy, wx + ww, wy + wh];
   if (s.r > 0.25)
     for (let i = 0; i < 40; i++) {
       const u = (T * 1.7 + hash(i, 4)) % 1;
@@ -349,7 +351,9 @@ function cat(x, y, T) {
 function home(s, T) {
   const sleep = s.id == 'sleep';
   s.lamp = sleep ? 0 : 1;
-  room(s, T, 1.65 - s.n * (sleep ? 0.7 : 0.1));
+  const { tree, santa, gifts } = s.christmas || {};
+  room(s, T, 1.65 - s.n * (sleep ? 0.7 : 0.1), WINDOW, santa ? (win) => flight(T, win) : null);
+  if (tree) windowLights(WINDOW, T, s.n);
   /* shelf and calendar */
   cut(() => {
     rect(186, 82, 42, 3, 3.4);
@@ -438,7 +442,10 @@ function home(s, T) {
     }
   });
   if (!sleep) guy({ x: 140, y: 182, T, d: s.h < 12 ? -1 : 1, hold: 'cup', seed: 0.2 });
-  plant(214, 180, 1.5);
+  if (tree) christmasTree(208, 182, 76, T, s.n);
+  else plant(214, 180, 1.5);
+  if (gifts) GIFTS.forEach(gift);
+  if (santa && sleep) santaVisit(T);
 }
 /* ---------- pitch: soccer ---------- */
 function pitch(s, T) {

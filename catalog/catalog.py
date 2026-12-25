@@ -1,20 +1,20 @@
 """The ready-made catalog: specific activities (swimming, guitar, therapy...) that already have their recipe.
 
 A recipe doesn't draw anything: it names pieces that web/pieces.js knows how to draw. That makes it free, instant and offline.
+
+activities.json says how each one is drawn. languages/*.json say how people write it: every language is searched at once,
+because many people mix them ("meeting con el equipo").
 """
 import json
 from functools import lru_cache
 from pathlib import Path
 
-from classifier.model import clean
+from classifier.model import LANGUAGES, clean, group
 
 FOLDER = Path(__file__).parent
 
 # "comprar tenis" (buying sneakers) isn't tennis: if you are buying, paying or fixing something, the model decides.
-ANOTHER_THING = {
-    "comprar", "compra", "compras", "pagar", "pago", "vender", "regalo", "regalos", "recoger", "devolver", "lavar",
-    "cumple", "cumpleanos", "fiesta", "boda", "posada", "inscripcion", "cancelar", "renovar", "boletos",
-}
+ANOTHER_THING = group("another_thing")
 
 
 @lru_cache
@@ -23,20 +23,26 @@ def activities():
 
 
 @lru_cache
+def of_activity(what, name):
+    """What every language says about an activity. what: "activities" (its phrases), "alone" or "unless"."""
+    return tuple(w for language in LANGUAGES for w in language[what].get(name, ()))
+
+
+@lru_cache
 def phrases():
     """Every phrase with its activity, longest first: "tenis de mesa" wins over "tenis"."""
-    everything = [(tuple(clean(w)), a) for a in activities() for w in a["words"]]
+    everything = [(tuple(clean(w)), a) for a in activities() for w in of_activity("activities", a["id"])]
     return sorted(everything, key=lambda p: -len(p[0]))
 
 
 # What may go next to a word that only counts on its own: "comida" and "comida rápida", but not "comida con mi mamá".
-FILLERS = {"hoy", "manana", "la", "el", "mi", "hora", "de", "a", "tomar", "rapida", "rapido", "ligera", "temprano", "tarde", "solo"}
+FILLERS = group("fillers")
 
 
 def alone(words):
     """The activity of a title that is basically just that word, or None."""
     for a in activities():
-        for w in a.get("alone", ()):
+        for w in of_activity("alone", a["id"]):
             if w in words and set(words) <= FILLERS | {w}:
                 return a
     return None
@@ -52,7 +58,7 @@ def find(title):
     for phrase, activity in phrases():
         # a phrase that includes the word itself ("recoger paquete") still counts
         if f" {' '.join(phrase)} " in padded and not other - set(phrase):
-            if set(words) & set(activity.get("unless", ())):
+            if set(words) & set(of_activity("unless", activity["id"])):
                 return None  # "examen de sangre" is not a school exam: let the model decide
             return activity
     return None
@@ -65,12 +71,12 @@ def recipe(activity):
 
 @lru_cache
 def destinations():
-    """Cities and countries as people write them in Spanish. Sources: GeoNames and Unicode CLDR."""
+    """Cities and countries as people write them in each language. Sources: GeoNames and Unicode CLDR."""
     return set(json.loads((FOLDER / "destinations.json").read_text("utf-8")))
 
 
 # On their own they may be a person or a meal: "Sofía", "chile". Next to a trip word they do count.
-NOT_ALONE = {"sofia", "belen", "asia", "chile", "china", "cuba", "india", "roma", "wake", "cali", "bernal", "tequila", "disney"}
+NOT_ALONE = group("not_places")
 
 
 def destination(title):
@@ -90,17 +96,17 @@ def is_just_a_place(title):
 
 
 # What people write around the name of a class: "Clase de Cálculo II", "Álgebra lineal 5NM52 salón 204".
-BEFORE_A_CLASS = {"clase", "clases", "materia", "de"}
-AFTER_A_CLASS = {"clase", "online", "linea", "en", "virtual", "zoom", "meet", "teams", "salon", "aula", "grupo", "i", "ii", "iii", "iv", "v", "vi"}
+BEFORE_A_CLASS = group("before_a_class")
+AFTER_A_CLASS = group("after_a_class")
 # "junta de base de datos" is work, not school.
-NOT_A_CLASS = ANOTHER_THING | {"junta", "reunion", "cliente", "clientes", "call", "cita", "entrevista", "trabajo", "oficina"}
+NOT_A_CLASS = ANOTHER_THING | group("not_a_class")
 
 
 @lru_cache
 def subjects():
     """School subjects, and how many others start: "ingeniería de...", "introducción a..."."""
-    data = json.loads((FOLDER / "subjects.json").read_text("utf-8"))
-    return set(data["names"]), data["starts"]
+    names = {" ".join(clean(s)) for language in LANGUAGES for s in language["subjects"]}
+    return names, tuple(s for language in LANGUAGES for s in language["subject_starts"])
 
 
 def is_a_subject(title):
@@ -126,13 +132,7 @@ def mentions_a_subject(title):
 
 
 # When nothing else is sure, the calendar's name helps: whatever is in "Escuela" is probably a class.
-CALENDAR_HINTS = {
-    "School": {
-        "escuela", "clases", "clase", "universidad", "uni", "facultad", "prepa", "colegio", "materias", "semestre", "horario",
-        "school", "ipn", "upiicsa", "unam", "uam", "tec",
-    },
-    "Work": {"trabajo", "oficina", "chamba", "work", "job"},
-}
+CALENDAR_HINTS = {"School": group("school_calendars"), "Work": group("work_calendars")}
 
 
 def scene_of_calendar(name):

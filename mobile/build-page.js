@@ -13,15 +13,19 @@ function swap(from, to) {
 }
 
 const scripts = [...html.matchAll(/<script src="([\w-]+\.js)"><\/script>\s*/g)];
+const languages = fs.readdirSync(path.join(__dirname, '..', 'catalog', 'languages')).sort();
+const texts = fs.readdirSync(path.join(__dirname, '..', 'web', 'texts')).map((f) => f.replace('.json', ''));
 const code = [
   `const ACTIVITIES = ${json('..', 'catalog', 'activities.json')};`,
   `const DESTINATIONS = ${json('..', 'catalog', 'destinations.json')};`,
-  `const SUBJECTS = ${json('..', 'catalog', 'subjects.json')};`,
+  `const LANGUAGES = [${languages.map((f) => json('..', 'catalog', 'languages', f))}];`,
   `const MODEL = ${json('page', 'model.json')};`,
+  `const TEXTS = {${texts.map((l) => `${l}: ${json('..', 'web', 'texts', `${l}.json`)}`)}};`,
   read('page', 'brain.js'),
   read('page', 'phone.js'),
   ...scripts.map((s) => read('..', 'web', s[1])),
   read('page', 'lock.js'),
+  read('page', 'look.js'),
   read('page', 'widget.js'),
 ];
 if (!scripts.length || code.some((c) => c.includes('</script'))) throw new Error('build-page.js: check the scripts');

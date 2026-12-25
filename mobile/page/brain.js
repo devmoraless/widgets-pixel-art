@@ -1,6 +1,6 @@
 // The same decisions as the server (Python), so the phone doesn't need a computer.
 // tests/test_mobile.py checks that both give the same answers: if you change one, change the other.
-// It expects four globals that build-page.js puts on the page: ACTIVITIES, DESTINATIONS, SUBJECTS and MODEL.
+// It expects four globals that build-page.js puts on the page: ACTIVITIES, DESTINATIONS, LANGUAGES and MODEL.
 
 const brain = (() => {
   /* ---------- text: classifier/model.py ---------- */
@@ -9,13 +9,17 @@ const brain = (() => {
     for (const [emoji, word] of Object.entries(EMOJIS)) title = title.replaceAll(emoji, word);
     return title.toLowerCase();
   };
+  const TWO_LETTERS = { ß: 'ss', œ: 'oe', æ: 'ae', ø: 'o' };
   // 'Análisis de SANGRE!!' -> ['analisis', 'de', 'sangre']
   const clean = (title) =>
     withoutEmojis(title)
+      .replace(/[ßœæø]/g, (letter) => TWO_LETTERS[letter])
       .normalize('NFD')
       .replace(/\p{Mn}/gu, '')
       .match(/[a-z0-9]+/g) || [];
   const any = (words, set) => words.some((w) => set.has(w));
+  // Words that play the same part in every language: group('homework') has 'tarea', 'homework', 'devoirs'...
+  const group = (name) => new Set(LANGUAGES.flatMap((l) => l.groups[name] || []));
   const setOf = (text) => new Set(text.split(' '));
 
   /* ---------- the light model ---------- */
@@ -56,17 +60,19 @@ const brain = (() => {
   }
 
   /* ---------- the catalog: catalog/catalog.py ---------- */
-  const ANOTHER_THING = setOf(
-    'comprar compra compras pagar pago vender regalo regalos recoger devolver lavar cumple cumpleanos fiesta boda posada inscripcion cancelar renovar boletos',
-  );
-  const FILLERS = setOf('hoy manana la el mi hora de a tomar rapida rapido ligera temprano tarde solo');
-  const NOT_ALONE = setOf('sofia belen asia chile china cuba india roma wake cali bernal tequila disney');
+  const ANOTHER_THING = group('another_thing');
+  const FILLERS = group('fillers');
+  const NOT_ALONE = group('not_places');
+  // what: 'activities' (its phrases), 'alone' or 'unless'
+  const ofActivity = (what, id) => LANGUAGES.flatMap((l) => l[what][id] || []);
   const PLACE_NAMES = new Set(DESTINATIONS);
-  const PHRASES = ACTIVITIES.flatMap((a) => a.words.map((w) => [clean(w), a])).sort((p, q) => q[0].length - p[0].length);
+  const PHRASES = ACTIVITIES.flatMap((a) => ofActivity('activities', a.id).map((w) => [clean(w), a])).sort(
+    (p, q) => q[0].length - p[0].length,
+  );
 
   function alone(words) {
     for (const a of ACTIVITIES)
-      for (const w of a.alone || []) if (words.includes(w) && words.every((x) => x === w || FILLERS.has(x))) return a;
+      for (const w of ofActivity('alone', a.id)) if (words.includes(w) && words.every((x) => x === w || FILLERS.has(x))) return a;
     return null;
   }
   function find(title) {
@@ -77,7 +83,7 @@ const brain = (() => {
     const other = words.filter((w) => ANOTHER_THING.has(w));
     for (const [phrase, a] of PHRASES)
       if (padded.includes(` ${phrase.join(' ')} `) && other.every((w) => phrase.includes(w)))
-        return (a.unless || []).some((w) => words.includes(w)) ? null : a;
+        return ofActivity('unless', a.id).some((w) => words.includes(w)) ? null : a;
     return null;
   }
   const RECIPE = ['id', 'name', 'place', 'do', 'with', 'props', 'at', 'text', 'lasts', 'home'];
@@ -96,13 +102,11 @@ const brain = (() => {
     return name !== null && name === clean(title).join(' ') && !NOT_ALONE.has(name);
   };
 
-  const BEFORE_A_CLASS = setOf('clase clases materia de');
-  const AFTER_A_CLASS = setOf('clase online linea en virtual zoom meet teams salon aula grupo i ii iii iv v vi');
-  const NOT_A_CLASS = new Set([
-    ...ANOTHER_THING,
-    ...setOf('junta reunion cliente clientes call cita entrevista trabajo oficina'),
-  ]);
-  const SUBJECT_NAMES = new Set(SUBJECTS.names);
+  const BEFORE_A_CLASS = group('before_a_class');
+  const AFTER_A_CLASS = group('after_a_class');
+  const NOT_A_CLASS = new Set([...ANOTHER_THING, ...group('not_a_class')]);
+  const SUBJECT_NAMES = new Set(LANGUAGES.flatMap((l) => l.subjects.map((s) => clean(s).join(' '))));
+  const SUBJECT_STARTS = LANGUAGES.flatMap((l) => l.subject_starts);
   function isASubject(title) {
     const words = clean(title).filter((w) => !/\d/.test(w));
     while (BEFORE_A_CLASS.has(words[0])) words.shift();
@@ -112,22 +116,22 @@ const brain = (() => {
   function mentionsASubject(title) {
     const words = clean(title);
     if (any(words, NOT_A_CLASS)) return false;
-    if (SUBJECTS.starts.some((s) => words.join(' ').startsWith(s + ' '))) return true;
+    if (SUBJECT_STARTS.some((s) => words.join(' ').startsWith(s + ' '))) return true;
     for (let i = 0; i < words.length; i++)
       for (let j = i + 2; j <= words.length; j++) if (SUBJECT_NAMES.has(words.slice(i, j).join(' '))) return true;
     return false;
   }
-  const CALENDAR_HINTS = {
-    School: setOf(
-      'escuela clases clase universidad uni facultad prepa colegio materias semestre horario school ipn upiicsa unam uam tec',
-    ),
-    Work: setOf('trabajo oficina chamba work job'),
-  };
+  const CALENDAR_HINTS = { School: group('school_calendars'), Work: group('work_calendars') };
   const sceneOfCalendar = (name) => Object.keys(CALENDAR_HINTS).find((s) => any(clean(name || ''), CALENDAR_HINTS[s]));
 
   /* ---------- hours written in the title: server/hours.py ---------- */
-  const WITH_AM_PM = '\\b(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm)\\b';
-  const A_LAS = '\\ba las? (\\d{1,2})(?::(\\d{2}))?\\b';
+  const AT = '(?<![\\p{L}\\d_])(?:a las|a la|alle ore|at|às|as|um|gegen|alle|ore)';
+  const AT_OR_FRENCH = AT.replace('(?:', '(?:à|');
+  const END = '(?![\\p{L}\\d_])';
+  const START = '(?<![\\p{L}\\d_])';
+  const WITH_AM_PM = `${START}(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm|a\\.m\\.|p\\.m\\.)${END}`;
+  const WITH_UNIT = `${START}(\\d{1,2})(?:([h:.])(\\d{2})\\s*(?:h|uhr)?|\\s*uhr|h)${END}`;
+  const AFTER_AT = `${AT} (\\d{1,2})${END}`;
   // prettier-ignore
   const USUAL_HOUR = {
     Doctor: 11, Soccer: 18, 'Romantic date': 20, Home: 13, Party: 21, Birthday: 17, School: 9, Work: 10, Friends: 15,
@@ -135,16 +139,26 @@ const brain = (() => {
   };
   function findHour(title) {
     const t = title.toLowerCase();
-    let m = t.match(new RegExp(WITH_AM_PM));
+    let m = t.match(new RegExp(WITH_AM_PM, 'u'));
     const minutes = m && +(m[2] || 0);
-    if (m) return +m[1] <= 12 && minutes < 60 ? (+m[1] % 12) + (m[3] === 'pm' ? 12 : 0) + minutes / 60 : null;
-    m = t.match(new RegExp(A_LAS));
-    if (m && +m[1] < 24 && +(m[2] || 0) < 60) return (+m[1] >= 1 && +m[1] <= 7 ? +m[1] + 12 : +m[1]) + +(m[2] || 0) / 60;
+    if (m) return +m[1] <= 12 && minutes < 60 ? (+m[1] % 12) + (m[3][0] === 'p' ? 12 : 0) + minutes / 60 : null;
+    m = t.match(new RegExp(WITH_UNIT, 'u'));
+    if (m && +m[1] < 24 && +(m[3] || 0) < 60) {
+      const hour = +m[1];
+      const separator = m[2];
+      const saidAt = new RegExp(`${AT_OR_FRENCH} $`, 'u').test(t.slice(0, m.index));
+      if (saidAt || m[0].includes('uhr') || (separator && separator !== '.') || (!separator && hour >= 10)) {
+        const last = saidAt && separator === ':' ? 7 : 5;
+        return (hour >= 1 && hour <= last ? hour + 12 : hour) + +(m[3] || 0) / 60;
+      }
+    }
+    m = t.match(new RegExp(AFTER_AT, 'u'));
+    if (m && +m[1] < 24) return +m[1] >= 1 && +m[1] <= 7 ? +m[1] + 12 : +m[1];
     return null;
   }
   const removeHour = (title) =>
     title
-      .replace(new RegExp(`(\\ba las? )?${WITH_AM_PM}|${A_LAS}`, 'gi'), ' ')
+      .replace(new RegExp(`(?:${AT_OR_FRENCH} )?(?:${WITH_AM_PM}|${WITH_UNIT})|${AFTER_AT}`, 'giu'), ' ')
       .split(/\s+/)
       .filter(Boolean)
       .join(' ') || title;
@@ -154,20 +168,23 @@ const brain = (() => {
   const WILL_RAIN = 60;
   const COLD = 12;
   const HOT = 28;
-  const HOMEWORK = setOf('tarea tareas estudiar repasar');
-  const CHURCH = setOf('misa misas iglesia rosario rezo oracion novenario funeral velorio velacion entierro sepelio cremacion');
-  const ONLINE = setOf('zoom meet teams online linea virtual');
-  const OUTDOORS = setOf('correr corrida running trotar bici bicicleta caminar caminata parque rodada');
+  const HOMEWORK = group('homework');
+  const CHURCH = group('church');
+  const LAUNDRY = group('laundry');
+  const POSADA = group('posada');
+  const WEDDING = group('wedding');
+  const ONLINE = group('online');
+  const OUTDOORS = group('outdoors');
+  const VET = group('vet');
   const OPEN_AIR = setOf('field park mountain beach sea snow garden clouds');
-  const VET = setOf('vet veterinario veterinaria vacuna vacunas estetica');
   const niceHour = (q) => `${q % 12 || 12} ${q < 12 ? 'am' : 'pm'}`;
 
   function activity(scene, title) {
     const words = clean(title);
-    if (scene === 'Home' && any(words, setOf('ropa lavanderia tender lavadora'))) return 'Laundry';
+    if (scene === 'Home' && any(words, LAUNDRY)) return 'Laundry';
     if (scene === 'School' && any(words, HOMEWORK)) return 'Homework';
-    if (scene === 'Party' && any(words, setOf('posada posadas pinata'))) return 'Posada';
-    if (scene === 'Ceremony' && any(words, setOf('boda bodas'))) return 'Wedding';
+    if (scene === 'Party' && any(words, POSADA)) return 'Posada';
+    if (scene === 'Ceremony' && any(words, WEDDING)) return 'Wedding';
     if (scene === 'Ceremony' && any(words, CHURCH)) return 'Mass';
     return scene;
   }
@@ -193,7 +210,9 @@ const brain = (() => {
     Trip: ['around your trip', 'Leave extra time for traffic.', null],
     Concert: ['at the concert', "Take a raincoat: umbrellas aren't always allowed in.", 'Pack a raincoat.'],
   };
-  function makeNotice(scene, title, hour, weather, { end = null, start = 8, busy, place = null } = {}) {
+  // The English text with its values. web/texts.js has the one that translates
+  const english = (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  function makeNotice(scene, title, hour, weather, { end = null, start = 8, busy, place = null, say = english } = {}) {
     const words = clean(title);
     let what = activity(scene, title);
     if (any(words, ONLINE)) return null;
@@ -209,13 +228,14 @@ const brain = (() => {
 
     if (what === 'Laundry' && rain >= MIGHT_RAIN) {
       const other = bestHour(begins, weather, 3, { start, busy });
-      if (other === null) return `${rain}% chance of rain. It won't dry, better do it another day.`;
-      return `${rain}% chance of rain and it'll get soaked. Better hang it at ${niceHour(other)}.`;
+      if (other === null) return say("{rain}% chance of rain. It won't dry, better do it another day.", { rain });
+      const text = "{rain}% chance of rain and it'll get soaked. Better hang it at {hour}.";
+      return say(text, { rain, hour: niceHour(other) });
     }
     if (what === 'Romantic date') {
       const tips = [];
-      if (lowest <= COLD) tips.push(`It'll be cold, ${lowest}°. Take a jacket.`);
-      if (rain >= MIGHT_RAIN) tips.push(`${rain}% chance of rain: umbrella for two.`);
+      if (lowest <= COLD) tips.push(say("It'll be cold, {lowest}°. Take a jacket.", { lowest }));
+      if (rain >= MIGHT_RAIN) tips.push(say('{rain}% chance of rain: umbrella for two.', { rain }));
       return tips.join(' ') || null;
     }
     const walk = what === 'Pet' && !any(words, VET);
@@ -223,21 +243,24 @@ const brain = (() => {
     if ((walk || outside) && rain >= MIGHT_RAIN) {
       const length = ends - begins;
       const other = bestHour(begins, weather, length, { start, end: 21, busy, free: length });
-      const when = walk ? 'during the walk' : "while you're out there";
-      if (other !== null) return `${rain}% chance of rain ${when}. Better go at ${niceHour(other)}.`;
-      return `${rain}% chance of rain ${when}. ${walk ? 'Keep it short and take an umbrella.' : 'Have a plan B with a roof.'}`;
+      const when = say(walk ? 'during the walk' : "while you're out there");
+      if (other !== null)
+        return say('{rain}% chance of rain {when}. Better go at {hour}.', { rain, when, hour: niceHour(other) });
+      const advice = say(walk ? 'Keep it short and take an umbrella.' : 'Have a plan B with a roof.');
+      return say('{rain}% chance of rain {when}. {advice}', { rain, when, advice });
     }
     if (what in IF_IT_RAINS && rain >= MIGHT_RAIN) {
       const [when, certain, possible] = IF_IT_RAINS[what];
-      if (rain >= WILL_RAIN) return `${rain}% chance of rain ${when}. ${certain}`;
-      if (possible) return `It might rain ${when} (${rain}%). ${possible}`;
+      if (rain >= WILL_RAIN)
+        return say('{rain}% chance of rain {when}. {advice}', { rain, when: say(when), advice: say(certain) });
+      if (possible) return say('It might rain {when} ({rain}%). {advice}', { rain, when: say(when), advice: say(possible) });
     }
     if (highest >= HOT) {
-      if (walk) return `It'll be hot, ${highest}°. The pavement burns paws: stick to the shade and take water.`;
-      if (outside || what === 'Soccer') return `It'll be hot, ${highest}°. Take extra water.`;
+      if (walk) return say("It'll be hot, {highest}°. The pavement burns paws: stick to the shade and take water.", { highest });
+      if (outside || what === 'Soccer') return say("It'll be hot, {highest}°. Take extra water.", { highest });
     }
     if (lowest <= COLD && ['Party', 'Posada', 'Concert', 'Friends', 'Outdoors'].includes(what))
-      return `It'll be cold, ${lowest}°. Take a jacket.`;
+      return say("It'll be cold, {lowest}°. Take a jacket.", { lowest });
     return null;
   }
 
@@ -282,13 +305,13 @@ const brain = (() => {
       notice: makeNotice(r.scene, title, hour, weather, { end, place: found?.place, ...options }),
     };
   }
-  function day(events, weather, corrections, start = 8) {
+  function day(events, weather, corrections, { start = 8, say } = {}) {
     return events.map((e) => {
       const busy = new Set(); // hours when you already have another plan
       for (const o of events)
         if (o !== e && !o.all_day)
           for (let q = Math.floor(o.hour); q < Math.max(Math.floor(o.hour) + 1, Math.ceil(o.end)); q++) busy.add(q);
-      return prepare(e, weather, corrections, { start, busy });
+      return prepare(e, weather, corrections, { start, busy, say });
     });
   }
   // Made-up weather: the rain you picked falls around the event

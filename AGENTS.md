@@ -36,5 +36,6 @@ Read `docs/spec.md` before changing anything big.
 
 ## Style
 
-- Names, comments and texts in English. Event titles and their keywords stay in Spanish: that's what the model reads.
+- Names, comments and texts in English. Each new text of the app also goes in `web/texts/es.json`; `tests/test_texts.py` tells you if one is missing.
+- What people write in their calendar goes in `catalog/languages/`, never in the code.
 - Simple Python, short functions. JavaScript without libraries or build steps.

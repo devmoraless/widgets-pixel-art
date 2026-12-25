@@ -22,6 +22,7 @@ from classifier.train import MODEL_FILE
 from server import calendars, memory, weather
 from server.hours import event_hour, remove_hour
 from server.notices import activity, make_notice
+from server.texts import english, speaker
 
 logging.getLogger("httpx").setLevel(logging.WARNING)  # otherwise it would log the calendar's secret link
 
@@ -94,7 +95,7 @@ def pick_scene(title, calendar=None):
     return {"scene": IN_DOUBT, "confidence": confidence, "source": "doubt", "guess": scene}
 
 
-def prepare(title, hours, hour=None, end=None, all_day=False, start=8, busy=(), calendar=None):
+def prepare(title, hours, hour=None, end=None, all_day=False, start=8, busy=(), calendar=None, say=english):
     """Gives an event its scene, its drawing and its notice."""
     r = pick_scene(remove_hour(title), calendar)
     found = r.pop("activity", None)
@@ -108,34 +109,34 @@ def prepare(title, hours, hour=None, end=None, all_day=False, start=8, busy=(), 
         "drawing": "catalog" if found else DRAWINGS[activity(r["scene"], title)],
         "recipe": catalog.recipe(found) if found else None,
         "destination": catalog.destination(title) if r["scene"] == "Trip" else None,
-        "notice": make_notice(r["scene"], title, hour, hours, end, start, busy, place=found["place"] if found else None),
+        "notice": make_notice(r["scene"], title, hour, hours, end, start, busy, place=found["place"] if found else None, say=say),
     }
 
 
 @app.get("/api/today")
-def today():
+def today(lang: str = "en"):
     now = datetime.now(calendars.ZONE)
-    return build_day(now.date(), "today", start=now.hour + 1)  # doesn't suggest hours that are gone
+    return build_day(now.date(), "today", speaker(lang), start=now.hour + 1)  # doesn't suggest hours that are gone
 
 
 @app.get("/api/tomorrow")
-def tomorrow():
+def tomorrow(lang: str = "en"):
     """The same for tomorrow: a notice is more useful the night before."""
-    return build_day(calendars.today() + timedelta(days=1), "tomorrow") | {"now": None}
+    return build_day(calendars.today() + timedelta(days=1), "tomorrow", speaker(lang)) | {"now": None}
 
 
-def build_day(date, which, start=8):
+def build_day(date, which, say, start=8):
     """Your real day. If the weather or a calendar fails, the rest still works and it says what was missing."""
     problems, forecast = [], {"now": None, "today": [], "tomorrow": []}
     try:
         forecast = weather.real()
     except (httpx.HTTPError, KeyError, ValueError):
-        problems.append("I couldn't get the weather. I'll try again in a few minutes.")
+        problems.append(say("I couldn't get the weather. I'll try again in a few minutes."))
     found, connected = calendars.read_all(date)
-    problems += [f"{c['name']}: {c['problem']}" for c in connected if c["problem"]]
+    problems += [f"{c['name']}: {say(c['problem'])}" for c in connected if c["problem"]]
     return {
         "calendars": connected,
-        "events": [prepare(hours=forecast[which], start=start, busy=busy_hours(found, skip=e), **e) for e in found],
+        "events": [prepare(hours=forecast[which], start=start, busy=busy_hours(found, skip=e), say=say, **e) for e in found],
         "weather": forecast[which],
         "now": forecast["now"],
         "problems": problems,
@@ -152,12 +153,12 @@ def busy_hours(events, skip):
 
 # POST instead of GET so the title, which may be private, isn't written in the address.
 @app.post("/api/try")
-def try_plan(p: Trial):
+def try_plan(p: Trial, lang: str = "en"):
     """A made-up event with made-up weather, to play with the combinations."""
     # the scene doesn't depend on the weather, so first get the hour and then simulate the rain there
     hour = prepare(p.title, [])["hour"]
     hours = weather.simulate(int(hour), p.rain, p.temperature)
-    return {"events": [prepare(p.title, hours)], "weather": hours, "now": None, "problems": []}
+    return {"events": [prepare(p.title, hours, say=speaker(lang))], "weather": hours, "now": None, "problems": []}
 
 
 @app.post("/api/calendars")

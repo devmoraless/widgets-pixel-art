@@ -1,24 +1,23 @@
 /* ---------- palettes by hour ---------- */
 const P = {
-  night: { m: ['#080f22', '#11203f', '#1e3a63', '#3a5f8a', '#7d9ab0', '#f8e6b0'], bg: '#1a3050', t: 0.42, l: 0.8 },
-  dawn: { m: ['#232c47', '#7c3553', '#b9475a', '#e27a6b', '#f3b18d', '#fde9c4'], bg: '#f3c6ab', t: 0.25, l: 1 },
-  green: { m: ['#173a45', '#2c6765', '#4c957a', '#94ba8c', '#f0c79a', '#fdf0cf'], bg: '#f2dcb6', t: 0.2, l: 1 },
-  blue: { m: ['#123a4a', '#17587b', '#1d7ca6', '#5cadbd', '#abdccf', '#fbf6e2'], bg: '#dfe6c8', t: 0.15, l: 1 },
-  rain: { m: ['#13222a', '#293f46', '#466065', '#76908c', '#a9bbaf', '#ecebd2'], bg: '#94a79b', t: 0.4, l: 0.9 },
-  sunset: { m: ['#2a1420', '#6b1c2b', '#a42b2f', '#dc672f', '#f2aa4b', '#fde3a0'], bg: '#eeb568', t: 0.25, l: 1 },
+  night: { m: ['#0a1030', '#1a2660', '#2f479b', '#5a7fd0', '#9cc0ea', '#ffedb0'], t: 0.19, l: 0.95 },
+  dawn: { m: ['#2a2558', '#8a3570', '#e0527a', '#ff8b74', '#ffc498', '#fff0cf'], t: 0.11, l: 1 },
+  green: { m: ['#0f3f52', '#1b7a74', '#39ad82', '#93d488', '#ffd38f', '#fff5d2'], t: 0.09, l: 1 },
+  blue: { m: ['#0c3558', '#0f63a6', '#1e97dc', '#5cc6ee', '#b0ecee', '#fffbe6'], t: 0.07, l: 1 },
+  rain: { m: ['#0c222e', '#22424c', '#40666d', '#739993', '#acc6b4', '#f8f7d2'], t: 0.18, l: 0.95 },
+  sunset: { m: ['#2b0f33', '#7a1f52', '#d13b4a', '#fb7a3c', '#ffc04d', '#fff0b8'], t: 0.11, l: 1 },
 };
 const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 for (const p of Object.values(P)) {
   p.m = p.m.map(hex);
-  p.bg = hex(p.bg);
 }
 // extra ramps: 1 red, 2 skin, 3 yellow, 4 green, and 5 water and snow, which has six tones like the palettes
 const EX = [
-  ['#5c1626', '#a32838', '#dd4a45', '#f79a7e'],
-  ['#6b3a2e', '#b56f4c', '#e3a273', '#f7c79a'],
-  ['#7a4a16', '#c98420', '#f4b73a', '#ffe08a'],
-  ['#143f2c', '#2f7d46', '#63b557', '#b9dd84'],
-  ['#123a4a', '#17587b', '#2489b4', '#6bbccb', '#b5e2da', '#fbf6e2'],
+  ['#690f24', '#bd1e33', '#ff413b', '#ff9a76'],
+  ['#773728', '#c96f41', '#f9a569', '#ffce93'],
+  ['#874906', '#e08705', '#ffbe1c', '#ffea7b'],
+  ['#0c432b', '#238841', '#5bc54b', '#bdec79'],
+  ['#093d51', '#0a5e8b', '#1194cc', '#61c9dd', '#b6f0e5', '#ffffe8'],
 ].map((r) => r.map(hex));
 const KEY = [
   [6, 'night'],
@@ -34,7 +33,7 @@ const KEY = [
   [18.9, 'night'],
   [24, 'night'],
 ];
-let ramp, bgc;
+let ramp;
 // rain goes from 0 to 1 and fades the hour's palette toward gray
 // light: true in rooms with the lights on, so people don't look dim at night
 function setPal(h, inv, rain, night, light) {
@@ -53,7 +52,6 @@ function setPal(h, inv, rain, night, light) {
     tt = Math.min(tt, 0.18);
     l = Math.max(l, 0.95);
   }
-  bgc = m3(m3(a.bg, b.bg, t), g.bg, w);
   let R = [
     m,
     ...EX.map((r) =>
@@ -69,11 +67,10 @@ function setPal(h, inv, rain, night, light) {
   if (inv) R = R.map((r) => [...r].reverse());
   ramp = R.map((r) => r.map((c) => ((255 << 24) | (c[2] << 16) | (c[1] << 8) | c[0]) >>> 0));
   const css = (c) => `rgb(${c.map(Math.round)})`,
-    s = document.documentElement.style,
-    nt = bgc[0] + bgc[1] + bgc[2] < 330;
-  s.setProperty('--bg', css(bgc));
-  s.setProperty('--btn', css(nt ? m[0] : m[5]));
-  s.setProperty('--dark', css(nt ? m[5] : m[0]));
+    s = document.documentElement.style;
+  // the page takes the darkest tone, the same as the day bar, and the texts the lightest
+  s.setProperty('--ink', css(m[0]));
+  s.setProperty('--paper', css(m[5]));
   $('card').style.setProperty('--dark', css(m[0]));
   $('card').style.setProperty('--light', css(inv ? m[0] : m[5]));
 }

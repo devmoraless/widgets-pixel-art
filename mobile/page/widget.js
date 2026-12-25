@@ -34,8 +34,9 @@
   }
 
   // Borrows the page's canvas for a moment. It all happens before the screen refreshes, so nobody sees it.
-  function snapshot(day, dayParts, q, isNow) {
-    const page = { data, parts, h, T, live, trying, tomorrow, selected, dissolve, paintedScene, paintTime };
+  function snapshot(day, dayParts, q, isNow, days) {
+    const page = { data, parts, h, T, live, trying, tomorrow, selected, dissolve, paintedScene, paintTime, ahead };
+    ahead = days;
     data = day;
     parts = dayParts;
     h = q;
@@ -64,7 +65,7 @@
         },
       };
     } finally {
-      ({ data, parts, h, T, live, trying, tomorrow, selected, dissolve, paintedScene, paintTime } = page);
+      ({ data, parts, h, T, live, trying, tomorrow, selected, dissolve, paintedScene, paintTime, ahead } = page);
       paint();
     }
   }
@@ -75,7 +76,7 @@
     if (next.all_day) return { plan: next.title, when: '' };
     return {
       plan: next.title,
-      when: s.id === 'event' ? `until ${clockText(Math.min(endOf(next), 23.98))}` : clockText(next.hour),
+      when: s.id === 'event' ? t('until {hour}', { hour: clockText(Math.min(endOf(next), 23.98)) }) : clockText(next.hour),
     };
   }
   const hex = (color) =>
@@ -116,7 +117,7 @@
       const batch = Date.now();
       const entries = [];
       for (const m of moments) {
-        const { pictures, texts } = snapshot(days[m.day], m.day ? next : today, m.q, !!m.now);
+        const { pictures, texts } = snapshot(days[m.day], m.day ? next : today, m.q, !!m.now, m.day);
         const date = new Date(midnight);
         date.setDate(date.getDate() + m.day);
         date.setMinutes(m.midnight ? 0 : Math.round(m.q * 60));

@@ -324,7 +324,13 @@ const lock = (() => {
   const sheet = document.createElement('canvas');
   const pen = sheet.getContext('2d');
 
-  function picture(part, T) {
+  // For the list in the app: the same drawing with its midday colors
+  function daylight(k, v) {
+    const colors = k ? EX[k - 1] : P.blue.m;
+    return colors[Math.max(0, Math.min(colors.length - 1, Math.round(k && colors.length < 6 ? v - 0.6 : v)))];
+  }
+
+  function picture(part, T, { color = false, wide = WIDE } = {}) {
     const recipe = part.id === 'event' && part.event.recipe;
     const pose = recipe ? null : POSES[part.id === 'event' ? part.event.drawing : part.id] || POSES.normal;
     // paints on an empty canvas and remembers where you are
@@ -357,10 +363,10 @@ const lock = (() => {
       return [Math.min(...xs), Math.min(...ys), Math.max(...xs) + 1, Math.max(...ys) + 1];
     };
     let [x0, y0, x1, y1] = edges(spots);
-    if (x1 - x0 > WIDE) {
-      const at = you ? you.x - (you.d < 0 ? WIDE * 0.7 : WIDE * 0.3) : (x0 + x1 - WIDE) / 2;
-      x0 = Math.round(cl(at, x0, x1 - WIDE));
-      x1 = x0 + WIDE;
+    if (x1 - x0 > wide) {
+      const at = you ? you.x - (you.d < 0 ? wide * 0.7 : wide * 0.3) : (x0 + x1 - wide) / 2;
+      x0 = Math.round(cl(at, x0, x1 - wide));
+      x1 = x0 + wide;
     }
     const tall = recipe?.do === 'bath' ? 54 : TALL;
     if (y1 - y0 > tall) {
@@ -389,8 +395,11 @@ const lock = (() => {
       for (let x = x0; x < x1; x++) {
         if (!ink(x, y)) continue;
         const i = y * W + x;
-        const tone = Math.round(255 * cl(mV[i] / 5 + (mK[i] === 2 ? 0.45 : 0.2))); // Apple asks for light, opaque grays
-        pen.fillStyle = `rgb(${tone},${tone},${tone})`;
+        if (color) pen.fillStyle = `rgb(${daylight(mK[i], mV[i])})`;
+        else {
+          const tone = Math.round(255 * cl(mV[i] / 5 + (mK[i] === 2 ? 0.45 : 0.2))); // Apple asks for light, opaque grays
+          pen.fillStyle = `rgb(${tone},${tone},${tone})`;
+        }
         pen.fillRect((x - x0) * scale, (y - y0) * scale, scale, scale);
       }
     return sheet.toDataURL('image/png').split(',')[1];

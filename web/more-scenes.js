@@ -226,22 +226,8 @@ function family(s, T) {
   frame(44, 60, 18, 20, 3.4, 0);
   disc(27, 66, 5, 2, 3);
   disc(53, 70, 4, 1.4);
-  if (new Date().getMonth() === 11) {
-    // there is a Christmas tree in December
-    cut(() => {
-      rect(210, 168, 6, 14, 1.4, 3);
-      for (let j = 0; j < 66; j++) {
-        const w = 3 + (j % 22) * 0.7 + j * 0.16;
-        rect(213 - w, 104 + j, w * 2, 1, j % 22 > 17 ? 1 : 1.7, 4);
-      }
-      spr(['..e..', '.eee.', 'eeeee', '.eee.', '.e.e.'], 211, 97, { e: [3, 3] });
-    });
-    for (let i = 0; i < 16; i++) {
-      const j = 8 + i * 3.6;
-      const w = (3 + (j % 22) * 0.7 + j * 0.16) * 0.8;
-      if (Math.sin(T * 3 + i * 2) > -0.4) rect(213 + Math.sin(i * 2.4) * w, 104 + j, 2, 2, 3, 1 + (i % 2) * 2);
-    }
-  } else plant(214, 182, 1.6);
+  if (s.christmas?.tree) christmasTree(213, 182, 72, T, s.n);
+  else plant(214, 182, 1.6);
   const relative = (i, o) => guy({ ...o, T: T + i * 1.3, pose: 'sit', leg: 1.4, seed: i * 0.27 });
   relative(1, { x: 92, y: 157, d: 1, hair: 0.7, tv: 3.4, tk: 0 });
   relative(2, { x: 145, y: 157, d: -1, hair: 1.6, bun: 1, tv: 2.2, tk: 4 });

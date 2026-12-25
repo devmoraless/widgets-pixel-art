@@ -98,9 +98,9 @@ function guy(o) {
         a = Math.round(Math.max(0, -c) * 3),
         b = Math.round(Math.max(0, c) * 3);
       rect(x - 4 - s * 0.6, hip, 4, lh - 2 - a, leg - 0.6);
-      rect(x - 4 - s, y - 3 - a, 6, 3, 3.6);
+      rect(x - 4 - s, y - 3 - a, 6, 3, o.shoe ?? 3.6);
       rect(x + 1 + s * 0.6, hip, 4, lh - 2 - b, leg);
-      rect(x + 1 + s, y - 3 - b, 6, 3, 4.5);
+      rect(x + 1 + s, y - 3 - b, 6, 3, o.shoe ?? 4.5);
     }
     rect(x - 5, by, 11, bh, (i, j) => tv - (i < 2 ? 0.8 : 0) - (j > bh - 2 ? 0.7 : 0), tk);
     px(x - 5, by, -9);

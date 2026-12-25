@@ -4,23 +4,19 @@ Principle: only speak up when it helps, and give the probability without promisi
 """
 from math import ceil
 
-from classifier.model import clean
+from classifier.model import clean, group
+from server.texts import english
 
 MIGHT_RAIN = 30  # below this: no notice
 WILL_RAIN = 60  # from here on: almost certain
 COLD = 12  # °C
 HOT = 28
 
-# Words found in Spanish titles. Things done from home need no notice, and running isn't the same as the gym.
-HOMEWORK = {"tarea", "tareas", "estudiar", "repasar"}
-CHURCH = {
-    "misa", "misas", "iglesia", "rosario", "rezo", "oracion", "novenario",
-    "funeral", "velorio", "velacion", "entierro", "sepelio", "cremacion",
-}
-ONLINE = {"zoom", "meet", "teams", "online", "linea", "virtual"}
-OUTDOORS = {"correr", "corrida", "running", "trotar", "bici", "bicicleta", "caminar", "caminata", "parque", "rodada"}
+# Words from the title, in any language. Things done from home need no notice, and running isn't the same as the gym.
+HOMEWORK, CHURCH, LAUNDRY = group("homework"), group("church"), group("laundry")
+POSADA, WEDDING, ONLINE = group("posada"), group("wedding"), group("online")
+OUTDOORS, VET = group("outdoors"), group("vet")
 OPEN_AIR = {"field", "park", "mountain", "beach", "sea", "snow", "garden", "clouds"}  # places from web/pieces.js
-VET = {"vet", "veterinario", "veterinaria", "vacuna", "vacunas", "estetica"}
 
 
 def nice_hour(h):
@@ -31,14 +27,14 @@ def nice_hour(h):
 def activity(scene, title):
     """Almost always the scene itself. Laundry, homework, posada, wedding and mass are special cases."""
     words = set(clean(title))
-    if scene == "Home" and words & {"ropa", "lavanderia", "tender", "lavadora"}:
+    if scene == "Home" and words & LAUNDRY:
         return "Laundry"
     if scene == "School" and words & HOMEWORK:  # done at home: no commute, no umbrella
         return "Homework"
-    if scene == "Party" and words & {"posada", "posadas", "pinata"}:
+    if scene == "Party" and words & POSADA:
         return "Posada"
     # a wedding isn't drawn like a mass or a funeral
-    if scene == "Ceremony" and words & {"boda", "bodas"}:
+    if scene == "Ceremony" and words & WEDDING:
         return "Wedding"
     # masses and farewells go in a quiet church, not in the hall with balloons
     if scene == "Ceremony" and words & CHURCH:
@@ -75,11 +71,12 @@ IF_IT_RAINS = {
 }
 
 
-def make_notice(scene, title, hour, weather, end=None, start=8, busy=(), place=None):
+def make_notice(scene, title, hour, weather, end=None, start=8, busy=(), place=None, say=english):
     """weather: list of {"hour": 18, "rain": 70, "temperature": 16}. Returns a text or None.
 
     It looks at the worst hour of the event; if there's no end time, it assumes 2 hours.
     "place" comes from the catalog: it tells us for sure if the activity is outdoors.
+    "say" translates: say("It'll be hot, {highest}°. Take extra water.", highest=30).
     """
     words = set(clean(title))
     what = activity(scene, title)
@@ -100,15 +97,15 @@ def make_notice(scene, title, hour, weather, end=None, start=8, busy=(), place=N
     if what == "Laundry" and rain >= MIGHT_RAIN:
         other = best_hour(begins, weather, dry_hours=3, start=start, busy=busy)  # how long it takes to dry
         if other is None:
-            return f"{rain}% chance of rain. It won't dry, better do it another day."
-        return f"{rain}% chance of rain and it'll get soaked. Better hang it at {nice_hour(other)}."
+            return say("{rain}% chance of rain. It won't dry, better do it another day.", rain=rain)
+        return say("{rain}% chance of rain and it'll get soaked. Better hang it at {hour}.", rain=rain, hour=nice_hour(other))
 
     if what == "Romantic date":
         tips = []
         if lowest <= COLD:
-            tips.append(f"It'll be cold, {lowest}°. Take a jacket.")
+            tips.append(say("It'll be cold, {lowest}°. Take a jacket.", lowest=lowest))
         if rain >= MIGHT_RAIN:
-            tips.append(f"{rain}% chance of rain: umbrella for two.")
+            tips.append(say("{rain}% chance of rain: umbrella for two.", rain=rain))
         return " ".join(tips) or None
 
     walk = what == "Pet" and not words & VET
@@ -116,23 +113,24 @@ def make_notice(scene, title, hour, weather, end=None, start=8, busy=(), place=N
     if (walk or outside) and rain >= MIGHT_RAIN:
         length = ends - begins
         other = best_hour(begins, weather, length, start, end=21, busy=busy, free_hours=length)
-        when = "during the walk" if walk else "while you're out there"
+        when = say("during the walk" if walk else "while you're out there")
         if other is not None:
-            return f"{rain}% chance of rain {when}. Better go at {nice_hour(other)}."
-        return f"{rain}% chance of rain {when}. " + ("Keep it short and take an umbrella." if walk else "Have a plan B with a roof.")
+            return say("{rain}% chance of rain {when}. Better go at {hour}.", rain=rain, when=when, hour=nice_hour(other))
+        advice = say("Keep it short and take an umbrella." if walk else "Have a plan B with a roof.")
+        return say("{rain}% chance of rain {when}. {advice}", rain=rain, when=when, advice=advice)
 
     if what in IF_IT_RAINS and rain >= MIGHT_RAIN:
         when, certain, possible = IF_IT_RAINS[what]
         if rain >= WILL_RAIN:
-            return f"{rain}% chance of rain {when}. {certain}"
+            return say("{rain}% chance of rain {when}. {advice}", rain=rain, when=say(when), advice=say(certain))
         if possible:
-            return f"It might rain {when} ({rain}%). {possible}"
+            return say("It might rain {when} ({rain}%). {advice}", rain=rain, when=say(when), advice=say(possible))
 
     if highest >= HOT:
         if walk:
-            return f"It'll be hot, {highest}°. The pavement burns paws: stick to the shade and take water."
+            return say("It'll be hot, {highest}°. The pavement burns paws: stick to the shade and take water.", highest=highest)
         if outside or what == "Soccer":
-            return f"It'll be hot, {highest}°. Take extra water."
+            return say("It'll be hot, {highest}°. Take extra water.", highest=highest)
     if lowest <= COLD and what in {"Party", "Posada", "Concert", "Friends", "Outdoors"}:
-        return f"It'll be cold, {lowest}°. Take a jacket."
+        return say("It'll be cold, {lowest}°. Take a jacket.", lowest=lowest)
     return None
