@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AppState, Linking, Settings, StyleSheet, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
-import { readDay, saveCorrections } from './day';
+import { readDay, saveCorrections, saveLook } from './day';
 import page from './page.html.js';
 import { savePictures, showDays } from './widget';
 
@@ -37,6 +37,7 @@ export default function App() {
   async function answerTo(what, payload) {
     if (what === 'day') return readDay(payload);
     if (what === 'save') await saveCorrections(payload);
+    if (what === 'look') await saveLook(payload);
     if (what === 'settings') await Linking.openSettings();
     if (what === 'bar') setBar(payload);
     if (what === 'picture') return savePictures(payload);

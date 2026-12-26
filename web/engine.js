@@ -16,7 +16,9 @@ const mV = new Float32Array(N),
 let V = mV,
   K = mK,
   clip = [0, 0, W, H],
-  flip = null;
+  flip = null,
+  turned = null, // [x, y]: draws lying down, with the head to the left
+  skinRamp = 2; // the ramp that skin takes: look.js changes it while it draws you
 const B = [
   0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3,
   35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21,
@@ -34,11 +36,12 @@ const mix = (a, b, t) => a + (b - a) * t,
 function px(x, y, v, k = 0) {
   x = Math.round(x);
   y = Math.round(y);
+  if (turned) [x, y] = [turned[0] + y, turned[1] + 15 - x];
   if (flip !== null) x = 2 * flip - x;
   if (x < clip[0] || y < clip[1] || x >= clip[2] || y >= clip[3]) return;
   const i = y * W + x;
   V[i] = v;
-  K[i] = k;
+  K[i] = k === 2 ? skinRamp : k;
 }
 function rect(x, y, w, h, v, k = 0) {
   x = Math.round(x);

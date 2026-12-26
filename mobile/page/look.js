@@ -38,6 +38,7 @@
     if (!drawings.has(key)) drawings.set(key, lock.picture({ id: 'event', event: e }, 3, { color: true, wide: 60 }));
     return drawings.get(key);
   }
+  addEventListener('look', () => drawings.clear(), { capture: true }); // you changed clothes
   addEventListener('plans', () => {
     [...$('list').children].forEach((li, i) => {
       const e = data.events[i];

@@ -5,6 +5,7 @@ import * as Calendar from 'expo-calendar';
 const CDMX = { latitude: 19.427, longitude: -99.168 }; // the Angel of Independence
 const CACHE_MS = 10 * 60 * 1000;
 const CORRECTIONS = 'corrections';
+const LOOK = 'look';
 
 export async function readDay(which) {
   const problems = [];
@@ -22,7 +23,14 @@ export async function readDay(which) {
   } catch {
     problems.push("I couldn't get the weather. I'll try again in a few minutes.");
   }
-  return { ...calendar, weather: forecast[which], now: forecast.now, problems, corrections: await readCorrections() };
+  return {
+    ...calendar,
+    weather: forecast[which],
+    now: forecast.now,
+    problems,
+    corrections: await read(CORRECTIONS, {}),
+    look: await read(LOOK, null),
+  };
 }
 
 /* ---------- calendar: read-only, and it never leaves the phone ---------- */
@@ -100,11 +108,12 @@ export function weatherOf({ hourly, current }) {
 }
 
 /* ---------- what you taught it, saved on the phone ---------- */
-async function readCorrections() {
+async function read(key, otherwise) {
   try {
-    return JSON.parse(await AsyncStorage.getItem(CORRECTIONS)) || {};
+    return JSON.parse(await AsyncStorage.getItem(key)) || otherwise;
   } catch {
-    return {};
+    return otherwise;
   }
 }
 export const saveCorrections = (all) => AsyncStorage.setItem(CORRECTIONS, JSON.stringify(all));
+export const saveLook = (look) => AsyncStorage.setItem(LOOK, JSON.stringify(look)); // what you chose in the closet

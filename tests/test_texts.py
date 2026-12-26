@@ -16,7 +16,7 @@ from server.weather import simulate
 ROOT = Path(__file__).parent.parent
 FILES = sorted((ROOT / "web" / "texts").glob("*.json"))
 SOURCES = "\n".join((ROOT / f).read_text("utf-8") for f in (
-    "web/app.js", "web/day.js", "web/index.html", "mobile/page/brain.js", "mobile/page/phone.js", "mobile/page/widget.js",
+    "web/app.js", "web/day.js", "web/closet.js", "web/index.html", "mobile/page/brain.js", "mobile/page/phone.js", "mobile/page/widget.js",
     "mobile/day.js", "server/main.py", "server/calendars.py", "server/notices.py", "catalog/activities.json"))
 HIDDEN = {"Laundry", "Homework", "Posada", "Mass", "Wedding"}  # they only pick the drawing: nobody reads them
 NAMES = {"Open-Meteo.com"}  # not translated
@@ -46,9 +46,9 @@ def needed():
     said |= {a[k] for a in activities() for k in ("name", "text")} | set(DRAWINGS) - HIDDEN
     said |= {t for row in notices.IF_IT_RAINS.values() for t in row if t}
     quoted = r"""(?:'([^'\n]+)'|"([^"\n]+)")"""
-    for file in ("web/app.js", "web/day.js", "mobile/page/phone.js", "mobile/page/widget.js", "mobile/day.js", "server/calendars.py", "server/notices.py"):
+    for file in ("web/app.js", "web/day.js", "web/closet.js", "mobile/page/phone.js", "mobile/page/widget.js", "mobile/day.js", "server/calendars.py", "server/notices.py"):
         code = (ROOT / file).read_text("utf-8")
-        for before in (r"(?<![\w.$])t\(\s*", r"\bsay\(\s*", r"text: ", r"\(\) => ", r"problems\.push\(", r"CalendarError\("):
+        for before in (r"(?<![\w.$])t\(\s*", r"\bsay\(\s*", r"text: ", r"name: ", r"\(\) => ", r"problems\.push\(", r"CalendarError\("):
             said |= {a or b for a, b in re.findall(before + quoted, code)}
     return said
 

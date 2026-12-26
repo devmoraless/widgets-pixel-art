@@ -32,6 +32,8 @@ const OLD_HEAD = [
   '.....SSSSSS.....',
 ];
 function head(x, y, o) {
+  const look = o.look || (o.hair === undefined && LOOK);
+  if (look) return lookHead(x, y, { ...o, look });
   const bl = (o.T * 0.37 + (o.seed || 0)) % 1 < 0.045 || o.sleep,
     h = o.hair ?? 0.9,
     m = { h: [h], H: [h + 1.1], s: [2, 2], S: [1.2, 2], e: bl ? [1.2, 2] : [0], c: [2.2, 1], m: [1, 1], g: [0.6] };
@@ -51,6 +53,11 @@ function patrol(T, a, b, v) {
 
 /* o: x,y feet · d direction · pose stand|walk|sit · hold cup|book|lolly|umb|taco|flowers|up · hands, legs: free positions · gear(x, by, hy): what they carry · height: how far the arms stretch when raised */
 function guy(o) {
+  if (LOOK && o.hair === undefined && !o.look) o = dressed(o); // it's you
+  if (o.look) return inSkin(o.look, () => paintGuy(o));
+  paintGuy(o);
+}
+function paintGuy(o) {
   flip = o.d < 0 ? o.x : null;
   const T = o.T,
     x = o.x,
@@ -69,7 +76,7 @@ function guy(o) {
   cut(() => {
     if (o.hold == 'umb') {
       const ux = x + 7,
-        uy = hy - 14;
+        uy = hy - 14 - (o.lift || 0);
       line(ux, uy + 4, ux, by + 7, 1.2);
       for (let i = -17; i <= 17; i++) {
         const t = Math.round(11 - Math.sqrt(1 - (i / 18) ** 2) * 11);
@@ -105,6 +112,7 @@ function guy(o) {
     rect(x - 5, by, 11, bh, (i, j) => tv - (i < 2 ? 0.8 : 0) - (j > bh - 2 ? 0.7 : 0), tk);
     px(x - 5, by, -9);
     px(x + 5, by, -9);
+    o.under?.(x, by, hy);
     if (o.coat) {
       rect(x - 6, by + 3, 13, bh + 4, (i, j) => (i < 3 ? 3.6 : i == 8 ? 3.2 : 5));
       rect(x + 1, by, 4, 6, 2.4);
@@ -119,8 +127,8 @@ function guy(o) {
   });
   cut(
     () => {
-      const av = o.coat ? 4.6 : tv + 0.35,
-        ak = o.coat ? 0 : tk;
+      const av = o.coat ? 4.6 : o.sleeve ? o.sleeve[0] : tv + 0.35,
+        ak = o.coat ? 0 : o.sleeve ? o.sleeve[1] : tk;
       const arm = (ax, ay) => {
         line(x - 1, by + 3, ax, ay, av, ak, 3);
         line(x - 1, by + 4, ax, ay + 1, av, ak, 3);
@@ -180,6 +188,16 @@ function guy(o) {
         arm(x + 5, by + 4 + u);
         disc(x + 10, by + 3 + u, 4, (i, j) => (j < 0 ? 2.8 : 2), 3, 0.7);
         rect(x + 7, by + u, 7, 1, 2, 1);
+      } else if (o.side) {
+        // both arms hanging at the sides
+        const s = walk ? Math.round(Math.sin(T * 6) * 3) : 0;
+        for (const [q, m] of [
+          [-8, -s],
+          [6, s],
+        ]) {
+          line(x + q, by + 2, x + q + m, by + 8, av - (q < 0 ? 0.7 : 0), ak, 3);
+          rect(x + q + m, by + 9, 3, 3, 2.2, 2);
+        }
       } else if (walk) {
         const s = Math.round(Math.sin(T * 6) * 3);
         arm(x - 1 - s, by + 8);

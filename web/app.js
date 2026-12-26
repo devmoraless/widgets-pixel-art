@@ -379,6 +379,7 @@ function loop(t) {
   const d = Math.min(0.1, (t - before) / 1000);
   before = t;
   if (!calm) T += d;
+  if (closet.isOpen) return closet.paint(t / 1000);
   if (dissolve < 1) dissolve = Math.min(1, dissolve + d / 0.4);
   if (live && realHour() !== h) setHour(realHour());
   if (playing) {
@@ -514,6 +515,10 @@ $('axis').innerHTML = [
 ]
   .map(([q, l]) => `<span style="left:${xOfHour(q) / 2.4}%">${l}</span>`)
   .join('');
+addEventListener('look', () => {
+  render();
+  dirty = true;
+});
 textsReady
   .then(() => api('/api/scenes'))
   .then((list) => list.map((x) => new Option(t(x), x)).sort((a, b) => a.text.localeCompare(b.text)))

@@ -316,6 +316,7 @@ const lock = (() => {
         );
     },
   };
+  const isSkin = (k) => k === 2 || (LOOK && k === RAMP[LOOK.skin]);
   let you = null; // the last time you were drawn
 
   // The biggest piece of canvas that fits in the widget (it is about 160 x 54 points above the text)
@@ -397,7 +398,7 @@ const lock = (() => {
         const i = y * W + x;
         if (color) pen.fillStyle = `rgb(${daylight(mK[i], mV[i])})`;
         else {
-          const tone = Math.round(255 * cl(mV[i] / 5 + (mK[i] === 2 ? 0.45 : 0.2))); // Apple asks for light, opaque grays
+          const tone = Math.round(255 * cl(mV[i] / 5 + (isSkin(mK[i]) ? 0.45 : 0.2))); // Apple asks for light, opaque grays
           pen.fillStyle = `rgb(${tone},${tone},${tone})`;
         }
         pen.fillRect((x - x0) * scale, (y - y0) * scale, scale, scale);

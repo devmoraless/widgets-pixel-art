@@ -25,7 +25,7 @@ function notes(x, y, T, n = 3) {
 }
 function headAt(x, y, d, o) {
   flip = d < 0 ? x : null;
-  cut(() => head(x, y, { T: 1, ...PEOPLE[0], ...o }));
+  cut(() => head(x, y, { T: 1, bare: true, ...PEOPLE[0], ...o })); // bare: without a hat
   flip = null;
 }
 const water = (x, y, s, T) =>
@@ -1104,11 +1104,13 @@ const ACTIONS = {
     }
     const a = T * 4.2;
     const hand = [x + d * Math.cos(a) * 17, y - Math.sin(a) * 13];
-    cut(() => {
-      rect(x - (d > 0 ? 24 : -4), y - 3, 21, 6, 2, 2); // back
-      line(x, y - 1, hand[0], hand[1], 2.2, 2, 4);
-    });
-    headAt(x + d * 5, y - 13, d, { hair: 2.2, T });
+    asYou(() =>
+      cut(() => {
+        rect(x - (d > 0 ? 24 : -4), y - 3, 21, 6, 2, 2); // back
+        line(x, y - 1, hand[0], hand[1], 2.2, 2, 4);
+      }),
+    );
+    headAt(x + d * 5, y - 13, d, { helmet: true, ...(LOOK ? {} : { hair: 2.2 }), T });
     cut(() => {
       for (let i = -7; i < 8; i++) rect(x + d * 5 + i, y - 14 + Math.abs(i) * 0.25, 1, 5, 2.2, 1); // cap
     });
@@ -1341,6 +1343,7 @@ const ACTIONS = {
     const hip = y - 22;
     const pedal = (q) => [2 + Math.cos(a + q) * 5, 15 + Math.sin(a + q) * 4];
     who(0, {
+      helmet: true,
       x: x - d * 3,
       y: hip + 10,
       T: 0.5,
@@ -1454,6 +1457,7 @@ const ACTIONS = {
           line(x - 20, y - 3 + q * 0.6, x + 22, y + 5 + q * 0.6, 2, kind === 'board' ? 4 : 1, 2);
     });
     who(0, {
+      helmet: true,
       x,
       y: y + (kind === 'sled' ? -5 : 2),
       T: 0.5,
@@ -1724,6 +1728,7 @@ const ACTIONS = {
     const ang = mix(-2.3, 0.5, w) * (u > 0.85 ? 1 - (u - 0.85) / 0.15 : 1) + (u > 0.85 ? -2.3 * ((u - 0.85) / 0.15) : 0);
     who(1, { x: 196, y: FLOOR - 10, T, d: -1, hands: [[u < 0.1 ? 10 : 4, u < 0.1 ? -4 : 7]] });
     who(0, {
+      helmet: true,
       x: 66,
       y: FLOOR,
       T: 0.5,
@@ -1855,6 +1860,7 @@ const ACTIONS = {
     };
     const floorY = o.ring ? 172 : FLOOR;
     const me = {
+      helmet: o.mask,
       x: o.bag ? 116 : 96,
       y: floorY - (Math.sin(T * 7) > 0 ? 1 : 0),
       T: 0.5,
@@ -2141,6 +2147,7 @@ const ACTIONS = {
     landscape(138, 127, 32, 30);
     clip = [0, 0, W, 188];
     who(0, {
+      helmet: o.beret,
       x: 112,
       y: FLOOR,
       T,
@@ -2427,11 +2434,11 @@ const ACTIONS = {
       rect(76, 155, 16, 6, 4.6);
     });
     cut(() => {
-      rect(94, 150, 40, 10, (a, b) => (b < 2 ? 2.8 : 2.1), 3);
+      rect(94, 150, 40, 10, (a, b) => (b < 2 ? 2.8 : 2.1), yourCloth());
       rect(o.towel ? 108 : 134, 150, o.towel ? 44 : 20, 10, o.towel ? 5 : 1.7);
       rect(152, 147, 5, 10, 4.5);
     });
-    cut(() => spr(HEAD_LYING, 80, 143, { h: [0.9], H: [2], s: [2, 2], S: [1.2, 2], e: [1.1, 2], c: [2.2, 1], m: [1, 1] }));
+    cut(() => lyingHead(80, 143));
     const w = Math.round(Math.sin(T * 3) * 4);
     who(3, {
       x: 128 + w,
@@ -2529,6 +2536,7 @@ const ACTIONS = {
       steam(202, 129, T + 1, 6);
     }
     who(0, {
+      helmet: o.hat,
       x: 106,
       y: FLOOR,
       T,
@@ -2656,6 +2664,7 @@ const ACTIONS = {
       cut(() => disc(x, bed - h - 1, 3, (a, b) => (a || b ? 2.6 : 3), i % 3 === 1 ? 3 : 1));
     }
     who(0, {
+      helmet: true,
       x: 94,
       y: FLOOR,
       T,
@@ -2743,12 +2752,16 @@ const ACTIONS = {
     const step = Math.round(Math.abs(Math.sin(T * 3)));
     for (const [a, i, hair, v, k] of [
       [x + 34, 1, 1.6, 2, 1],
-      [x, 0, 1, 2, 3],
+      [x, 0, 1, 2, yourCloth()], // you
     ])
       cut(() => {
         rect(a - 5, 172, 4, 11 - (i ? step : 0), 1.2);
         rect(a + 1, 172, 4, 11 - (i ? 0 : step), 1.5);
         rect(a - 6, 158, 13, 15, v, k);
+        if (!i && LOOK) {
+          asYou(() => rect(a - 4, 167, 9, 3, 2.2, 2));
+          return hairFromBehind(a, 151, 8);
+        }
         rect(a - 4, 167, 9, 3, 2.2, 2); // hands behind the back
         disc(a, 151, 8, (m, n) => hair + (m + n < -6 ? 0.8 : 0));
         if (i) disc(a, 141, 4, hair);

@@ -76,6 +76,10 @@ Three clues (words, pieces of words and spaCy vectors) go into a logistic regres
 
 In Spanish alone the exam is 90%. The other five languages score higher because their exam is easier: about 47 made-up titles each, and more training examples were written after seeing which kinds it missed. Expect lower scores with real calendars, and have a native speaker review a language before trusting it.
 
+## The closet
+
+The hanger button opens it: tap clothes, accessories, a hairstyle or a pet to use them, slide a shelf to see more and tap a color to change it. You will look like that in every scene, in the widget and on the lock screen.
+
 ## Languages
 
 - Every language is searched at once: many people write "meeting con el equipo".

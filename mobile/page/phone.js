@@ -20,6 +20,7 @@ const phone = (() => {
   async function dayOf(which) {
     const d = await ask('day', which);
     corrections = d.corrections;
+    if (!closet.isOpen) closet.use(d.look);
     document.body.classList.toggle('no-calendar', !d.allowed);
     const start = which === 'today' ? new Date().getHours() + 1 : 8; // doesn't suggest hours that are gone
     return {

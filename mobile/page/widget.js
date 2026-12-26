@@ -99,11 +99,11 @@
   }
 
   async function refresh() {
-    if (working || document.hidden || document.body.classList.contains('no-calendar')) return;
+    if (working || document.hidden || closet.isOpen || document.body.classList.contains('no-calendar')) return;
     working = true;
     try {
       const days = [await phone.api('/api/today'), await phone.api('/api/tomorrow')];
-      const summary = JSON.stringify([new Date().toDateString(), Math.floor(realHour()), days]);
+      const summary = JSON.stringify([new Date().toDateString(), Math.floor(realHour()), days, LOOK]);
       if (summary === done) return;
       const [today, next] = days.map((d) => buildDay(d.events));
       const moments = [
@@ -134,4 +134,5 @@
   }
 
   addEventListener('day', refresh); // app.js announces it when there are new events or weather
+  addEventListener('look', refresh); // and closet.js when you change clothes
 })();

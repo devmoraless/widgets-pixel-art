@@ -62,6 +62,17 @@ Who decides, in order: your correction, the catalog, the model, and if nobody is
 - Activities outdoors get weather notices by themselves.
 - Next: for something very rare that isn't in the catalog, an AI writes a recipe with these same pieces. It would only receive the activity, never the whole title, and `tests/test_catalog.py` has the checks its recipes must pass.
 
+## The closet
+
+You dress your character and pick a pet in `web/closet.js`. Until you open it, everything looks as always.
+
+- `web/look.js` draws your skin, hair, clothes and accessories. In the scenes, whoever has no `hair` of their own is you.
+- Your clothes go everywhere. Under a helmet, a mask or a chef's hat, your own hat comes off and only your hair stays: that's `helmet: true` in the action. To sleep, bathe or get a haircut, too.
+- `web/pets.js` has the pets. Yours takes the place of the cat at the window and the dog in the park, and sleeps when you do.
+- It's saved on the phone (AsyncStorage) or in the browser. It never leaves the device.
+- `plus: true` marks what will be paid some day. For now it changes nothing.
+- `tests/test_look.py` draws every garment with every hairstyle and accessory. If you add one, it's checked too.
+
 ## Christmas
 
 From December 1 to January 6 there is a tree at home. On the night of the 24th, Santa flies past the window and leaves a gift while you sleep; on the 25th the gifts are under the tree. It's in `web/christmas.js` and goes by the date, so it comes back every year.

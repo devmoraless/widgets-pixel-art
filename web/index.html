@@ -31,6 +31,15 @@
         <div class="buttons">
           <button id="play">Play the whole day</button>
           <button id="now" class="hollow" hidden>Back to now</button>
+          <button id="dress" aria-label="Closet">
+            <svg viewBox="0 0 20 18" aria-hidden="true">
+              <path
+                d="M8 0h4v1h1v4h-1v1h-1v2h2v1h2v1h2v1h2v2h1v4H0v-4h1v-2h2v-1h2V9h2V8h2V5h2V2H9v2H7V1h1z M9 10v1H7v1H5v1H3v2h14v-2h-2v-1h-2v-1h-2v-1z"
+                fill-rule="evenodd"
+              />
+            </svg>
+            <span>Closet</span>
+          </button>
         </div>
       </div>
 
@@ -121,17 +130,36 @@
         </details>
       </div>
     </main>
+
+    <section id="closet" role="dialog" aria-label="Closet" hidden>
+      <div>
+        <canvas id="closetView" role="img" aria-label="Your closet: tap something to wear it"></canvas>
+        <nav id="closetTop">
+          <button id="surprise">Surprise me</button>
+          <button id="done">Done</button>
+        </nav>
+        <p id="closetSays" role="status"></p>
+        <nav id="closetTabs">
+          <button data-tab="clothes" aria-pressed="true">Clothes</button>
+          <button data-tab="face" aria-pressed="false">Face and hair</button>
+          <button data-tab="pets" aria-pressed="false">Pet</button>
+        </nav>
+      </div>
+    </section>
     <!-- Order matters: each file uses what the previous one defined -->
     <script src="texts.js"></script>
     <script src="engine.js"></script>
     <script src="palettes.js"></script>
     <script src="city.js"></script>
     <script src="characters.js"></script>
+    <script src="look.js"></script>
+    <script src="pets.js"></script>
     <script src="christmas.js"></script>
     <script src="scenes.js"></script>
     <script src="more-scenes.js"></script>
     <script src="pieces.js"></script>
     <script src="day.js"></script>
+    <script src="closet.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

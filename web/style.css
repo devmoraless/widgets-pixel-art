@@ -321,3 +321,92 @@ ol {
   font-size: 15px;
   text-align: center;
 }
+
+/* The closet (closet.js) */
+#dress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+#dress svg {
+  width: 20px;
+  height: 18px;
+  flex: none;
+  fill: currentColor;
+}
+#now:not([hidden]) + #dress span {
+  display: none;
+}
+.dressing {
+  overflow: hidden;
+}
+#closet {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  background: #160b0a;
+  color: #fff5d2;
+}
+#closet > div {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+}
+#closetView {
+  touch-action: none;
+  cursor: pointer;
+}
+#closet nav {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px max(22px, env(safe-area-inset-bottom));
+}
+#closet #closetTop {
+  inset: 0 0 auto;
+  justify-content: space-between;
+  padding: env(safe-area-inset-top) 16px 0;
+}
+#closet button {
+  margin-top: 14px;
+  min-height: 44px;
+  padding: 0 17px;
+  border-radius: 99px;
+  background: #160b0ad0;
+  color: #fff5d2;
+  font-weight: 600;
+}
+#closet #done {
+  background: #ffbe1c;
+  color: #160b0a;
+}
+#closet button[aria-pressed='true'] {
+  background: #fff5d2;
+  color: #160b0a;
+}
+#closet button:focus-visible {
+  outline-color: #ffbe1c;
+}
+#closetSays {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: #160b0ad9;
+  font-size: 15px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+#closetSays.on {
+  opacity: 1;
+}

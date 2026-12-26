@@ -331,7 +331,8 @@ function waitingRoom(s, T) {
   });
   plant(26, 184, 1.3);
 }
-function cat(x, y, T) {
+function cat(x, y, T, asleep = false) {
+  if (LOOK?.pet) return pet(LOOK.pet, x, y, T, -1, asleep);
   const t = Math.sin(T * 1.5) * 3;
   cut(() => {
     disc(x, y - 5, 6, 0.9, 0, 0.9);
@@ -375,7 +376,7 @@ function home(s, T) {
     disc(41, 80, 2, 5);
     px(41, 80, 1);
   });
-  cat(158, 125, T);
+  cat(158, 125, T, sleep);
   /* nightstand with a lamp */
   cut(() => {
     rect(6, 150, 22, 30, (i, j) => (j < 2 ? 3.4 : 2.4));
@@ -841,7 +842,7 @@ function party(s, T) {
     { x: 84, y: 172, d: 1, hair: 1.6, tv: 2, tk: 1, leg: 1, bun: 1, beat: 0 },
     { x: 150, y: 171, d: -1, hair: 0.6, tv: 2.2, tk: 4, leg: 4.2, beat: 1.1 },
     { x: 184, y: 180, d: -1, hair: 2.6, tv: 4.6, tk: 0, leg: 1.4, bun: 1, beat: 2.3 },
-    { x: 116, y: 183, d: 1, hair: 0.9, tv: 2, tk: 3, leg: 1.7, beat: 0.5 }, // you
+    { x: 116, y: 183, d: 1, beat: 0.5 }, // you
   ];
   for (const g of crew) {
     const jump = Math.round(Math.abs(Math.sin(T * 4.5 + g.beat)) * 5);

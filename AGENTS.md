@@ -32,6 +32,7 @@ Read `docs/spec.md` before changing anything big.
 
 - 240 x 240 canvas. From row 188 down is the day bar.
 - No loose colors: each pixel has a tone (0 dark to 5 light) and a ramp (0 palette, 1 red, 2 skin, 3 yellow, 4 green).
+- More ramps, for hair, skin and pets, in `RAMP` (`web/look.js`). Never write 2 for something that isn't skin: it takes the color of the character.
 - For a new scene, follow `docs/scene-recipe.md`.
 
 ## Style

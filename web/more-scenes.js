@@ -60,7 +60,8 @@ const DOG = [
   '.bbbbbbbbbbb....',
   '.bbbwwwwwbbb....',
 ];
-function dog(x, y, T, d = 1, walking = true) {
+function dog(x, y, T, d = 1, walking = true, yours = true) {
+  if (yours && LOOK?.pet) return pet(LOOK.pet, x, y, T, d);
   flip = d < 0 ? x : null;
   const p = walking ? Math.round(Math.sin(T * 9) * 2) : 0;
   cut(() => {
@@ -421,11 +422,12 @@ function concert(s, T) {
       const isYou = row && i === 4;
       const armsUp = Math.sin(T * 1.2 + i * 2.1 + row) > -0.2;
       cut(() => {
-        rect(x - 7, y + 7, 15, 40, isYou ? 2 : row ? 0.9 : 1.3, isYou ? 3 : 0);
-        disc(x, y, 6.5, isYou ? 2.2 : row ? 0.5 : 0.9);
+        rect(x - 7, y + 7, 15, 40, isYou ? 2 : row ? 0.9 : 1.3, isYou ? yourCloth() : 0);
+        if (isYou && LOOK) hairFromBehind(x, y, 7);
+        else disc(x, y, 6.5, isYou ? 2.2 : row ? 0.5 : 0.9);
         if (armsUp) {
-          line(x - 8, y + 9, x - 11, y - 8, isYou ? 2 : row ? 0.9 : 1.3, isYou ? 3 : 0, 3);
-          line(x + 6, y + 9, x + 9, y - 8, isYou ? 2 : row ? 0.9 : 1.3, isYou ? 3 : 0, 3);
+          line(x - 8, y + 9, x - 11, y - 8, isYou ? 2 : row ? 0.9 : 1.3, isYou ? yourCloth() : 0, 3);
+          line(x + 6, y + 9, x + 9, y - 8, isYou ? 2 : row ? 0.9 : 1.3, isYou ? yourCloth() : 0, 3);
         }
         if (armsUp && (i + row) % 4 === 1) rect(x + 7, y - 15, 6, 8, 5);
       });
@@ -475,7 +477,7 @@ function cinema(s, T) {
   for (let row = 0; row < 2; row++) {
     const y = 146 + row * 18;
     if (row) {
-      backOfHead(95, y - 6, 1.1, 2, 3); // you
+      backOfYou(95, y - 6);
       backOfHead(128, y - 6, 2.2, 2, 4); // whoever came with you
       popcorn();
     }
@@ -533,7 +535,7 @@ function park(s, T) {
   // another dog chasing a ball: the ball is half a second ahead and turns around first
   const other = patrol(T, 50, 200, 34);
   const ball = patrol(T + 0.6, 50, 200, 34);
-  dog(other.x, 156, T * 1.4, other.d);
+  dog(other.x, 156, T * 1.4, other.d, true, false);
   cut(() => disc(ball.x, 154 - Math.abs(Math.sin(T * 5)) * 8, 3, 2.4, 1));
   // you and your dog, who pulls ahead
   const you = patrol(T, 56, 176, 13);
@@ -589,7 +591,7 @@ function barbershop(s, T) {
     rect(126, 169, 6, 10, 3);
     rect(117, 178, 24, 4, 2.4);
   });
-  guy({ x: 129, y: 162, T: 0.6, d: 1, pose: 'sit', seed: 0.2 });
+  guy({ x: 129, y: 162, T: 0.6, d: 1, pose: 'sit', bare: true, seed: 0.2 });
   cut(() => {
     for (let j = 0; j < 18; j++) rect(129 - 6 - j * 0.3, 151 + j, 13 + j * 0.75, 1, j % 6 === 5 ? 3.8 : 5);
   });
@@ -1034,7 +1036,7 @@ function church(s, T) {
       [226, 0.9, 1.6, 0],
     ]) {
       const isYou = f === 1 && x === 36;
-      backOfHead(x, y - 8, isYou ? 1.1 : hair, isYou ? 2 : clothes, isYou ? 3 : k);
+      isYou ? backOfYou(x, y - 8) : backOfHead(x, y - 8, hair, clothes, k);
     }
     for (const x of [0, 176 + f * 8])
       cut(() => rect(x, y + 6, 64 - f * 8, 30, (a, b) => (b < 3 ? 2.6 : a % 12 < 1 ? 1 : 1.7), 3));
@@ -1237,6 +1239,12 @@ function reading(s, T) {
 /* ---------- rest: the hammock ---------- */
 // The head lying down: the same as always, rotated to face the sky
 const HEAD_LYING = HEAD[0].split('').map((_, j) => HEAD.map((row) => row[15 - j]).join(''));
+function lyingHead(x, y) {
+  if (!LOOK) return spr(HEAD_LYING, x, y, { h: [0.9], H: [2], s: [2, 2], S: [1.2, 2], e: [1.1, 2], c: [2.2, 1], m: [1, 1] });
+  turned = [x, y];
+  head(8, 0, { look: LOOK, T: 1, sleep: true });
+  turned = null;
+}
 
 function hammock(s, T) {
   clip = [0, 0, W, 188];
@@ -1281,30 +1289,19 @@ function hammock(s, T) {
       const belly = i > 38 && i < 58 ? 1 + breath : 0;
       const knee = Math.max(0, 5 - Math.abs(i - 76) * 0.5);
       const height = 9 + belly + knee;
-      rect(x(t), edge(t) - height + 2, 2, height + 6, (a, b) => (b < 2 ? 2.7 : 2) - (i > 62 ? 0.5 : 0), i > 62 ? 0 : 3);
+      rect(x(t), edge(t) - height + 2, 2, height + 6, (a, b) => (b < 2 ? 2.7 : 2) - (i > 62 ? 0.5 : 0), i > 62 ? 0 : yourCloth());
     }
     rect(x(0.8), edge(0.8) - 10, 5, 9, 4.6);
     rect(x(0.84), edge(0.84) - 9, 5, 8, 3.8);
   });
-  const h = 0.9;
-  cut(() =>
-    spr(HEAD_LYING, x(0.17), Math.round(edge(0.2)) - 11, {
-      h: [h],
-      H: [h + 1.1],
-      s: [2, 2],
-      S: [1.2, 2],
-      e: [1.1, 2],
-      c: [2.2, 1],
-      m: [1, 1],
-    }),
-  );
+  cut(() => lyingHead(x(0.17), Math.round(edge(0.2)) - 11));
   cut(() => cloth(edge, bottom, 0)); // front edge, which covers you
   // the hanging arm
   const bx = x(0.43);
   const by = Math.round(edge(0.43));
   cut(() => {
-    rect(bx, by - 3, 4, 12, 2.4, 3);
-    rect(bx + Math.round(Math.sin(T * 1.2 - 0.6)), by + 9, 4, 4, 2.2, 2);
+    rect(bx, by - 3, 4, 12, 2.4, yourCloth());
+    asYou(() => rect(bx + Math.round(Math.sin(T * 1.2 - 0.6)), by + 9, 4, 4, 2.2, 2));
   });
   for (let i = 0; i < 3; i++) {
     const u = (T * 0.28 + i / 3) % 1;
