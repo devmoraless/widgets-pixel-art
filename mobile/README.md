@@ -39,12 +39,14 @@ You only need `build` again if something native changes: a new library, a permis
 
 `page/widget.js` paints the rest of today and tomorrow while the app is open: one picture for each new scene, with the same drawings as the page. `widget.js` saves them where iOS can read them and `widgets/DayWidget.js` puts the texts on top. On the lock screen iOS takes the colors away, so `page/lock.js` cuts you out of the scene, in grays, and a line below says the plan and its hour.
 
-iOS doesn't let a widget play an animation or read the calendar whenever it wants. If you add an event, open the app so the widget finds out.
+iOS doesn't let a widget play an animation or read the calendar whenever it wants. If you add an event, open the app so the widget finds out. The same if you travel: it changes city when you open the app.
 
 ## How it works
 
 - `App.js` shows the page and connects it with the iPhone.
-- `day.js` reads the calendar (read-only) and the weather.
+- `day.js` reads the calendar (read-only), roughly where you are and the weather.
+- `shop.js` sells Pixel Day Plus with Apple's StoreKit, and `page/shop.js` is its screen and the padlocks. How to publish it: `docs/app-store.md`.
+- `bridge.js` is the list of what the page can ask the iPhone for.
 - `page/brain.js` picks the scene and writes the notices: the same rules as the server, in JavaScript.
 - `page/widget.js`, `page/lock.js`, `widget.js` and `widgets/DayWidget.js` make the widget.
 - `page/look.js` and `page/phone.css` give the page its look on the phone: the drawing from edge to edge and you in each plan of the list.
@@ -54,7 +56,7 @@ iOS doesn't let a widget play an animation or read the calendar whenever it want
 
 ## What leaves the phone
 
-Only the coordinates of the Angel of Independence, to ask for the weather. Your events stay on the phone, in the app and its widget.
+Only some coordinates, to ask for the weather: those of the city you picked or, if you didn't, yours rounded to one decimal (about 11 km). iOS only gives the app an approximate location. Your events stay on the phone, in the app and its widget.
 
 ## The light model
 

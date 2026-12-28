@@ -24,6 +24,7 @@ const code = [
   read('page', 'brain.js'),
   read('page', 'phone.js'),
   ...scripts.map((s) => read('..', 'web', s[1])),
+  read('page', 'shop.js'),
   read('page', 'lock.js'),
   read('page', 'look.js'),
   read('page', 'widget.js'),

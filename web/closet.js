@@ -1,7 +1,7 @@
 // The closet: tap what you want to wear. It's drawn with the same pieces as the scenes, on its own canvas, and saves by itself.
 
 const closet = (() => {
-  // plus: they will be paid some day. For now everything can be used
+  // plus: they come with the membership (mobile/page/shop.js). On the computer there is no shop: everything can be used
   const EXTRAS = [
     { id: 'cap', name: 'Cap' },
     { id: 'glasses', name: 'Glasses' },
@@ -85,6 +85,8 @@ const closet = (() => {
     })[tab].map((s) => ({ ...s, y: s.y + top }));
   const colors = () => ({ clothes: CLOTH_COLORS, face: HAIR_COLORS })[tab];
   const colored = () => (tab === 'clothes' ? 'cloth' : 'color');
+  const isLocked = (item) => typeof shop !== 'undefined' && shop.isLocked(item);
+  const isMine = (list) => list.filter((item) => !isLocked(item));
   const partOf = (shelf, item) => item.part || shelf.part;
   const isOn = (shelf, item) => look[partOf(shelf, item)] === item.id;
   const floor = () => rows - 44;
@@ -178,6 +180,11 @@ const closet = (() => {
         for (const q of [-8, 5]) rect(x + q, y - 6, 3, 2, 1.7, k);
       });
   }
+  const padlock = (x, y) =>
+    cut(() => {
+      rect(x - 2, y - 8, 5, 4, (i, j) => (j && i % 4 ? -9 : 2.8), RAMP.gray);
+      rect(x - 3, y - 5, 7, 5, (i, j) => (i === 3 && j > 0 && j < 4 ? 0 : i < 2 ? 3 : 2.3), 3);
+    });
   const cushion = (x, y, r) => cut(() => disc(x, y, r, (i, j) => (j < 0 ? 1.3 : 2), 1, 0.28));
   const anAnimal = ({ id }, x, y, on) => (on ? cushion(x, y - 1, 11) : pet(id, x, y, clock + x));
 
@@ -199,7 +206,9 @@ const closet = (() => {
       clip = [7, 24 + top, cols - 7, F];
       s.list.forEach((item, i) => {
         const x = Math.round(placeOf(s, i));
-        if (x > -20 && x < cols + 20) s.draw(item, x, s.y, isOn(s, item));
+        if (x <= -20 || x >= cols + 20) return;
+        s.draw(item, x, s.y, isOn(s, item));
+        if (isLocked(item)) padlock(x + (s.wide >> 1) - 4, s.y);
       });
       clip = [0, 0, cols, rows];
     }
@@ -267,6 +276,7 @@ const closet = (() => {
     dressedAt = clock;
   }
   function choose(shelf, item) {
+    if (isLocked(item)) return shop.open(t(item.name));
     const part = partOf(shelf, item);
     const off = isOn(shelf, item) && OPTIONAL.includes(part);
     wear({ [part]: off ? (typeof item.id === 'string' ? '' : false) : item.id });
@@ -327,10 +337,10 @@ const closet = (() => {
       skin: any(FACES.slice(0, 4)).id,
       hair: any(HAIR).id,
       color: any(HAIR_COLORS),
-      top: any(CLOTHES).id,
+      top: any(isMine(CLOTHES)).id,
       cloth: any(CLOTH_COLORS),
-      extra: Math.random() < 0.6 ? any(EXTRAS).id : '',
-      pet: any(ANIMALS).id,
+      extra: Math.random() < 0.6 ? any(isMine(EXTRAS)).id : '',
+      pet: any(isMine(ANIMALS)).id,
       beard,
       mustache: !beard && Math.random() < 0.15,
     });
@@ -342,7 +352,7 @@ const closet = (() => {
   // Something saved by another version may have things that no longer exist
   function use(saved) {
     if (!saved || typeof saved !== 'object') return;
-    const known = (list, id) => list.some((one) => one.id === id);
+    const known = (list, id) => isMine(list).some((one) => one.id === id); // what Plus had is put away when it ends
     const next = { ...look, ...saved };
     if (!known(FACES, next.skin)) next.skin = FIRST.skin;
     if (!known(HAIR, next.hair)) next.hair = FIRST.hair;
@@ -378,8 +388,12 @@ const closet = (() => {
   }
   $('dress').addEventListener('click', open);
   $('done').addEventListener('click', close);
-  addEventListener('keydown', (e) => e.key === 'Escape' && !box.hidden && close());
+  addEventListener(
+    'keydown',
+    (e) => e.key === 'Escape' && !box.hidden && !(typeof shop !== 'undefined' && shop.isOpen) && close(),
+  );
   addEventListener('resize', () => box.hidden || measure());
+  addEventListener('plus', () => LOOK && use(LOOK));
 
   if (typeof phone === 'undefined')
     try {

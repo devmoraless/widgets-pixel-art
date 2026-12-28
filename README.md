@@ -4,7 +4,7 @@ It reads your calendar and draws your day: what you're doing, your city and the 
 
 ![Nine scenes of the app: a party, a school class, a soccer match, tacos with friends, a family meal, an event hall, a trip, a hammock and a walk in the park](docs/preview.png)
 
-The scenes are set in Mexico City. It understands event titles in **English, Spanish, Portuguese, French, German and Italian**, even mixed in the same calendar. The app itself is in English and Spanish, and follows the language of your phone or browser.
+The scenes are set in your city: six in Mexico and ten around the world, from Paris to Tokyo, or a landscape if you live somewhere else. It understands event titles in **English, Spanish, Portuguese, French, German and Italian**, even mixed in the same calendar. The app itself is in English and Spanish, and follows the language of your phone or browser.
 
 ## Run it
 

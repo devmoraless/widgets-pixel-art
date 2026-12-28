@@ -2,7 +2,7 @@
   "expo": {
     "name": "Pixel Day",
     "slug": "pixel-day",
-    "version": "1.2.0",
+    "version": "1.4.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -14,7 +14,9 @@
       "bundleIdentifier": "com.devmoraless.pixelday",
       "supportsTablet": false,
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleDevelopmentRegion": "en"
       }
     },
     "plugins": [
@@ -23,6 +25,16 @@
         {
           "calendarPermission": "Your events are used to draw your day. They never leave your phone and are never changed.",
           "remindersPermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Your approximate location is used to draw your city and get its weather.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false,
+          "motionUsagePermission": false,
+          "isIosReducedAccuracyByDefault": true
         }
       ],
       "expo-status-bar",
@@ -52,7 +64,8 @@
             }
           ]
         }
-      ]
+      ],
+      "expo-iap"
     ],
     "runtimeVersion": {
       "policy": "appVersion"
@@ -64,6 +77,9 @@
       "eas": {
         "projectId": "028a8c46-39bf-46bb-abdd-920005174e55"
       }
+    },
+    "locales": {
+      "es": "./languages/es.json"
     }
   }
 }

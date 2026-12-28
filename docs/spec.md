@@ -70,8 +70,23 @@ You dress your character and pick a pet in `web/closet.js`. Until you open it, e
 - Your clothes go everywhere. Under a helmet, a mask or a chef's hat, your own hat comes off and only your hair stays: that's `helmet: true` in the action. To sleep, bathe or get a haircut, too.
 - `web/pets.js` has the pets. Yours takes the place of the cat at the window and the dog in the park, and sleeps when you do.
 - It's saved on the phone (AsyncStorage) or in the browser. It never leaves the device.
-- `plus: true` marks what will be paid some day. For now it changes nothing.
+- `plus: true` marks what comes with Pixel Day Plus. On the iPhone it has a padlock until Apple says you paid; on the computer everything can be used.
 - `tests/test_look.py` draws every garment with every hairstyle and accessory. If you add one, it's checked too.
+
+## Your city
+
+Behind every scene is your city: `web/cities.js` has the landmarks of Mexico City, Guadalajara, Monterrey, Puebla, Querétaro and Cancún, and `web/world.js` those of Paris, London, Rome, Madrid, New York, San Francisco, Buenos Aires, Rio de Janeiro, Tokyo and Cairo.
+
+- The iPhone gives the location, approximate only and rounded to one decimal (about 11 km). The closest city within its `reach` is drawn.
+- If there is none, a landscape: mountains above 1,500 meters and, if not, a town. The coast can be picked by hand.
+- At the end of the page you can pick another city, with its weather, or a landscape, with the weather where you are.
+- Without permission and without a city: a town, no weather and a line that explains it.
+- The computer doesn't know where you are: it starts in Mexico City and you can pick another.
+- The sky follows the phone's clock, like your calendar, even if you pick a city on the other side of the world.
+- With `abroad: true` the taco stand sells snacks and the rooftop has a chimney instead of a water tank.
+- Only old monuments and landscapes: some modern ones have rights that get in the way of selling the app.
+- On the iPhone, picking a city other than yours comes with Plus. Without your location, it's free.
+- To add a city: a function that draws it and a line in `CITIES`. `tests/test_cities.py` draws it in several scenes.
 
 ## Christmas
 

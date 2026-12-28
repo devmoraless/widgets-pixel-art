@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSCalendarsFullAccessUsageDescription": "Tus eventos se usan para dibujar tu día. Nunca salen de tu teléfono ni se modifican.",
+    "NSCalendarsUsageDescription": "Tus eventos se usan para dibujar tu día. Nunca salen de tu teléfono ni se modifican.",
+    "NSLocationWhenInUseUsageDescription": "Tu ubicación aproximada se usa para dibujar tu ciudad y saber su clima."
+  }
+}

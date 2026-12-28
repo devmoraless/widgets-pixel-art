@@ -32,12 +32,67 @@ function realHour() {
   return cl(clockHour(), 6, 23.95);
 }
 
+/* ---------- your city ---------- */
+let lastPlace = null;
+let chosen = null; // the city you picked, or null: the one where you are (only the phone knows)
+function useCity(id, place) {
+  lastPlace = place;
+  chosen = Object.hasOwn(CITIES, id ?? '') ? id : null;
+  CITY = chosen ?? cityNear(place);
+  $('city').value = chosen ?? '';
+  const auto = $('city').querySelector('[value=""]');
+  if (auto) auto.textContent = t('Where I am') + (!chosen && place ? `: ${t(here().name)}` : '');
+  dirty = true;
+}
+// Only a city's own coordinates, never yours
+const weatherPlace = () => (here().reach ? `&latitude=${here().latitude}&longitude=${here().longitude}` : '');
+const isCityLocked = (id) => typeof shop !== 'undefined' && shop.isCityLocked(id);
+function listCities() {
+  const option = ([id, c]) => new Option(t(c.name) + (isCityLocked(id) ? ' 🔒' : ''), id);
+  const places = Object.entries(CITIES);
+  const group = (label, some) => {
+    const box = document.createElement('optgroup');
+    box.label = label;
+    box.append(...places.filter(([, c]) => some(c)).map(option));
+    return box;
+  };
+  $('city').replaceChildren(
+    ...(typeof phone === 'undefined' ? [] : [new Option(t('Where I am'), '')]),
+    group(t('Mexico'), (c) => !c.abroad),
+    group(t('The world'), (c) => c.abroad && c.reach),
+    group(t('Another landscape'), (c) => !c.reach),
+  );
+}
+$('city').addEventListener('change', async () => {
+  const id = $('city').value || null;
+  if (id && isCityLocked(id)) {
+    $('city').value = chosen ?? '';
+    if (id !== CITY) shop.open(t(CITIES[id].name)); // the one where you are is already yours
+    return;
+  }
+  if (id) useCity(id);
+  if (typeof phone !== 'undefined') {
+    const { latitude, longitude } = CITIES[id] || {}; // a landscape has none: the phone uses yours
+    await phone.ask('place', id && { id, latitude, longitude });
+  } else {
+    try {
+      localStorage.setItem('city', id);
+    } catch {} // private window: it lasts until you close it
+  }
+  if (!trying) showDay();
+});
+
+addEventListener('plus', () => {
+  listCities();
+  useCity(chosen, lastPlace);
+});
+
 /* ---------- server ---------- */
 async function api(path, payload, method = payload ? 'POST' : 'GET') {
   if (typeof phone !== 'undefined') return phone.api(path, payload); // the iPhone app has no server: mobile/page/phone.js
   let r;
   try {
-    r = await fetch(`${path}?lang=${language}`, {
+    r = await fetch(`${path}?lang=${language}${weatherPlace()}`, {
       method: method,
       headers: { 'Content-Type': 'application/json' },
       body: payload && JSON.stringify(payload),
@@ -340,7 +395,7 @@ function paint() {
   const recipe = s.draw === compose;
   const indoors = recipe ? inside(s.event) : INDOORS.has(s.draw);
   setPal(h, s.flash && !indoors, Math.min(1, s.r * 1.15) * (indoors ? 0.5 : 1), s.n, recipe ? indoors : LIT.has(s.draw));
-  const key = s.id + s.draw.name + (recipe ? s.event.recipe.id : '');
+  const key = CITY + s.id + s.draw.name + (recipe ? s.event.recipe.id : '');
   if (paintedScene && paintedScene !== key) {
     old.set(out);
     dissolve = calm ? 1 : 0;
@@ -520,6 +575,15 @@ addEventListener('look', () => {
   dirty = true;
 });
 textsReady
+  .then(listCities)
+  .then(async () => {
+    if (typeof phone !== 'undefined') return phone.start();
+    let saved = null;
+    try {
+      saved = localStorage.getItem('city');
+    } catch {}
+    useCity(Object.hasOwn(CITIES, saved ?? '') ? saved : 'cdmx');
+  })
   .then(() => api('/api/scenes'))
   .then((list) => list.map((x) => new Option(t(x), x)).sort((a, b) => a.text.localeCompare(b.text)))
   .then((options) => $('scene').replaceChildren(...options))

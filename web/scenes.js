@@ -29,40 +29,12 @@ function rain(s, T) {
     }
   }
 }
-/* ---------- outdoors: Paseo de la Reforma ---------- */
-function reforma(s, T) {
-  clip = [0, 0, W, 188];
-  city(0, 0, s, T);
-  const n = s.n,
-    r = s.r;
-  rect(0, 155, W, 14, (i, j) => mix(1.75, 0.75, n) + (j == 0 ? 0.7 : 0) - r * 0.2);
-  for (let i = 0; i < 9; i++) rect(i * 30 + 4, 161, 14, 1, mix(4, 2.4, n));
-  rect(0, 167, W, 2, mix(4.2, 2.4, n));
-  rect(0, 169, W, 20, (i, j) => mix(3.05, 1.35, n) - ((i + j * 2) % 26 == 0 || j % 9 == 8 ? 0.6 : 0) - j * 0.02 - r * 0.5);
-  if (r > 0.2 || s.wet)
-    for (let y = 156; y < 186; y++)
-      for (let x = 0; x < W; x++) {
-        const w = Math.sin(y * 1.7 + T * 2 + x * 0.05);
-        if (x > 112 + w * 3 && x < 128 + w * 3 && y % 3) V[y * W + x] += 1.2;
-        else if (hash(x >> 2, 9) > 0.7 && y % 2) V[y * W + x] += 0.5;
-      }
-  /* street lights */
-  for (const x of [18, 222]) {
-    cut(() => {
-      line(x, 112, x, 170, 1, 0, 2);
-      rect(x - 3, 168, 8, 3, 1);
-      line(x, 112, x + (x < 99 ? 10 : -10), 109, 1);
-      rect(x + (x < 99 ? 7 : -12), 109, 7, 2, n > 0.3 ? 5 : 2);
-    });
-    if (n > 0.3) {
-      add(x + (x < 99 ? 10 : -9), 112, 24, 1.7 * n);
-      add(x + (x < 99 ? 10 : -9), 172, 30, 1.3 * n);
-    }
-  }
-  /* traffic */
+/* ---------- outdoors: the main street, or the boardwalk if you live by the sea ---------- */
+function traffic(s, T) {
+  const n = s.n;
   const bx = ((T * 26 + 150) % 420) - 90;
   cut(() => {
-    rect(bx, 137, 70, 25, (i, j) => (j < 2 ? 2.8 : j > 22 ? 0.7 : 2), 1);
+    rect(bx, 137, 70, 25, (i, j) => (j < 2 ? 2.8 : j > 22 ? 0.7 : 2), here().bus);
     rect(bx + 3, 140, 64, 7, (i) => (i % 9 == 8 ? 1.4 : n > 0.4 ? 4.7 : 3.6));
     rect(bx + 3, 150, 64, 7, (i) => (i % 9 == 8 ? 1.4 : n > 0.4 ? 4.7 : 3.6));
     rect(bx + 67, 150, 3, 7, 4.8);
@@ -83,6 +55,86 @@ function reforma(s, T) {
     rect(vx - 1, 158, 2, 2, 5);
   });
   if (n > 0.4) add(vx - 8, 161, 18, 1.8);
+}
+// what the stand has on show: the meat for tacos or, outside Mexico, pretzels
+function spit(T) {
+  cut(() => {
+    for (let j = 0; j < 16; j++) {
+      const w = 6 - Math.abs(j - 5) * 0.5;
+      rect(203 - w / 2, 138 + j, w, 1, (i) => 1.4 + ((i + j) % 3) * 0.5, 1);
+    }
+    rect(202, 135, 2, 3, 2, 3);
+  });
+}
+function pretzels() {
+  cut(() => {
+    rect(202, 134, 2, 20, 1);
+    rect(197, 135, 12, 1, 1);
+    for (const y of [139, 146])
+      for (let a = 0; a < 6.28; a += 0.2) {
+        px(200 + 2.4 * Math.cos(a), y + 2.4 * Math.sin(a), 2 - Math.sin(a) * 0.5, RAMP.ginger);
+        px(205 + 2.4 * Math.cos(a), y + 2.4 * Math.sin(a), 2 - Math.sin(a) * 0.5, RAMP.ginger);
+      }
+  });
+}
+function boardwalk(s, T) {
+  const n = s.n,
+    r = s.r;
+  rect(0, 155, W, 13, (i, j) => (hash(i >> 1, j >> 1) > 0.86 ? 2.4 : 3) - n * 0.9 - r * 0.4, 3);
+  rect(
+    0,
+    168,
+    W,
+    20,
+    (i, j) => (j < 1 ? 3 : (i + (j > 9 ? 9 : 0)) % 18 === 0 || j === 9 ? 1 : 2.5) - n * 0.8 - r * 0.4,
+    RAMP.wood,
+  );
+  // a crab, sideways
+  const { x } = patrol(T, 120, 170, 5);
+  const step = Math.sin(T * 9) > 0 ? 1 : 0;
+  cut(() => {
+    rect(x - 4, 161, 9, 4, (i, j) => (j < 1 ? 2.8 : 2) - n * 0.4, 1);
+    for (const side of [-1, 1]) {
+      rect(x + side * 6 - 1, 158 - (side > 0 ? step : 1 - step), 3, 3, 2.3 - n * 0.4, 1);
+      px(x + side * 3, 165 + step, 1.3, 1);
+      px(x + side * 5, 166 - step, 1.3, 1);
+      px(x + side * 2, 160, 0);
+    }
+  });
+}
+function reforma(s, T) {
+  clip = [0, 0, W, 188];
+  city(0, 0, s, T);
+  const n = s.n,
+    r = s.r;
+  if (here().beach) boardwalk(s, T);
+  else {
+    rect(0, 155, W, 14, (i, j) => mix(1.75, 0.75, n) + (j == 0 ? 0.7 : 0) - r * 0.2);
+    for (let i = 0; i < 9; i++) rect(i * 30 + 4, 161, 14, 1, mix(4, 2.4, n));
+    rect(0, 167, W, 2, mix(4.2, 2.4, n));
+    rect(0, 169, W, 20, (i, j) => mix(3.05, 1.35, n) - ((i + j * 2) % 26 == 0 || j % 9 == 8 ? 0.6 : 0) - j * 0.02 - r * 0.5);
+  }
+  if (r > 0.2 || s.wet)
+    for (let y = 156; y < 186; y++)
+      for (let x = 0; x < W; x++) {
+        const w = Math.sin(y * 1.7 + T * 2 + x * 0.05);
+        if (x > 112 + w * 3 && x < 128 + w * 3 && y % 3) V[y * W + x] += 1.2;
+        else if (hash(x >> 2, 9) > 0.7 && y % 2) V[y * W + x] += 0.5;
+      }
+  /* street lights */
+  for (const x of [18, 222]) {
+    cut(() => {
+      line(x, 112, x, 170, 1, 0, 2);
+      rect(x - 3, 168, 8, 3, 1);
+      line(x, 112, x + (x < 99 ? 10 : -10), 109, 1);
+      rect(x + (x < 99 ? 7 : -12), 109, 7, 2, n > 0.3 ? 5 : 2);
+    });
+    if (n > 0.3) {
+      add(x + (x < 99 ? 10 : -9), 112, 24, 1.7 * n);
+      add(x + (x < 99 ? 10 : -9), 172, 30, 1.3 * n);
+    }
+  }
+  if (!here().beach) traffic(s, T);
   const me = { y: 182, T, x: 0, d: 1 };
   const carries = s.r > 0.25 ? 'umb' : { lollipop: 'lolly', flowers: 'flowers' }[s.id];
   if (s.id != 'tacos') Object.assign(me, patrol(T, 34, 200, 13), { pose: 'walk', hold: carries, scarf: s.cold });
@@ -108,18 +160,13 @@ function reforma(s, T) {
         rect(x - 4 + i, 124, 1, 8 + (i % 8 == 0 || i % 8 == 7 ? -1 : 1), ((i / 8) | 0) % 2 ? 2 : 3, ((i / 8) | 0) % 2 ? 1 : 3);
     });
     add(190, 146, 24, 1.5 + n);
-    cut(() => {
-      for (let j = 0; j < 16; j++) {
-        const w = 6 - Math.abs(j - 5) * 0.5;
-        rect(203 - w / 2, 138 + j, w, 1, (i) => 1.4 + ((i + j) % 3) * 0.5, 1);
-      }
-      rect(202, 135, 2, 3, 2, 3);
-    });
+    if (here().abroad) pretzels();
+    else spit(T);
     guy({ x: 184, y: 176, T, d: -1, hair: 0.6, tv: 5, tk: 0, seed: 0.4 });
     rect(166, 155, 48, 3, 4.6);
     rect(166, 158, 48, 20, (i, j) => 3.3 - (i % 2 && j % 2 ? 0.4 : 0));
     rect(168, 160, 43, 14, 5);
-    tiny('TACOS', 170, 162, 0, 0, 2);
+    tiny(here().abroad ? 'SNACK' : 'TACOS', 170, 162, 0, 0, 2);
     for (let i = 0; i < 7; i++) px(198 + i, 150 - ((T * 5 + i * 3) % 14), 4.6);
   }
   guy(me);
@@ -152,7 +199,7 @@ function room(s, T, wall, win = WINDOW, outside = null) {
   rect(0, 148, W, 4, 4 - n * 1.4);
   rect(0, 152, W, 1, 0.6);
   clip = [wx, wy, wx + ww, wy + wh];
-  city(Math.round(wx + ww / 2) - 120, 4, s, T);
+  city(Math.round(wx + ww / 2) - 120 + (ww < 60 ? here().narrow || 0 : 0), 4, s, T);
   outside?.(win); // whatever passes by the window
   clip = [wx, wy, wx + ww, wy + wh];
   if (s.r > 0.25)
@@ -579,6 +626,37 @@ function pitch(s, T) {
   clip = [0, 0, W, H];
 }
 /* ---------- rooftop: laundry ---------- */
+function waterTank() {
+  cut(() => {
+    rect(12, 130, 44, 5, 2.4);
+    rect(16, 135, 4, 34, 1.8);
+    rect(48, 135, 4, 34, 1.4);
+  });
+  cut(() => {
+    rect(14, 92, 40, 38, (i, j) => (j % 8 == 7 ? 0.2 : 0.9) + (i > 5 && i < 11 ? 1.1 : 0) - (i > 30 ? 0.4 : 0));
+    for (let j = 0; j < 7; j++) rect(20 + (6 - j) * 1.2 - 6, 85 + j, 28 + j * 1.8, 1, 1);
+    rect(30, 82, 9, 4, 0.7);
+  });
+}
+function chimney(s, T) {
+  const n = s.n;
+  cut(() => {
+    rect(
+      20,
+      104,
+      30,
+      60,
+      (i, j) => (j % 5 == 4 || (i + (((j / 5) | 0) % 2) * 4) % 8 == 7 ? 1.1 : i > 22 ? 1.6 : 2.2) - n * 0.5,
+      1,
+    );
+    rect(17, 100, 36, 5, (i, j) => (j < 1 ? 4.4 : 3.4) - n);
+    for (const x of [22, 38]) rect(x, 91, 9, 9, (i, j) => (j < 2 ? 2.8 : i > 5 ? 1.4 : 2.1) - n * 0.4, RAMP.ginger);
+  });
+  for (let i = 0; i < 6; i++) {
+    const u = (i / 6 + T * 0.05) % 1;
+    disc(26 + (i % 2) * 16 + u * 14 + Math.sin(i * 2 + T * 0.5), 89 - u * 26, 1.5 + u * 4, mix(4.5, 2.3, n) - s.r);
+  }
+}
 function rooftop(s, T) {
   clip = [0, 0, W, 188];
   city(0, -4, s, T);
@@ -594,17 +672,8 @@ function rooftop(s, T) {
       for (let a = -14; a < 14; a++)
         for (let b = -2; b < 3; b++) if ((a * a) / 196 + (b * b) / 7 < 1) px(x + a, y + b, 3.4 + 0.6 * Math.sin(a * 0.7 + T * 3));
     }
-  /* water tank */
-  cut(() => {
-    rect(12, 130, 44, 5, 2.4);
-    rect(16, 135, 4, 34, 1.8);
-    rect(48, 135, 4, 34, 1.4);
-  });
-  cut(() => {
-    rect(14, 92, 40, 38, (i, j) => (j % 8 == 7 ? 0.2 : 0.9) + (i > 5 && i < 11 ? 1.1 : 0) - (i > 30 ? 0.4 : 0));
-    for (let j = 0; j < 7; j++) rect(20 + (6 - j) * 1.2 - 6, 85 + j, 28 + j * 1.8, 1, 1);
-    rect(30, 82, 9, 4, 0.7);
-  });
+  if (here().abroad) chimney(s, T);
+  else waterTank();
   /* antenna and clothesline */
   cut(() => {
     rect(66, 86, 3, 90, 2.6);

@@ -5,7 +5,7 @@ const BASE = [
   [6, 'sleep', home, () => 'Sleep a little longer'],
   [7.5, 'coffee', home, () => 'Coffee first, then the day'],
   [10, 'stroll', reforma, () => 'A normal day in the city'],
-  [17, 'tacos', reforma, () => 'Tacos al pastor, then home'],
+  [17, 'tacos', reforma, () => (here().abroad ? 'Something tasty, then home' : 'Tacos al pastor, then home')],
   [19.7, 'night', home, () => 'Home at last'],
   [22.2, 'sleep', home, () => 'Good night'],
 ];

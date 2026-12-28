@@ -3,10 +3,10 @@ import time
 
 import httpx
 
-CDMX = (19.427, -99.168)  # the Angel of Independence. Change these numbers for another place's weather.
+CDMX = (19.427, -99.168)  # the Angel of Independence, if the page doesn't say another city
 CACHE_MINUTES = 10  # so it doesn't keep asking for the same thing
 
-_cache = {"when": 0, "weather": None}
+_cache = {"when": 0, "weather": None, "where": None}
 
 
 def simulate(hour, rain, temperature):
@@ -22,15 +22,16 @@ def simulate(hour, rain, temperature):
     ]
 
 
-def real():
-    """The weather. "now" is what is happening; "today" and "tomorrow" are each day's hourly forecast."""
-    if time.monotonic() - _cache["when"] < CACHE_MINUTES * 60 and _cache["weather"]:
+def real(latitude=CDMX[0], longitude=CDMX[1]):
+    """The weather in a city. "now" is what is happening; "today" and "tomorrow" are each day's hourly forecast."""
+    fresh = time.monotonic() - _cache["when"] < CACHE_MINUTES * 60
+    if fresh and _cache["weather"] and _cache["where"] == (latitude, longitude):
         return _cache["weather"]
     r = httpx.get(
         "https://api.open-meteo.com/v1/forecast",
         params={
-            "latitude": CDMX[0],
-            "longitude": CDMX[1],
+            "latitude": latitude,
+            "longitude": longitude,
             "current": "temperature_2m,precipitation,cloud_cover",
             "hourly": "temperature_2m,precipitation_probability,cloud_cover",
             "timezone": "America/Mexico_City",
@@ -54,5 +55,5 @@ def real():
         "today": hours[:24],
         "tomorrow": hours[24:],
     }
-    _cache.update(when=time.monotonic(), weather=weather)
+    _cache.update(when=time.monotonic(), weather=weather, where=(latitude, longitude))
     return weather

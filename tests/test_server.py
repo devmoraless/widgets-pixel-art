@@ -26,7 +26,7 @@ WEATHER = {
 def isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(memory, "MEMORY_FILE", tmp_path / "data" / "corrections.json")
     monkeypatch.setattr(calendars, "LINKS_FILE", tmp_path / "data" / "calendars.txt")
-    monkeypatch.setattr(weather, "_cache", {"when": 0, "weather": None})
+    monkeypatch.setattr(weather, "_cache", {"when": 0, "weather": None, "where": None})
     r = httpx.Response(200, json=WEATHER, request=httpx.Request("GET", "https://x"))
     monkeypatch.setattr(weather.httpx, "get", lambda *a, **k: r)
 
@@ -169,7 +169,7 @@ def test_tomorrow_uses_the_right_day_and_weather(monkeypatch):
 def test_never_suggests_an_hour_when_you_are_busy(monkeypatch):
     rain_at_noon = {"now": None, "hours": [], "tomorrow": [
         {"hour": h, "rain": 80 if h in (12, 13) else 0, "temperature": 20, "clouds": 0} for h in range(24)]}
-    monkeypatch.setattr(weather, "real", lambda: rain_at_noon)
+    monkeypatch.setattr(weather, "real", lambda *where: rain_at_noon)
     monkeypatch.setattr(calendars, "read_all", lambda day: ([
         {"title": "clase de calculo", "hour": 9, "end": 12, "all_day": False},
         {"title": "pasear al perro", "hour": 12, "end": 13, "all_day": False}], []))

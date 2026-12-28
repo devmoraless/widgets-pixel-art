@@ -4,6 +4,7 @@ const phone = (() => {
   const waiting = new Map();
   let turns = 0;
   let corrections = {};
+  const last = { city: null }; // so the next time it opens it already draws your city
 
   // The page asks and App.js answers by calling phone.answer
   const ask = (what, payload) =>
@@ -20,7 +21,10 @@ const phone = (() => {
   async function dayOf(which) {
     const d = await ask('day', which);
     corrections = d.corrections;
+    shop.set(d.plus, d.located);
     if (!closet.isOpen) closet.use(d.look);
+    useCity(d.place?.id, d.place);
+    if (CITY !== last.city) ask('drawn', (last.city = CITY));
     document.body.classList.toggle('no-calendar', !d.allowed);
     const start = which === 'today' ? new Date().getHours() + 1 : 8; // doesn't suggest hours that are gone
     return {
@@ -55,6 +59,18 @@ const phone = (() => {
     throw new Error(t("The phone can't do that yet"));
   }
 
+  // Apple says on its own that you have Plus, or that you don't anymore
+  function plus(on) {
+    shop.set(on);
+    if (!trying) showDay();
+  }
+
+  async function start() {
+    const city = await ask('drawn');
+    CITY = Object.hasOwn(CITIES, city ?? '') ? city : 'town';
+    last.city = CITY;
+  }
+
   document.body.classList.add('phone');
   const settings = document.createElement('button');
   settings.id = 'settings';
@@ -66,14 +82,14 @@ const phone = (() => {
   document.getElementById('list').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 
   // The clock and battery at the top of the screen must be readable over the background, day and night
-  let last = '';
+  let shown = '';
   setInterval(() => {
     const color = getComputedStyle(document.body).backgroundColor;
-    if (color === last) return;
-    last = color;
+    if (color === shown) return;
+    shown = color;
     const [r, g, b] = color.match(/\d+/g).map(Number);
     ask('bar', { light: r + g + b < 330, color });
   }, 500);
 
-  return { api, ask, answer };
+  return { api, ask, answer, plus, start };
 })();

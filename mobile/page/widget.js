@@ -103,7 +103,7 @@
     working = true;
     try {
       const days = [await phone.api('/api/today'), await phone.api('/api/tomorrow')];
-      const summary = JSON.stringify([new Date().toDateString(), Math.floor(realHour()), days, LOOK]);
+      const summary = JSON.stringify([new Date().toDateString(), Math.floor(realHour()), days, LOOK, CITY]);
       if (summary === done) return;
       const [today, next] = days.map((d) => buildDay(d.events));
       const moments = [

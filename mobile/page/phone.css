@@ -178,3 +178,149 @@ html {
   -webkit-appearance: none;
   appearance: none;
 }
+
+/* Pixel Day Plus (shop.js) */
+#plus {
+  margin-top: 18px;
+  width: 100%;
+  border-radius: 999px;
+  font-weight: 600;
+  background: #ffbe1c;
+  color: #160b0a;
+}
+.shopping {
+  overflow: hidden;
+}
+#shop {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #160b0a;
+  color: #fff5d2;
+}
+#shop[hidden] {
+  display: none;
+}
+#shop > div {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 8px) 20px calc(env(safe-area-inset-bottom) + 24px);
+  text-align: center;
+}
+#shop nav {
+  text-align: right;
+  height: 40px;
+}
+#shop canvas {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+#shop h1 {
+  margin: 6px 0 0;
+  font-size: 26px;
+}
+#shop ul {
+  margin: 6px auto 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.4;
+}
+#shop p {
+  margin: 10px 0 0;
+}
+#shop .small {
+  font-size: 13px;
+  line-height: 1.35;
+}
+#shop p:empty {
+  display: none;
+}
+#twice,
+#wanted {
+  color: #ffbe1c;
+  font-weight: 600;
+}
+#shop button {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 0;
+  background: #fff5d21f;
+  color: #fff5d2;
+  font-weight: 600;
+}
+#shop button:focus-visible {
+  outline-color: #ffbe1c;
+}
+#plans {
+  display: grid;
+  gap: 8px;
+}
+#shop #plans button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-height: 56px;
+  padding: 5px 16px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  text-align: left;
+}
+#shop #plans button[aria-checked='true'] {
+  border-color: #ffbe1c;
+}
+#plans strong {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  font-size: 22px;
+}
+#plans small:empty {
+  display: none;
+}
+#plans b:has(~ small:empty) {
+  grid-row: 1 / 3;
+}
+#plans small {
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+#shop #buy,
+#shop #again,
+#shop #forLife,
+#shop #manage {
+  width: 100%;
+  margin-top: 14px;
+  background: #ffbe1c;
+  color: #160b0a;
+}
+#shop button:disabled {
+  opacity: 0.55;
+}
+#shopLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 16px;
+}
+#shop #shopLinks button,
+#shopLinks a {
+  min-height: 44px;
+  line-height: 44px;
+  padding: 0;
+  background: none;
+  color: #fff5d2;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+#city {
+  text-overflow: ellipsis;
+}

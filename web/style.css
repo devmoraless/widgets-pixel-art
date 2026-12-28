@@ -247,6 +247,15 @@ ul {
 #back {
   margin-top: 12px;
 }
+#where {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 14px;
+}
+#where p {
+  grid-column: 1 / -1;
+}
 .small {
   margin: 6px 0 0;
   font-size: 14px;

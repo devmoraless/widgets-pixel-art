@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { AppState, Linking, Settings, StyleSheet, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
-import { readDay, saveCorrections, saveLook } from './day';
+import { answerTo } from './bridge';
 import page from './page.html.js';
-import { savePictures, showDays } from './widget';
+import { listen } from './shop';
 
 // The first language on the iPhone's list: "es-MX"
 const LANGUAGE = String(Settings.get('AppleLanguages')?.[0] || 'en');
@@ -23,26 +23,19 @@ export default function App() {
     return () => listener.remove();
   }, []);
 
+  // Apple can say it on its own: a renewal, a purchase that was waiting, a refund
+  useEffect(() => listen((on) => web.current?.injectJavaScript(`typeof phone === "object" && phone.plus(${on}); true;`)), []);
+
   async function answer({ nativeEvent }) {
     const { id, what, payload } = JSON.parse(nativeEvent.data);
     let value = null;
     try {
-      value = await answerTo(what, payload);
+      if (what === 'bar') setBar(payload);
+      else value = await answerTo(what, payload);
     } catch {
       // the page gets null and carries on
     }
     web.current?.injectJavaScript(`phone.answer(${Number(id)}, ${JSON.stringify(value)}); true;`);
-  }
-
-  async function answerTo(what, payload) {
-    if (what === 'day') return readDay(payload);
-    if (what === 'save') await saveCorrections(payload);
-    if (what === 'look') await saveLook(payload);
-    if (what === 'settings') await Linking.openSettings();
-    if (what === 'bar') setBar(payload);
-    if (what === 'picture') return savePictures(payload);
-    if (what === 'widget') showDays(payload);
-    return true;
   }
 
   // Links open in Safari, not inside the app

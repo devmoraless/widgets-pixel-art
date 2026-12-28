@@ -19,6 +19,7 @@ Read `docs/spec.md` before changing anything big.
 - Titles are private: they don't go in the address (GET), in logs or to external services.
 - Don't open or copy `data/calendars.txt`: it holds the secret calendar links. Don't write them in errors either.
 - Calendars are read-only.
+- Your location is approximate, stays on the phone and only goes, rounded to one decimal, to the weather service.
 - "Test" rows in `titles.csv` never move to "Train" and are never used for tuning.
 
 ## The iPhone app

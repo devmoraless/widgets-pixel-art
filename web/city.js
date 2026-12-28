@@ -45,8 +45,13 @@ const popo = (x) => {
     const u = (x + 5) / 125;
     return u > 0 && u < 1 ? 31 * Math.pow(Math.sin(u * Math.PI), 0.8) + 3 * Math.sin(x * 0.21) + 2 * Math.sin(x * 0.47) : 0;
   };
+// What you see behind every scene: the sky and your city, one of those in cities.js.
 // justSky: for places far from the city, such as the mountains or the sea
 function city(dx, dy, s, T, justSky = false) {
+  sky(dx, dy, s, T);
+  if (!justSky) here().draw(120 + dx, dy, s, T);
+}
+function sky(dx, dy, s, T) {
   const n = s.n,
     r = s.r,
     [a, b, c, d] = clip;
@@ -108,7 +113,12 @@ function city(dx, dy, s, T, justSky = false) {
     }
     rect(x - w * 0.62, y, w * 1.24, 2, lo);
   }
-  if (justSky) return;
+}
+// x: where the Angel stands
+function mexicoCity(center, dy, s, T) {
+  const n = s.n,
+    r = s.r,
+    dx = center - 120;
   for (let x = 0; x < W; x++) {
     const I = izta(x),
       O = popo(x);

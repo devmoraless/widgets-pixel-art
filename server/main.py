@@ -10,10 +10,11 @@ from datetime import datetime, timedelta
 from functools import lru_cache
 from math import ceil
 from pathlib import Path
+from typing import Annotated
 
 import httpx
 import joblib
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -113,23 +114,31 @@ def prepare(title, hours, hour=None, end=None, all_day=False, start=8, busy=(), 
     }
 
 
+def city(latitude: float = Query(weather.CDMX[0], ge=-90, le=90), longitude: float = Query(weather.CDMX[1], ge=-180, le=180)):
+    """The coordinates of the city you picked: its center, never where you are."""
+    return latitude, longitude
+
+
+City = Annotated[tuple, Depends(city)]
+
+
 @app.get("/api/today")
-def today(lang: str = "en"):
+def today(where: City, lang: str = "en"):
     now = datetime.now(calendars.ZONE)
-    return build_day(now.date(), "today", speaker(lang), start=now.hour + 1)  # doesn't suggest hours that are gone
+    return build_day(now.date(), "today", speaker(lang), where, start=now.hour + 1)  # doesn't suggest hours that are gone
 
 
 @app.get("/api/tomorrow")
-def tomorrow(lang: str = "en"):
+def tomorrow(where: City, lang: str = "en"):
     """The same for tomorrow: a notice is more useful the night before."""
-    return build_day(calendars.today() + timedelta(days=1), "tomorrow", speaker(lang)) | {"now": None}
+    return build_day(calendars.today() + timedelta(days=1), "tomorrow", speaker(lang), where) | {"now": None}
 
 
-def build_day(date, which, say, start=8):
+def build_day(date, which, say, where, start=8):
     """Your real day. If the weather or a calendar fails, the rest still works and it says what was missing."""
     problems, forecast = [], {"now": None, "today": [], "tomorrow": []}
     try:
-        forecast = weather.real()
+        forecast = weather.real(*where)
     except (httpx.HTTPError, KeyError, ValueError):
         problems.append(say("I couldn't get the weather. I'll try again in a few minutes."))
     found, connected = calendars.read_all(date)

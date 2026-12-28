@@ -171,7 +171,7 @@ const PLACES = {
         for (let j = 0; j < 86; j++)
           for (let a = 0; a < 6; a++) if (x + 30 - j * 0.4 + a < 226) px(x + 30 - j * 0.4 + a, 51 + j, 4.2 - n * 0.5);
       clip = [10, 50, 50, 118];
-      city(-90, 4, s, T);
+      city(-90 + (here().narrow || 0), 4, s, T);
       clip = [0, 0, W, 188];
       for (const [x, y, w, h] of [
         [7, 47, 46, 3],
